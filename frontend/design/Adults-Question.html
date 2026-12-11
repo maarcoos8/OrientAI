@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Adultos · Escritura libre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E3150}a:hover{color:#B33A22}
+:focus-visible{outline:3px solid #2F6FA8;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #FFF8EE; color: #1E3150; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+  <header style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; align-items: center; gap: 10px">
+    <a href="Home.html" style="text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: #1E3150">orient<span style="color: #CC4A2C">ai</span></a>
+    <span style="background: #F6EADB; color: #4F5D75; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px">Demo</span>
+  </header>
+
+  <main style="max-width: 760px; margin: 0 auto; padding: 32px 24px 96px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span style="flex: none; font-size: 14px; color: #4F5D75">Pregunta 1 de [N]</span>
+      <div role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" style="flex: 1; height: 4px; background: #EAD9C3; border-radius: 999px"><div style="width: 17%; height: 100%; background: #CC4A2C; border-radius: 999px"></div></div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 28px">
+      <span style="flex: none; width: 112px; height: 112px; border-radius: 50%; background: #FFE3D3; overflow: hidden; display: flex; box-shadow: 0 5px 0 #F2C3A9">
+        <img src="img/counselor.png" alt="" style="width: 112px; height: 112px; object-fit: cover; display: block">
+      </span>
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+        <label for="respuesta-adulto" style="font-weight: 600; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -0.025em">¿Qué trabajos o tareas has hecho, y cuáles disfrutaste más?</label>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="position: relative">
+        <textarea id="respuesta-adulto" rows="6" maxlength="1000" aria-describedby="contador-adulto" style="display: block; width: 100%; box-sizing: border-box; padding: 22px 24px 76px; font: inherit; font-size: 18px; color: #1E3150; background: #FFFFFF; border: 2px solid #E2CCAE; box-shadow: 0 5px 0 #E2CCAE; border-radius: 20px; resize: vertical">He sido camarero varios veranos y reponedor en un supermercado. Lo que más me gustaba era organizar el almacén. Los fines de semana ayudo a mi tío a reformar pisos.</textarea>
+        <button type="button" aria-label="Responder con tu voz" style="position: absolute; right: 14px; bottom: 14px; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #CC4A2C; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 #9E3219"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></button>
+      </div>
+      <p id="contador-adulto" style="margin: 0; align-self: flex-end; font-size: 14px; color: #4F5D75">164 / 1000 caracteres</p>
+      <p style="margin: 0; font-size: 15px; color: #4F5D75">Por ejemplo: «Cuidé de mi abuela y le organizaba las medicinas» o «En la tienda me encargaba del escaparate».</p>
+      <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4F5D75"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F5D75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Tu respuesta se envía a la IA de Google (Gemini) para buscar profesiones. Nosotros no la guardamos, pero Google puede conservarla un tiempo para evitar abusos.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="Home.html" style="font-size: 15px; color: #4F5D75">Anterior</a>
+      <a href="Adults-Searching.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: #CC4A2C; color: #FFFFFF; border-radius: 999px; font-weight: 600; text-decoration: none; box-shadow: 0 5px 0 #9E3219">Siguiente</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
