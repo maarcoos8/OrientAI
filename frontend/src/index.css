@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Sistema de diseño: frontend/design/Design-System.html */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Solo existen los colores del sistema de diseño: se quita la paleta de Tailwind */
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Colores principales */
+  --color-tinta: #1e3150;
+  --color-pizarra: #4f5d75;
+  --color-coral: #cc4a2c;
+  --color-coral-oscuro: #9e3219;
+  --color-coral-hover: #b33a22;
+  --color-coral-suave: #f6b9a3;
+  --color-mostaza: #f5b740;
+  --color-cielo: #8cc4ea;
+  --color-hoja: #5fa36f;
+  --color-crema: #fff8ee;
+  --color-beis: #f6eadb;
+  --color-arena: #ead9c3;
+  --color-arena-oscuro: #e2ccae;
+  --color-niebla: #c8d4e6; /* texto secundario sobre tinta */
+  --color-foco: #2f6fa8;
+
+  /* Fondos de ilustración y su borde */
+  --color-melocoton: #ffe3d3;
+  --color-melocoton-borde: #f2c3a9;
+  --color-amarillo: #ffedc2;
+  --color-amarillo-borde: #f2d38a;
+  --color-cielo-claro: #ddeefb;
+  --color-cielo-claro-borde: #afd3f0;
+  --color-menta: #dcf0dd;
+  --color-menta-borde: #b5ddb9;
+
+  /* Profundidad: borde inferior más oscuro. El color se cambia con shadow-<color> */
+  --shadow-relieve: 0 5px 0 #e2ccae;
+  --shadow-tarjeta: 0 6px 0 #ead9c3;
+  --inset-shadow-suelo: inset 0 -14px 0 #f2c3a9;
+
+  /* Tipografía */
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-nota: 0.9375rem;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2rem;
+  --text-hero: clamp(2.5rem, 5vw, 3.75rem);
+  --text-hero--line-height: 1.08;
+
+  --container-pagina: 72.5rem;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+  }
+  body {
+    @apply bg-crema font-sans text-base text-tinta;
+  }
+  a {
+    @apply text-tinta hover:text-coral-hover;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-foco;
+  }
+}
+
+/* Pieza con relieve que al pasar el ratón se hunde como si se pulsara: baja lo que mide su borde y lo pierde. El oscurecido va en cada pieza (hover:bg-…). */
+@utility pressable {
+  @apply transition duration-150 hover:translate-y-1.25 hover:shadow-none motion-reduce:transition-none;
+}
