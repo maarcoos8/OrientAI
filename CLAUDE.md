@@ -21,7 +21,7 @@ Cada uno toma las decisiones técnicas de su parte. Lo que afecta a las dos part
 - **Frontend:** React + TypeScript + Vite, con Tailwind CSS para los estilos.
   - Los colores, sombras y demás valores del sistema de diseño se definen una sola vez como tokens en `@theme` y se usan como clases; no escribas valores sueltos a mano.
   - La interfaz se organiza por componentes: lo que se repite (botones, tarjetas, preguntas…) va en su propio componente en lugar de copiar las clases de Tailwind.
-- **Backend:** lo decide Marcos (consulta el documento de decisiones).
+- **Backend:** Python con FastAPI (servido con Uvicorn) y Pydantic para validar la API. Gemini con el SDK `google-genai` (cliente asíncrono) y búsqueda con `numpy` sobre ficheros cargados en memoria, sin base de datos. Dependencias con uv.
 
 ## Diseños
 
