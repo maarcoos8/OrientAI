@@ -1,0 +1,15 @@
+[project]
+name = "orientai-backend"
+version = "0.1.0"
+description = "API y datos del itinerario de adultos de OrientAI"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+]

@@ -22,6 +22,7 @@
 | [13. Rutas del frontend](#13-rutas-del-frontend) | Decidida | Francisco | Cada pantalla tiene su URL y funciona el botón "atrás" |
 | [14. Estructura del frontend](#14-estructura-del-frontend) | Decidida | Francisco | Cabecera y pie comunes; solo los colores del sistema de diseño |
 | [15. Stack del backend](#15-stack-del-backend) | Decidida | Marcos | La web genera sus tipos a partir del OpenAPI de FastAPI |
+| [16. Estructura del backend y datos de ESCO](#16-estructura-del-backend-y-datos-de-esco) | Decidida | Marcos | No afecta |
 
 ---
 
@@ -350,3 +351,21 @@ Las dependencias se instalan con **uv** (`uv sync`, `uv run`).
 - **Genera el OpenAPI sola:** la web genera sus tipos a partir de él (decisión 11), y la página `/docs` permite probar la API sin el frontend.
 - **Es asíncrona:** cada petición pasa varios segundos esperando a Gemini, y mientras tanto el servidor puede atender otras.
 - **Es Python:** `numpy`, el SDK de Gemini y los scripts de datos son Python, y la parte de estudiantes también usa Pytest (decisión 12).
+
+---
+
+## 16. Estructura del backend y datos de ESCO
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 13 de diciembre de 2026
+
+**Contexto:** hay que organizar el código del backend y convertir los CSV de ESCO (v1.2.1, en español) en una tabla de profesiones.
+
+**Estructura:** todo va en `backend/`, en un solo proyecto uv: la API en `app/`, los scripts de datos en `scripts/` y los datos en `data/`. Las descargas originales (`data/raw/`) y las tablas intermedias (`data/interim/`) no se suben a git.
+- **Alternativa descartada:** un proyecto aparte para los scripts de datos. La API quedaría más limpia, pero habría dos entornos que mantener y los dos necesitan la función que calcula los embeddings.
+
+**Competencias de cada profesión:** se guardan todas las esenciales, ordenadas de más específica (la piden pocas profesiones) a más genérica. Cuántas se usan en el texto de los embeddings se decide al generarlos.
+- **Por qué:** la mediana es de 19 por profesión y ESCO no las ordena por importancia. Con este orden, al recortar se conservan las que distinguen a cada profesión, y se puede probar otro número sin rehacer la tabla.
+- **Alternativas descartadas:** guardar solo las 15 más específicas (obliga a rehacer la tabla para probar otro número) o las 15 primeras de ESCO (el corte es arbitrario).
+- **Para tener en cuenta:** lo más específico a veces es anecdótico (en electricista, la primera es "instalar sistemas de protección contra rayos").
+
+**Python 3.12:** es compatible con todo el stack (decisión 15) y ya estaba instalado. Se consideró la 3.13, que no aporta nada que necesitemos ahora.

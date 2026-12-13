@@ -1,1 +1,6 @@
 Guia_RAG_Adultos.md
+backend/.env
+backend/.venv/
+backend/data/raw/
+backend/data/interim/
+__pycache__/
