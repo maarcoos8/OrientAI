@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 12 de diciembre de 2026.
+> Última actualización: 13 de diciembre de 2026.
 
 ## Resumen
 
@@ -224,7 +224,7 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 - **Aviso de demo:** se mantiene como está en las maquetas (etiqueta "Demo" en la cabecera y "Demo con resultados orientativos" en el pie).
 - **Uso de Google en la parte de adultos:** se mantiene como está (portada y debajo de cada pregunta). Es correcto siempre que usemos la versión de pago de la API de Gemini, que no usa los datos para entrenar; hay que comprobar que los términos no han cambiado.
 - **No incluir datos personales:** junto al aviso de Google en las preguntas de adultos se añade una línea como *"No incluyas datos personales como tu nombre, dirección o información de salud."*, porque las respuestas libres se envían a Google.
-- **ESCO:** se cita indicando que lo hemos adaptado (cambiamos los títulos y filtramos profesiones), por ejemplo *"Basado en la clasificación ESCO de la Comisión Europea"*, con enlace a su web. Hay que comprobar el texto exacto que piden sus condiciones de reutilización.
+- **ESCO:** en el pie se pone *"Este servicio utiliza la clasificación ESCO de la Comisión Europea. Versión adaptada: hemos modificado títulos y seleccionado profesiones."*, con enlace a su web. Sus condiciones de descarga (comprobadas el 13 de diciembre de 2026) obligan a publicar la primera frase (en inglés, *"This service uses the ESCO classification of the European Commission."*) y a indicar claramente que es una versión adaptada.
 - **Se quita O\*NET del pie:** ya no se usa en ninguna parte (decisiones 2 y 12), y citar una fuente que no usamos es incorrecto. Afecta a `Footer.tsx` y a las maquetas.
 
 **Pendiente de hablar con Francisco:** la parte de estudiantes envía el texto libre a un LLM (decisión 12), pero no avisa de ello. Además, los términos de Google no permiten usar Gemini en apps para menores. Falta decidir qué proveedor se usa, qué aviso se muestra y si el endpoint va en el backend de Marcos.
