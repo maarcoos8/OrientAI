@@ -147,7 +147,7 @@ POST /adultos/recomendar
 ```
 
 - `resumen`: el párrafo que abre la pantalla de resultados, en texto plano (sin negritas ni HTML).
-- `recomendaciones`: entre 5 y 8, **ya ordenadas** de mejor a peor. No hay puntuación de encaje: la web marca la primera como "Mejor encaje".
+- `recomendaciones`: normalmente entre 5 y 8, **ya ordenadas** de mejor a peor. Puede haber menos de 5, pero nunca una lista vacía. No hay puntuación de encaje: la web marca la primera como "Mejor encaje".
 - `nivel`: `directo` o `con_fp`. Solo aparece `con_fp` si `acepta_formacion` es `true` (decisiones 3 y 6). La frase "necesitas un ciclo de FP" la pone la web según el nivel.
 - `titulo`: en forma neutra ("Mozo/a"). Lo resuelve el backend.
 
@@ -157,7 +157,7 @@ POST /adultos/recomendar
 |---|---|---|
 | 422 | Datos no válidos (no debería pasar si el formulario ya valida) | Mensaje genérico |
 | 429 | Demasiadas peticiones desde la misma IP | Mensaje amable para que pruebe en unos minutos |
-| 503 | Gemini falla o tarda demasiado (más de unos 30 s) | Mensaje para que lo intente de nuevo |
+| 503 | Gemini falla, tarda demasiado (más de unos 30 s) o no da ninguna profesión válida tras un reintento (decisión 9) | Mensaje para que lo intente de nuevo |
 
 La web elige el mensaje según el código, en lugar de mostrar el texto del backend: así todos los textos están en la web.
 
@@ -173,7 +173,10 @@ La web elige el mensaje según el código, en lugar de mostrar el texto del back
 
 **"Descargar mis resultados":** lo genera la web con los datos que ya tiene, así que no afecta a la API.
 
-**Duda para Marcos:** como el backend descarta las profesiones que no estaban entre las candidatas (decisión 9), ¿puede devolver menos de 5, o ninguna? Si puede no haber ninguna, la web necesita un mensaje para ese caso.
+**Menos de 5 profesiones** (14 de diciembre de 2026, Marcos; **falta el visto bueno de Francisco**): responde a su duda de si la API puede devolver menos de 5, o ninguna, porque el backend descarta las profesiones que no estaban entre las candidatas (decisión 9).
+- **Elegido:** devolver las que queden. Si no queda ninguna, se repite una vez la llamada que las elige y, si vuelve a fallar, error 503. La web no necesita un mensaje nuevo.
+- **Por qué:** es sencillo, todas las profesiones las ha elegido y explicado Gemini, y el usuario nunca ve una pantalla sin resultados.
+- **Alternativas descartadas:** rellenar con otras candidatas (no tendrían explicación, y Gemini pudo descartarlas por algo, como el horario) y volver a preguntar siempre que haya menos de 5 (más lento y gasta otra llamada).
 
 ---
 
@@ -225,7 +228,10 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 **Estado:** decidida · **Autor:** Marcos · **Fecha:** 12 de diciembre de 2026
 
 - **Aviso de demo:** se mantiene como está en las maquetas (etiqueta "Demo" en la cabecera y "Demo con resultados orientativos" en el pie).
-- **Uso de Google en la parte de adultos:** se mantiene como está (portada y debajo de cada pregunta). Es correcto siempre que usemos la versión de pago de la API de Gemini, que no usa los datos para entrenar; hay que comprobar que los términos no han cambiado.
+- **Uso de Google en la parte de adultos:** se mantiene como está (portada y debajo de cada pregunta). El texto tiene que contar lo que implica el nivel gratuito (punto siguiente).
+- **Nivel gratuito de Gemini** (14 de diciembre de 2026, Marcos): se acepta usarlo porque es una demo y se avisa en la web. Antes se exigía la versión de pago, que no usa los datos para entrenar.
+  - **Para tener en cuenta:** Google puede usar las respuestas para mejorar sus productos, y puede leerlas una persona. Además, sus términos piden la versión de pago en Europa. Si la web se abre al público, hay que pasar a la de pago.
+  - **Pendiente (Francisco):** cambiar la frase del pie, que solo dice que Google puede conservar las respuestas un tiempo para evitar abusos.
 - **No incluir datos personales:** junto al aviso de Google en las preguntas de adultos se añade una línea como *"No incluyas datos personales como tu nombre, dirección o información de salud."*, porque las respuestas libres se envían a Google.
 - **ESCO:** en el pie se pone *"Este servicio utiliza la clasificación ESCO de la Comisión Europea. Versión adaptada: hemos modificado títulos y seleccionado profesiones."*, con enlace a su web. Sus condiciones de descarga (comprobadas el 13 de diciembre de 2026) obligan a publicar la primera frase (en inglés, *"This service uses the ESCO classification of the European Commission."*) y a indicar claramente que es una versión adaptada.
 - **Se quita O\*NET del pie:** ya no se usa en ninguna parte (decisiones 2 y 12), y citar una fuente que no usamos es incorrecto. Afecta a `Footer.tsx` y a las maquetas.
@@ -244,7 +250,7 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 2. **Gemini (llamada 1):** reescribe las respuestas como la descripción del trabajo ideal de la persona. Usa todas las preguntas salvo `condiciones`.
 3. **Búsqueda, sin IA generativa:** se calcula el embedding de ese texto y se compara con el de todas las profesiones. Se aplica el filtro de nivel según `acepta_formacion` y se diversifican los resultados. Salen unas 20–30 candidatas.
 4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Elige entre 5 y 8, las ordena, explica cada una y escribe el resumen.
-5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna.
+5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna. Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
 
 **Otros puntos:**
 - Los datos de ESCO se procesan una vez, sin conexión. La web nunca los descarga.
