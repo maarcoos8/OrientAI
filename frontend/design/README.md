@@ -5,12 +5,11 @@ Maquetas de referencia para el frontend, exportadas del lienzo de diseño. Cada 
 | Archivo | Pantalla |
 |---|---|
 | `Home.html` | Portada |
-| `Students-Mode.html` | Estudiantes: elegir cómo responder |
 | `Students-Question.html` | Estudiantes: pregunta de texto libre |
-| `Students-Test.html` | Estudiantes: pregunta del test |
 | `Students-Analyzing.html` | Estudiantes: pantalla de carga |
 | `Students-Results.html` | Estudiantes: resultados por rama |
-| `Adults-Question.html` | Adultos: pregunta |
+| `Adults-Question.html` | Adultos: pregunta de texto libre (una por pantalla) |
+| `Adults-Training.html` | Adultos: «Formación» (`formacion_previa` y `acepta_formacion`) |
 | `Adults-Searching.html` | Adultos: pantalla de carga |
 | `Adults-Results.html` | Adultos: profesiones recomendadas |
 | `Design-System.html` | Sistema de diseño: colores, tipografía y componentes |

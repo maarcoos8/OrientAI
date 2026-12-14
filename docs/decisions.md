@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 13 de diciembre de 2026.
+> Última actualización: 14 de diciembre de 2026.
 
 ## Resumen
 
@@ -18,11 +18,13 @@
 | [9. Decisiones internas](#9-otras-decisiones-internas-no-afectan-a-la-web) | Decidida | Marcos | No afecta |
 | [10. Sin base de datos vectorial](#10-sin-base-de-datos-vectorial) | Decidida | Marcos | No afecta |
 | [11. Stack del frontend](#11-stack-del-frontend) | Decidida | Francisco | Base técnica de la web |
-| [12. Recomendación de estudiantes](#12-recomendación-de-la-parte-de-estudiantes) | Decidida | Francisco | Pantallas de test, texto libre y resultados de la parte de estudiantes |
+| [12. Recomendación de estudiantes](#12-recomendación-de-la-parte-de-estudiantes) | Decidida | Francisco | Pantallas de preguntas de texto libre y de resultados de la parte de estudiantes, sin test; el aviso de Google va solo en el pie de la portada |
 | [13. Rutas del frontend](#13-rutas-del-frontend) | Decidida | Francisco | Cada pantalla tiene su URL y funciona el botón "atrás" |
-| [14. Estructura del frontend](#14-estructura-del-frontend) | Decidida | Francisco | Cabecera y pie comunes; solo los colores del sistema de diseño |
+| [14. Estructura del frontend](#14-estructura-del-frontend) | Decidida | Francisco | Cabecera común, con menú y pie solo en la portada; solo los colores del sistema de diseño |
 | [15. Stack del backend](#15-stack-del-backend) | Decidida | Marcos | La web genera sus tipos a partir del OpenAPI de FastAPI |
 | [16. Estructura del backend y datos de ESCO](#16-estructura-del-backend-y-datos-de-esco) | Decidida | Marcos | No afecta |
+| [17. Contrato y cálculo de estudiantes](#17-contrato-y-cálculo-de-la-parte-de-estudiantes) | Decidida | Francisco | 4 preguntas obligatorias; la API devuelve las ramas ordenadas y los textos están en la web |
+| [18. Cuestionario y descarga de estudiantes](#18-cuestionario-y-descarga-de-la-parte-de-estudiantes) | Decidida | Francisco | Una sola URL para todas las preguntas; "Descargar" abre el diálogo de impresión |
 
 ---
 
@@ -203,7 +205,7 @@ Son 6 pantallas: una por pregunta de texto y una de "Formación" con las dos úl
 
 **Afecta a la web:**
 - Los `pregunta_id` son fijos y forman parte de la API. `acepta_formacion` no es un texto, así que irá como campo aparte en la petición (se cierra en la decisión 5).
-- La pantalla de "Formación" puede reutilizar el diseño de pregunta cerrada del test de estudiantes (`Students-Test.html`).
+- La pantalla de "Formación" tiene su maqueta: `frontend/design/Adults-Training.html`.
 - Los textos exactos y los ejemplos de cada pregunta se pueden pulir al maquetar.
 
 ---
@@ -228,7 +230,7 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 - **ESCO:** en el pie se pone *"Este servicio utiliza la clasificación ESCO de la Comisión Europea. Versión adaptada: hemos modificado títulos y seleccionado profesiones."*, con enlace a su web. Sus condiciones de descarga (comprobadas el 13 de diciembre de 2026) obligan a publicar la primera frase (en inglés, *"This service uses the ESCO classification of the European Commission."*) y a indicar claramente que es una versión adaptada.
 - **Se quita O\*NET del pie:** ya no se usa en ninguna parte (decisiones 2 y 12), y citar una fuente que no usamos es incorrecto. Afecta a `Footer.tsx` y a las maquetas.
 
-**Pendiente de hablar con Francisco:** la parte de estudiantes envía el texto libre a un LLM (decisión 12), pero no avisa de ello. Además, los términos de Google no permiten usar Gemini en apps para menores. Falta decidir qué proveedor se usa, qué aviso se muestra y si el endpoint va en el backend de Marcos.
+**Resuelto el 14 de diciembre de 2026:** la parte de estudiantes también usa Gemini, con los mismos avisos que adultos, y su endpoint va en el backend (decisión 12).
 
 ---
 
@@ -281,7 +283,7 @@ React + TypeScript + Vite, con Tailwind CSS para los estilos y la interfaz organ
 Las dependencias se instalan con **pnpm** (`pnpm install`, `pnpm dev`).
 
 **Por qué:**
-- La web es casi toda interactiva (preguntas, test y resultados) y es una demo, así que no necesita posicionarse en buscadores. La ventaja principal de Astro, que también se consideró, aquí no aporta nada.
+- La web es casi toda interactiva (preguntas y resultados) y es una demo, así que no necesita posicionarse en buscadores. La ventaja principal de Astro, que también se consideró, aquí no aporta nada.
 - TypeScript permite generar los tipos de la API a partir del OpenAPI de FastAPI: si cambia un campo en el backend, la web deja de compilar en lugar de fallar en la demo.
 - Tailwind permite definir el sistema de diseño (colores, sombras…) una sola vez como tokens y usarlo en todas las pantallas.
 
@@ -294,14 +296,22 @@ Las dependencias se instalan con **pnpm** (`pnpm install`, `pnpm dev`).
 Perfil RIASEC con extracción estructurada. Es un MVP: se descartan la entrevista adaptativa (perfil bayesiano, preguntas elegidas por ganancia de información y Teoría de Respuesta al Ítem), porque necesita datos de calibración que no tenemos y es demasiado trabajo, y la clasificación con embeddings, porque demuestra poco.
 
 **Cómo funciona:**
-- **Test:** unas 12–18 preguntas cerradas, cada una ligada a una dimensión RIASEC. Se suman las respuestas por dimensión, sin IA.
-- **Texto libre:** una sola llamada al LLM con salida estructurada que devuelve una puntuación por dimensión y una cita literal del estudiante que la justifica. El código descarta las citas que no aparecen en el texto.
-- **Resultado:** los dos caminos dan el mismo perfil RIASEC (con el formato de la decisión 2), y una tabla fija lo convierte en el porcentaje de afinidad de cada rama. Las citas sirven como explicación.
+- **Preguntas de texto libre:** el estudiante contesta con sus palabras y se hace una sola llamada al LLM con salida estructurada que devuelve una puntuación por dimensión y una cita literal del estudiante que la justifica. El código descarta las citas que no aparecen en el texto.
+- **Resultado:** de ahí sale el perfil RIASEC (`{"R": 0.8, "I": 0.3, …}`, valores de 0 a 1), y una tabla fija lo convierte en el porcentaje de afinidad de cada rama. La web muestra cada rama con su descripción general, sin las citas: estas solo sirven por dentro, para comprobar que el LLM no se inventa nada.
 - **Comprobación:** 8–10 respuestas de ejemplo escritas a mano con la rama esperada, en un test de Pytest.
 
 **Por qué:** se diferencia del RAG de adultos (el LLM interpreta y el código decide) y se puede hacer en pocos días.
 
-**Cambia respecto al documento general:** las respuestas libres de los estudiantes se envían a un LLM, en lugar de usar una IA que funciona en el navegador. Al ser una demo, la privacidad no es un requisito.
+**Proveedor, aviso y endpoint** (14 de diciembre de 2026):
+- **Proveedor:** Gemini, como en adultos. Sus términos no permiten usarlo en apps para menores; lo aceptamos porque es una demo privada que solo usamos nosotros. Si algún día se abre al público, hay que cambiar de proveedor o revisar los términos.
+- **Aviso:** el uso de Google se explica solo en el pie de la portada, y bajo cada pregunta queda la línea de no incluir datos personales (decisión 18).
+- **Endpoint:** va en el backend de FastAPI, junto al de adultos. Lo implementa Francisco; su contrato está en la decisión 17.
+
+**Sin test** (14 de diciembre de 2026): se descarta el test de respuestas cerradas que iba a ser la alternativa al texto libre. Tampoco hace falta la pantalla para elegir cómo responder: se entra directamente a las preguntas. Sus maquetas se han borrado.
+- **Ya no hace falta la alternativa:** el test era para quien no pudiera o no quisiera descargarse el modelo de IA en el navegador. Con Gemini no hay que descargar nada y debería funcionar bien en todos los dispositivos.
+- **El texto libre da más información:** las respuestas son más concretas que las de un test cerrado, así que sirven mejor para decidir.
+
+**Cambia respecto al documento general:** las respuestas libres de los estudiantes se envían a Gemini, en lugar de usar una IA que funciona en el navegador. Al ser una demo, la privacidad no es un requisito.
 
 ---
 
@@ -325,6 +335,8 @@ React Router (modo declarativo, con `BrowserRouter`) para navegar entre las pant
 **Estado:** decidida · **Autor:** Francisco · **Fecha:** 11 de diciembre de 2026
 
 - **Página base común:** una ruta de React Router (`components/Layout.tsx`) pinta la cabecera, el `<main>` y el pie; cada pantalla solo tiene su contenido. Alternativa descartada: que cada pantalla incluya su cabecera y pie, que obliga a repetirlos.
+- **Menú y pie, solo en la portada** (14 de diciembre de 2026): el menú enlaza a secciones de la portada, y sin el pie las demás pantallas caben enteras. La etiqueta "Demo" sigue en todas. Falta ver con Marcos si los resultados de adultos deben llevar también la atribución de ESCO (decisión 8), porque ahí es donde se usan sus datos.
+- **Entrada por objetivo, no por perfil** (14 de diciembre de 2026): los botones de la portada son "Qué estudiar" y "A qué dedicarme", con una línea que dice qué da cada uno, en lugar de "Soy estudiante" y "Soy adulto". Un adulto puede querer estudiar y un estudiante, orientar su vida laboral. Alternativas descartadas: "Quiero estudiar" / "Quiero trabajar" (quien busca una FP puede dudar) y "Busco qué estudiar" / "Busco trabajo" (suena a portal de ofertas). Las rutas `/estudiantes` y `/adultos` no cambian. Por lo mismo, los textos de la parte de estudiantes (incluidas las instrucciones de Gemini) no dan por hecho que quien responde esté en la ESO o en Bachillerato: hablan de alguien de cualquier edad que busca Bachillerato, FP o una carrera.
 - **Solo los colores del sistema de diseño:** en `@theme` se quita la paleta de Tailwind (`--color-*: initial`), así que clases como `bg-red-500` no generan estilos. Si falta un color, se añade como token. Alternativa descartada: dejar la paleta y confiar en revisarlo a mano.
 
 **Por qué:** menos código repetido al añadir pantallas, y la regla de no usar valores sueltos se cumple sola.
@@ -369,3 +381,79 @@ Las dependencias se instalan con **uv** (`uv sync`, `uv run`).
 - **Para tener en cuenta:** lo más específico a veces es anecdótico (en electricista, la primera es "instalar sistemas de protección contra rayos").
 
 **Python 3.12:** es compatible con todo el stack (decisión 15) y ya estaba instalado. Se consideró la 3.13, que no aporta nada que necesitemos ahora.
+
+---
+
+## 17. Contrato y cálculo de la parte de estudiantes
+
+**Estado:** decidida · **Autor:** Francisco · **Fecha:** 14 de diciembre de 2026
+
+**Contexto:** la decisión 12 fija el enfoque, pero faltaban las preguntas, la fórmula y el contrato.
+
+```
+POST /estudiantes/recomendar
+```
+
+**Petición:** un campo por pregunta, todos obligatorios y de 20 a 1000 caracteres, como en adultos.
+
+| Campo | Pregunta |
+|---|---|
+| `aficiones` | ¿En qué cosas se te pasa el tiempo volando? |
+| `asignaturas` | ¿Qué asignaturas o temas te gustan más, y por qué? |
+| `grupo` | Cuando haces un trabajo en grupo, ¿qué parte prefieres hacer tú? |
+| `no_gusta` | ¿Qué es lo que más te aburre o menos te gusta hacer? |
+
+**Respuesta:** las seis ramas, ya ordenadas, con su afinidad de 0 a 100. Los errores son los de adultos (422, 429 y 503).
+
+```json
+{"ramas": [{"id": "social", "afinidad": 78}, {"id": "humanidades", "afinidad": 70}]}
+```
+
+**Opciones consideradas:**
+- **Qué devuelve la API:** solo `id` y afinidad (elegida: todos los textos están en la web) o también nombres y descripciones (el contenido quedaría repartido).
+- **Cálculo de la afinidad:** media ponderada (elegida: fácil de explicar y da directamente un porcentaje) o correlación entre perfiles (separa más las ramas, pero no funciona con un perfil plano). En contra de la elegida: si el estudiante cuenta poco, todas las ramas salen bajas.
+- **Número de preguntas:** con más, el perfil sería más fiable, pero cansan en el móvil; con menos, algunas dimensiones se quedarían sin pistas. Cuatro, de momento.
+
+**Pesos de cada rama** (estimación nuestra, que se ajusta con los casos de ejemplo):
+
+| Rama | R | I | A | S | E | C |
+|---|---|---|---|---|---|---|
+| `social` | | | | 0,8 | 0,2 | |
+| `artes` | 0,2 | | 0,8 | | | |
+| `humanidades` | | 0,25 | 0,5 | 0,25 | | |
+| `ciencias` | | 0,7 | | 0,3 | | |
+| `economia` | | | | | 0,6 | 0,4 |
+| `tecnologia` | 0,5 | 0,4 | | | | 0,1 |
+
+**Lo que dice de cada rama:** en la misma llamada, Gemini también puntúa, con su cita, lo que el estudiante dice expresamente de las materias de cada rama. Si habla de una rama, su afinidad es la media entre la de RIASEC y esa puntuación; si no, se queda la de RIASEC.
+- **Por qué:** RIASEC mide formas de ser, no materias. En una prueba real, "me aburren la historia y la filosofía" no bajaba Humanidades, y "me gustan los ordenadores" no subía Tecnología: salían Artes y Humanidades por delante.
+- **Alternativas descartadas:** mejorar solo el prompt (el rechazo seguía sin contar) y quitar RIASEC para que Gemini puntúe las ramas directamente (decidiría Gemini y no el código, que es lo que diferencia esta parte de la de adultos).
+
+**Para tener en cuenta:**
+- **Ramas de las que no habla:** conservan entera su nota de RIASEC. Con respuestas mezcladas, alguna vez puede colarse una por poco (por ejemplo, Artes 60 y Tecnología 58). Se consideró hacerles la media con 0,2, que lo evita a cambio de porcentajes más bajos; de momento se deja así.
+- **Gemini no puntúa siempre igual:** con el mismo texto, un interés puede salir con 0,6 o con 0,9, y dos ramas cercanas pueden cambiar de orden (en las pruebas, Artes 60 y Tecnología 58 en 2 de 22 repeticiones). Se consideró que piense más antes de puntuar (más lento) y hacer la media de tres lecturas (gasta el triple); de momento se deja así.
+- **Citas estropeadas:** Gemini no siempre copia la cita tal cual: a veces une frases de respuestas distintas (con comas, puntos o "[...]") o rompe las tildes ("atenci3n", "atenci&oacute;n"). El código comprueba cada trozo por separado y deja que un carácter que no es una letra valga por cualquiera. Un solo trozo inventado invalida la cita.
+- **Lo que no se menciona vale 0,2, no 0:** si una dimensión no tiene una cita que aparezca en las respuestas, el código le pone 0,2. El 0 es para lo que el estudiante rechaza, con su cita. Antes valía 0 en los dos casos y salían muchas ramas al 0 %, que parecía un "esto no es para ti". Alternativas descartadas: mostrar "Sin pistas" en la web en lugar del 0 %, o dejarlo como estaba.
+- **Sin ninguna pista:** si ninguna dimensión muestra interés, todas las ramas valen 0 y la web no las muestra: pide al estudiante que cuente un poco más.
+- La base de la API (`app/main.py` y `app/config.py`) la crea Francisco con el stack de la decisión 15, porque hacía falta para el endpoint.
+
+**Estructura del código:** una carpeta por itinerario, con capas dentro. La de estudiantes es `app/students/`: `router.py` (ruta y errores HTTP), `schemas.py` (datos que entran y salen), `gemini.py` (prompt y llamada) y `scoring.py` (citas, perfil y ramas, sin FastAPI ni Gemini).
+- **Por qué:** cada parte se entiende y se prueba por separado, y cada uno trabaja en su carpeta. Falta comentarlo con Marcos por si quiere seguir el mismo esquema en adultos.
+- **Alternativas descartadas:** capas globales (`routers/`, `services/`…), que reparten cada cambio por varias carpetas, y arquitectura limpia completa con interfaces, demasiado código para un solo endpoint.
+
+**Modelo:** `gemini-3.5-flash-lite`. Se empezó con `gemini-3.8-flash`, pero estaba saturado y el nivel gratuito solo permite 20 peticiones al día. El Lite responde en 1 o 2 segundos casi siempre y permite 15 peticiones por minuto. Se cambia con `GEMINI_MODELO` en `backend/.env`.
+
+**Límite:** 10 peticiones por minuto e IP.
+
+**Tipos de la API en la web:** escritos a mano de momento, porque son muy pocos. Se generarán del OpenAPI (decisiones 11 y 15) cuando llegue la API de adultos.
+
+---
+
+## 18. Cuestionario y descarga de la parte de estudiantes
+
+**Estado:** decidida · **Autor:** Francisco · **Fecha:** 14 de diciembre de 2026
+
+- **Una sola URL para las preguntas** (`/estudiantes`): la pregunta actual va en el estado del historial del navegador, así que "atrás", "adelante" y recargar funcionan. Los resultados tienen su propia URL (`/estudiantes/resultados`). Alternativa descartada: una URL por pregunta, que permite enlazar a una concreta, pero también saltarse las anteriores.
+- **Respuestas en `sessionStorage`:** sobreviven a una recarga y se borran al cerrar la pestaña, como promete la portada. Alternativas descartadas: `localStorage` (seguirían ahí al cerrar el navegador, también en un ordenador compartido) y solo en memoria (se pierden al recargar).
+- **Aviso de Google, solo en el pie de la portada:** estaba repetido en los dos recuadros de la portada y en cada pregunta, y no dejaba ver el botón. Bajo las preguntas queda solo "No incluyas datos personales…". En contra: quien entre directamente en `/estudiantes` no ve el aviso de Google. Falta acordarlo con Marcos para adultos, porque la decisión 8 lo pone en la portada y debajo de cada pregunta.
+- **"Descargar mis resultados"** abre el diálogo de impresión del navegador, que permite guardar un PDF. No añade dependencias. De momento: quizá se cambie por una descarga directa con una librería.

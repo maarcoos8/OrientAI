@@ -4,15 +4,15 @@ OrientAI es una web de orientación que ayuda a decidir qué estudiar o a qué d
 
 Tiene dos itinerarios:
 
-- **Estudiantes** (ESO y Bachillerato): recomienda hacia qué rama de estudios enfocar su camino (por ejemplo, social, artes, ciencias o tecnología), con su afinidad para cada una. El estudiante puede responder con sus palabras o con un test de respuestas cerradas, y las dos opciones dan el mismo tipo de resultado.
+- **Estudiantes** (ESO y Bachillerato): recomienda hacia qué rama de estudios enfocar su camino (por ejemplo, social, artes, ciencias o tecnología), con su afinidad para cada una. El estudiante responde a unas preguntas con sus palabras.
 - **Adultos** sin estudios superiores: recomienda profesiones reales de la base de datos europea ESCO y explica por qué encajan.
 
 ## Reparto del trabajo
 
 | Persona | Se encarga de |
 |---|---|
-| Francisco | El frontend y la parte de estudiantes (el sistema de recomendación de estudios) |
-| Marcos | El backend y el RAG de empleo del itinerario de adultos |
+| Francisco | El frontend y la parte de estudiantes (el sistema de recomendación de estudios, incluido su endpoint en el backend) |
+| Marcos | El backend (salvo el endpoint de estudiantes) y el RAG de empleo del itinerario de adultos |
 
 Cada uno toma las decisiones técnicas de su parte. Lo que afecta a las dos partes (por ejemplo, el contrato de la API entre frontend y backend) se acuerda entre los dos.
 
@@ -41,6 +41,6 @@ Documento de decisiones: @docs/decisions.md
 
 ## Commits
 
-- Usa [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `tipo(ámbito): descripción`, con tipos como `feat`, `fix`, `docs`, `refactor`, `test`, `chore` o `style`. Por ejemplo: `feat(estudiantes): añadir pantalla del test`.
+- Usa [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `tipo(ámbito): descripción`, con tipos como `feat`, `fix`, `docs`, `refactor`, `test`, `chore` o `style`. Por ejemplo: `feat(estudiantes): añadir pantalla de preguntas`.
 - Nunca añadas a Claude como coautor: nada de líneas `Co-Authored-By` de Claude en los commits ni de menciones a Claude Code en los PR.
 - El autor y el committer de cada commit es siempre la persona que trabaja (su configuración de git). No cambies la configuración de git.

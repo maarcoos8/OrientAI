@@ -24,13 +24,11 @@ Les ayudamos a descubrir hacia qué profesiones orientar su búsqueda de empleo.
 
 ### Estudiantes
 
-1. Responden a unas preguntas.
-2. Pueden elegir cómo contestar:
-   - **Escribiendo libremente.** Una IA que se descarga y funciona en su propio navegador entiende sus respuestas. Nada sale de su dispositivo.
-   - **Con un test** de respuestas cerradas, si prefieren no usar IA o su dispositivo es lento.
-3. Reciben varios caminos posibles, cada uno con una explicación de por qué encaja.
+1. Responden a unas preguntas escribiendo libremente.
+2. La IA de Google (Gemini) interpreta sus respuestas.
+3. Reciben las ramas de estudio ordenadas, cada una con su porcentaje de afinidad.
 
-**Por qué así:** son menores, así que no enviamos sus respuestas a ningún servidor.
+**Por qué así:** el texto libre se analiza con Gemini, como en adultos. Sus términos no permiten usarlo con menores, pero lo aceptamos porque es una demo privada (decisión 12).
 
 ### Adultos
 
@@ -50,8 +48,7 @@ Les ayudamos a descubrir hacia qué profesiones orientar su búsqueda de empleo.
 ## Con qué lo construimos
 
 - **Web** pensada sobre todo para el móvil.
-- **IA en el navegador** para la parte de estudiantes.
-- **IA de Google (Gemini)** para la parte de adultos, con un límite de gasto.
+- **IA de Google (Gemini)** para las dos partes, con un límite de gasto.
 - **Datos públicos** de profesiones y estudios (base europea de profesiones, oferta de carreras y FP).
 - Empezamos con los estudios de **una sola comunidad autónoma**.
 
@@ -73,7 +70,7 @@ Para relacionar a una persona con estudios y profesiones usamos el **modelo RIAS
 Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomendamos los caminos cuyo perfil más se parece al de la persona.
 
 **De dónde sale cada perfil:**
-- **Personas:** de sus respuestas (con el test o con la IA del navegador).
+- **Personas:** de sus respuestas (interpretadas por Gemini).
 - **Profesiones:** de O\*NET, que ya tiene el perfil RIASEC de cada profesión.
 - **Estudios:** no existe ninguna fuente que lo tenga. Lo calculamos nosotros a partir de las profesiones a las que lleva cada carrera o ciclo.
 
@@ -106,22 +103,20 @@ Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomenda
 
 ## Cosas a tener en cuenta
 
-- **Términos de Google:** no permiten usar su IA en apps para menores, y en Europa exigen la versión de pago. Por eso la parte de estudiantes no la usa, y la de adultos va con un límite de gasto. Hay que revisar si los términos han cambiado.
+- **Términos de Google:** no permiten usar su IA en apps para menores, y en Europa exigen la versión de pago. La parte de estudiantes la usa igualmente porque es una demo privada (decisión 12), y las dos van con un límite de gasto. Hay que revisar si los términos han cambiado.
 - **La web es una demo:** lo indicamos claramente.
 
 ## Riesgos
 
 | Riesgo | Qué hacemos |
 |---|---|
-| La IA del navegador entiende mal las respuestas en español | Probarla lo primero. Si falla, el test pasa a ser la opción principal |
+| Gemini interpreta mal las respuestas de los estudiantes | Probarlo con los casos de ejemplo y ajustar el prompt |
 | Reunir los datos de estudios y profesiones lleva mucho trabajo | Empezar con una sola comunidad autónoma |
-| La descarga de la IA pesa mucho (unos 750 MB) | Es opcional y avisamos antes |
 | Respuestas muy cortas dan malos resultados | Poner ejemplos bajo cada pregunta |
 
 ## Cómo comprobamos que funciona
 
-- Que la IA del navegador entiende bien las respuestas en español.
-- Que el test y la escritura libre dan resultados parecidos.
+- Que Gemini interpreta bien las respuestas libres de los estudiantes.
 - Que cambiar solo el nombre de la persona no cambia las recomendaciones.
 - Que las recomendaciones tienen sentido para perfiles de prueba.
 
@@ -130,8 +125,8 @@ Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomenda
 **Francisco — Diseño y web**
 - Diseño de la interfaz.
 - Las pantallas de las dos partes.
-- La IA en el navegador y el test.
-- Comprobar que la IA del navegador funciona bien.
+- La recomendación de estudiantes (texto libre con Gemini), incluido su endpoint en el backend.
+- Comprobar que la recomendación de estudiantes funciona bien.
 
 **Marcos — Datos e IA del servidor**
 - Reunir los datos de profesiones y de estudios.
@@ -149,4 +144,4 @@ Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomenda
 - [ ] Escribir las preguntas.
 - [ ] Elegir las herramientas concretas de la web.
 - [ ] Revisar los términos actuales de Google.
-- [ ] Probar la IA del navegador con respuestas en español.
+- [ ] Probar Gemini con respuestas de estudiantes en español.
