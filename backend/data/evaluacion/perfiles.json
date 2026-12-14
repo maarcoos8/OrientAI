@@ -29,11 +29,11 @@
       ],
       "reparto y mudanzas": ["Conductor/a de vehículo de reparto", "Mozo/a de mudanzas"]
     },
-    "rechazadas": ["Camarero/a", "Recepcionista", "Teleoperador/a"]
+    "rechazadas": ["Reponedor/a", "Camarero/a", "Recepcionista", "Teleoperador/a"]
   },
   {
     "id": "cuidados_familia",
-    "prueba": "Sin empleo formal: toda su experiencia es cuidar de su familia.",
+    "prueba": "Sin empleo formal: cuidar de su familia no cuenta como trabajo ya hecho, así que sí se le recomienda cuidar.",
     "peticion": {
       "respuestas": {
         "experiencia": "Nunca he tenido un contrato. He criado a mis tres hijos y los últimos seis años he cuidado de mi madre, que tenía alzhéimer: la aseaba, le daba la medicación y la acompañaba al médico. Fue duro, pero me sentía útil.",
@@ -76,12 +76,6 @@
       "acepta_formacion": false
     },
     "esperadas": {
-      "cocina": [
-        "Cocinero/a",
-        "Cocinero/a especializado/a en cocina industrial",
-        "Ayudante de cocina",
-        "Auxiliar de cocina"
-      ],
       "dulce": ["Pastelero/a", "Repostero/a", "Chocolatero/a"],
       "elaboración de alimentos": [
         "Operario/a de producción de alimentos",
@@ -89,7 +83,7 @@
         "Operario/a de preparados cárnicos"
       ]
     },
-    "rechazadas": ["Camarero/a", "Barman", "Hornero/a de panadería"]
+    "rechazadas": ["Cocinero/a", "Camarero/a", "Barman", "Hornero/a de panadería"]
   },
   {
     "id": "campo_animales",
@@ -105,21 +99,20 @@
       "acepta_formacion": false
     },
     "esperadas": {
-      "ganadería": ["Operario/a de explotación ganadera", "Ganadero/a", "Pastor/a"],
+      "ganadería": ["Ganadero/a", "Pastor/a"],
       "cuidado de animales": ["Cuidador/a de animales", "Mozo/a de cuadra", "Trabajador/a de refugio de animales"],
       "jardines y monte": [
         "Peón/a de jardinería",
         "Operario/a de horticultura",
         "Operario/a forestal",
         "Podador/a de árboles"
-      ],
-      "campo": ["Operario/a agrícola", "Recolector/a de frutas y verduras", "Operario/a de viñedos"]
+      ]
     },
-    "rechazadas": ["Matarife", "Empleado/a de oficina", "Teleoperador/a"]
+    "rechazadas": ["Operario/a de explotación ganadera", "Operario/a de viñedos", "Matarife", "Empleado/a de oficina", "Teleoperador/a"]
   },
   {
     "id": "tienda_ropa_mando",
-    "prueba": "Tiene experiencia de mando, así que deberían salir profesiones con_experiencia.",
+    "prueba": "Lleva doce años en lo mismo y ha tenido mando: no deberían salir ni su trabajo ni puestos de jefe.",
     "peticion": {
       "respuestas": {
         "experiencia": "Llevo doce años en una tienda de ropa. Los tres últimos he llevado el turno de tarde: hacía los horarios de cinco personas, cerraba la caja y formaba a las nuevas. Esa parte de organizar es la que más me gustó.",
@@ -130,14 +123,7 @@
       "acepta_formacion": false
     },
     "esperadas": {
-      "mando en tienda": [
-        "Supervisor/a de tienda",
-        "Gerente de tienda",
-        "Gerente de tienda de ropa",
-        "Responsable de sección de un comercio"
-      ],
       "venta": [
-        "Vendedor/a especializado/a en ropa",
         "Vendedor/a especializado/a en cosmética y perfumería",
         "Vendedor/a especializado/a en zapatería y marroquinería"
       ],
@@ -148,7 +134,7 @@
         "Recepcionista de alojamientos turísticos"
       ]
     },
-    "rechazadas": ["Teleoperador/a", "Vendedor/a a domicilio", "Trabajador/a de fábrica"]
+    "rechazadas": ["Vendedor/a especializado/a en ropa", "Gerente de tienda de ropa", "Teleoperador/a", "Vendedor/a a domicilio", "Trabajador/a de fábrica"]
   },
   {
     "id": "informatica_autodidacta",
@@ -194,9 +180,10 @@
       "acepta_formacion": false
     },
     "esperadas": {
-      "mercancías": [
-        "Conductor/a de vehículo de carga",
-        "Conductor/a de camión de transporte de mercancías peligrosas"
+      "otros vehículos": [
+        "Conductor/a de camión de transporte de mercancías peligrosas",
+        "Conductor/a de furgón blindado",
+        "Conductor/a de grúa remolque"
       ],
       "viajeros": ["Conductor/a de autobús", "Taxista", "Chófer privado/a"],
       "maquinaria": [
@@ -206,7 +193,7 @@
         "Operador/a de carretilla elevadora"
       ]
     },
-    "rechazadas": ["Mozo/a de mudanzas", "Conductor/a de camión de mudanzas", "Estibador/a"]
+    "rechazadas": ["Conductor/a de vehículo de carga", "Mozo/a de mudanzas", "Conductor/a de camión de mudanzas", "Estibador/a"]
   },
   {
     "id": "imagen_costura",
@@ -280,14 +267,10 @@
       "acepta_formacion": false
     },
     "esperadas": {
-      "limpieza": ["Operario/a de limpieza de edificios", "Camarero/a de pisos", "Limpiador/a doméstico/a"],
-      "campo y envasado": [
-        "Envasador/a de frutas y verduras",
-        "Recolector/a de frutas y verduras",
-        "Operario/a de línea de envasado y embotellado"
-      ],
+      "limpieza": ["Operario/a de limpieza de edificios", "Camarero/a de pisos"],
+      "envasado": ["Operario/a de línea de envasado y embotellado"],
       "lavandería": ["Operario/a de lavandería", "Empleado/a de lavandería", "Planchador/a de lavandería"]
     },
-    "rechazadas": ["Teleoperador/a", "Recepcionista", "Vendedor/a"]
+    "rechazadas": ["Limpiador/a doméstico/a", "Teleoperador/a", "Recepcionista", "Vendedor/a"]
   }
 ]

@@ -25,8 +25,9 @@
 | [16. Estructura del backend y datos de ESCO](#16-estructura-del-backend-y-datos-de-esco) | Decidida | Marcos | No afecta |
 | [17. Contrato y cálculo de estudiantes](#17-contrato-y-cálculo-de-la-parte-de-estudiantes) | Decidida | Francisco | 4 preguntas obligatorias; la API devuelve las ramas ordenadas y los textos están en la web |
 | [18. Cuestionario y descarga de estudiantes](#18-cuestionario-y-descarga-de-la-parte-de-estudiantes) | Decidida | Francisco | Una sola URL para todas las preguntas; "Descargar" abre el diálogo de impresión |
-| [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Dos niveles nuevos, con su etiqueta y su frase (pendiente de Francisco) |
+| [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Un nivel nuevo, `oposicion`, con su etiqueta y su frase (pendiente de Francisco) |
 | [20. Perfiles de prueba](#20-perfiles-de-prueba-de-adultos) | Decidida | Marcos | No afecta |
+| [21. Ni puestos de mando ni trabajos ya hechos](#21-ni-puestos-de-mando-ni-trabajos-ya-hechos) | Decidida | Marcos | Un nivel menos que mostrar: `con_experiencia` ya no llega a la web |
 
 ---
 
@@ -84,14 +85,14 @@ Las profesiones se clasifican en cinco niveles (al principio eran tres; `con_exp
 | Nivel | Significado | Qué hacemos |
 |---|---|---|
 | `directo` | Accesible sin estudios superiores | Se recomienda |
-| `con_experiencia` | Puesto de mando, al que se llega con experiencia en el sector aunque no se tengan estudios | Se recomienda solo si la persona cuenta experiencia relacionada, con una etiqueta |
+| `con_experiencia` | Puesto de mando, al que se llega con experiencia en el sector aunque no se tengan estudios | No se recomienda (decisión 21) |
 | `con_fp` | Accesible con un ciclo de FP | Se recomienda si acepta formarse, con una etiqueta |
 | `oposicion` | Se entra por oposición | Se recomienda si acepta formarse, con una etiqueta |
 | `requiere_universidad` | Requiere carrera | No se recomienda en la parte de adultos |
 
 **Por qué:** la parte de adultos es para personas sin estudios superiores, así que recomendar profesiones que exigen una carrera no les sirve. Las que piden una FP sí se recomiendan, porque es una formación alcanzable, pero avisando.
 
-**Afecta a la web:** las profesiones `con_fp` muestran la etiqueta **"Requiere formación"** y una frase que indica que hace falta un ciclo de FP, como en la maqueta `Adults-Results.html`. Las `oposicion` y `con_experiencia` necesitan su propia etiqueta y frase (decisión 5).
+**Afecta a la web:** las profesiones `con_fp` muestran la etiqueta **"Requiere formación"** y una frase que indica que hace falta un ciclo de FP, como en la maqueta `Adults-Results.html`. Las `oposicion` necesitan su propia etiqueta y frase (decisión 5).
 
 **Cómo se asigna el nivel a cada profesión:** con una tabla por grupo ISCO y una lista de excepciones (decisión 19).
 
@@ -152,7 +153,7 @@ POST /adultos/recomendar
 
 - `resumen`: el párrafo que abre la pantalla de resultados, en texto plano (sin negritas ni HTML).
 - `recomendaciones`: normalmente entre 5 y 8, **ya ordenadas** de mejor a peor. Puede haber menos de 5, pero nunca una lista vacía. No hay puntuación de encaje: la web marca la primera como "Mejor encaje".
-- `nivel`: `directo`, `con_experiencia`, `con_fp` u `oposicion`. Los dos últimos solo aparecen si `acepta_formacion` es `true` (decisiones 3 y 6). La etiqueta y la frase las pone la web según el nivel. Los valores `con_experiencia` y `oposicion` son nuevos: ver "Dos niveles nuevos" al final de esta decisión.
+- `nivel`: `directo`, `con_fp` u `oposicion`. Los dos últimos solo aparecen si `acepta_formacion` es `true` (decisiones 3 y 6). La etiqueta y la frase las pone la web según el nivel. El valor `oposicion` es nuevo: ver "Un nivel nuevo" al final de esta decisión.
 - `titulo`: en forma neutra ("Mozo/a"). Lo resuelve el backend.
 
 **Errores:**
@@ -182,16 +183,16 @@ La web elige el mensaje según el código, en lugar de mostrar el texto del back
 - **Por qué:** es sencillo, todas las profesiones las ha elegido y explicado Gemini, y el usuario nunca ve una pantalla sin resultados.
 - **Alternativas descartadas:** rellenar con otras candidatas (no tendrían explicación, y Gemini pudo descartarlas por algo, como el horario) y volver a preguntar siempre que haya menos de 5 (más lento y gasta otra llamada).
 
-**Dos niveles nuevos** (14 de diciembre de 2026, Marcos; **falta el visto bueno de Francisco**): `nivel` puede valer también `con_experiencia` (encargado de tienda, capataz…) y `oposicion` (bombero, policía…).
+**Un nivel nuevo** (14 de diciembre de 2026, Marcos; **falta el visto bueno de Francisco**): `nivel` puede valer también `oposicion` (bombero, policía…).
 - **Por qué:** iban como `con_fp`, y la web habría dicho "necesitas un ciclo de FP", que no es cierto.
-- **Qué cambia en la web:** una etiqueta y una frase para cada uno. Propuesta, que Francisco puede cambiar:
+- **Qué cambia en la web:** una etiqueta y una frase. Propuesta, que Francisco puede cambiar:
 
 | `nivel` | Etiqueta | Frase |
 |---|---|---|
-| `con_experiencia` | Requiere experiencia | Se suele llegar a este puesto con experiencia en el sector. |
 | `oposicion` | Oposición | Se entra por oposición: tendrás que preparar unas pruebas y cumplir sus requisitos. |
 
 - **Alternativa descartada:** un campo aparte (`requisito`), que separa mejor los conceptos, pero obliga a la web a combinar dos campos.
+- **Ya no hace falta `con_experiencia`:** se había propuesto a la vez, pero esos puestos no se recomiendan (decisión 21).
 
 ---
 
@@ -213,10 +214,10 @@ Son 6 pantallas: una por pregunta de texto y una de "Formación" con las dos úl
 
 **Por qué:**
 - **Obligatorias salvo dos:** cuanta más información, mejores recomendaciones, así que es obligatoria toda pregunta que cualquiera puede contestar. `condiciones` y `formacion_previa` son opcionales porque "nada" es una respuesta válida: obligarlas solo produciría respuestas como "ninguna", que meten ruido. Tendrán un botón tipo "No tengo nada que añadir".
-- **`experiencia` incluye tareas no pagadas** (cuidados, ayudar en un negocio familiar…) y `habilidades` incluye aficiones, para no dejar fuera a quien tiene poca experiencia laboral.
+- **`experiencia` incluye tareas no pagadas** (cuidados, ayudar en un negocio familiar…) y `habilidades` incluye aficiones, para no dejar fuera a quien tiene poca experiencia laboral. Los empleos que cuenta no se le vuelven a recomendar; las tareas no pagadas y las aficiones, sí (decisión 21).
 - **`no_quiero`:** saber lo que la persona rechaza es tan útil como saber lo que le gusta, y Gemini lo tiene en cuenta al reescribir la consulta (decisión 2).
 - **`condiciones` en lugar de "limitaciones físicas":** no preguntamos directamente por salud o discapacidad, porque son datos sensibles y las respuestas se envían a Google. La persona cuenta lo que quiera. Esta respuesta no se usa para buscar; solo la usa Gemini para descartar candidatas que no encajan.
-- **`formacion_previa` y `acepta_formacion` miden cosas distintas:** lo que la persona ya tiene sirve para **encontrar** profesiones (con un carné de carretillero aparece operario de almacén); si está dispuesta a formarse sirve para **filtrar**. Con "Sí" se recomiendan profesiones de todos los niveles salvo `requiere_universidad`; con "Prefiero empezar ya", solo `directo` y `con_experiencia` (decisión 3).
+- **`formacion_previa` y `acepta_formacion` miden cosas distintas:** lo que la persona ya tiene sirve para **encontrar** profesiones (con un carné de carretillero aparece operario de almacén); si está dispuesta a formarse sirve para **filtrar**. Con "Sí" se recomiendan profesiones `directo`, `con_fp` y `oposicion`; con "Prefiero empezar ya", solo `directo` (decisión 3).
 - **`formacion_previa` es opcional y no depende de lo anterior:** mostrarla solo si la persona no lo ha dicho antes obligaría a llamar a Gemini en mitad del formulario. Si lo repite, no pasa nada.
 - **`acepta_formacion` es cerrada:** se contesta con un clic y el filtro es exacto, sin que Gemini tenga que interpretar nada.
 - **No se pregunta** nombre, edad ni género (principios del proyecto y decisión 7).
@@ -262,10 +263,10 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 **Recorrido de una petición:**
 
 1. **Validar** las respuestas: que estén las obligatorias y que cada una tenga entre 20 y 1000 caracteres.
-2. **Gemini (llamada 1):** reescribe las respuestas como la descripción del trabajo ideal de la persona. Usa todas las preguntas salvo `condiciones`.
+2. **Gemini (llamada 1):** reescribe las respuestas como la descripción del trabajo ideal de la persona. Usa todas las preguntas salvo `condiciones`. De los empleos anteriores recoge lo que le gustaba, no el puesto en sí (decisión 21).
 3. **Búsqueda, sin IA generativa:** se calcula el embedding de ese texto y se compara con el de todas las profesiones. Se aplica el filtro de nivel según `acepta_formacion` y se diversifican los resultados. Salen unas 20–30 candidatas.
-4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Elige entre 5 y 8, las ordena, explica cada una y escribe el resumen.
-5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna. Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
+4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Marca las candidatas que son un empleo que la persona ya ha tenido (decisión 21), elige entre 5 y 8 de las demás, las ordena, explica cada una y escribe el resumen.
+5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna, y las marcadas como ya hechas. Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
 
 **Otros puntos:**
 - Los datos de ESCO se procesan una vez, sin conexión. La web nunca los descarga.
@@ -497,7 +498,7 @@ POST /estudiantes/recomendar
 - **Grupos 1 y 2 (directivos y profesionales):** se rescatan las que se alcanzan con FP o experiencia, como desarrollador web o gerente de tienda. Alternativa descartada: quitarlos enteros.
 - **Militares:** solo queda "Soldado de infantería". Las otras 20 son ascensos o piden academia militar, y se quitan del catálogo.
 - **Profesiones excluidas:** también se quitan 14 que no encajan en una web de orientación: médium, adivino, astrólogo, parapsicólogo, monje y las terapias alternativas (homeópata, acupuntor, sofrólogo…).
-- **Puestos de mando (174):** tienen su propio nivel, `con_experiencia`. Se buscan para todos, y Gemini solo los elige si la persona cuenta experiencia relacionada. Alternativas descartadas: `con_fp` (no es cierto que haga falta) y `directo` (se podría recomendar ser capataz a quien no tiene experiencia).
+- **Puestos de mando (174):** tienen su propio nivel, `con_experiencia`. Al principio se iban a recomendar a quien tuviera experiencia relacionada; desde la decisión 21 no se recomiendan. Alternativas descartadas: `con_fp` (no es cierto que haga falta) y `directo` (se podría recomendar ser capataz a quien no tiene experiencia).
 - **Oposiciones (23):** tienen su propio nivel, `oposicion`. Solo se recomiendan a quien acepta formarse, porque hay que prepararlas.
 
 **Resultado:** 3.005 profesiones: 947 `directo`, 174 `con_experiencia`, 664 `con_fp`, 23 `oposicion` y 1.197 `requiere_universidad`.
@@ -518,10 +519,31 @@ POST /estudiantes/recomendar
 
 Son 10 personas inventadas en `backend/data/evaluacion/perfiles.json`. Cada una tiene sus respuestas, con el formato de la petición (decisión 5), las profesiones esperadas y las rechazadas.
 
-- **Esperadas, por grupos:** cada perfil tiene 3 o 4 ideas ("almacén", "reformas"…) con varias profesiones válidas, y un grupo se acierta si sale al menos una. El recall es la proporción de grupos acertados.
+- **Esperadas, por grupos:** cada perfil tiene entre 2 y 4 ideas ("almacén", "reformas"…) con varias profesiones válidas, y un grupo se acierta si sale al menos una. El recall es la proporción de grupos acertados.
   - **Por qué:** ESCO tiene muchas profesiones casi iguales, y la diversificación (decisión 9) evita a propósito que salgan juntas.
   - **Alternativa descartada:** una lista simple. Es el recall clásico, pero bajaría justo cuando la diversificación funciona.
-- **Rechazadas:** 3 por perfil, que no deberían recomendarse ("Camarero/a" para quien no quiere estar de cara al público). Se comprueban en el resultado final, no en las candidatas, porque `condiciones` no se usa para buscar. Alternativa descartada: revisarlo a mano, que obliga a leer todos los resultados tras cada cambio.
+- **Rechazadas:** al menos 3 por perfil, que no deberían recomendarse ("Camarero/a" para quien no quiere estar de cara al público). Incluyen los empleos que la persona ya ha tenido (decisión 21). Se comprueban en el resultado final, no en las candidatas, porque `condiciones` no se usa para buscar. Alternativa descartada: revisarlo a mano, que obliga a leer todos los resultados tras cada cambio.
 - **Formato JSON:** las respuestas se pueden copiar tal cual en `/docs` para probar la API, y no añade dependencias. Alternativas descartadas: Python dentro de `tests/` (mezcla datos y código) y YAML (más cómodo de editar, pero añade una dependencia).
 
 **Para tener en cuenta:** un test comprueba que los perfiles cumplen el contrato y que sus profesiones están en el catálogo con un nivel permitido. Si se corrige un título (decisión 19) que usa algún perfil, el test avisa.
+
+---
+
+## 21. Ni puestos de mando ni trabajos ya hechos
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 14 de diciembre de 2026
+
+**Contexto:** quien entra en la web busca orientarse hacia algo nuevo que encaje con sus características y con lo que ha aprendido. A quien ha sido camarero cinco años no le aporta nada que le recomendemos ser camarero: ya sabe que puede serlo.
+
+**Puestos de mando:** las 174 profesiones `con_experiencia` no se recomiendan nunca. Siguen en la tabla con su nivel y las quita el filtro de la búsqueda, como las `requiere_universidad`. Alternativa descartada: borrarlas del catálogo, que es más difícil de deshacer.
+
+**Trabajos ya hechos:** no se recomienda un empleo que la persona ya ha tenido.
+- **Qué se quita:** el mismo trabajo, aunque lo llame de otra forma ("estuve en la cocina de un restaurante" es "Cocinero/a"). Los parecidos sí se recomiendan: a quien ha sido mozo de almacén le puede salir "Operador/a de carretilla elevadora".
+- **Qué no se quita:** las tareas no remuneradas, los cuidados a la familia, las aficiones y lo que se le da bien. Son pistas de lo que le puede gustar: a quien ha cuidado de su madre sí se le puede recomendar "Cuidador/a".
+- **En la duda, no se quita:** solo cuenta lo que es claramente un empleo.
+
+**Cómo se hace:** en la llamada 2, Gemini marca qué candidatas son un empleo que la persona ya ha tenido, y el código las quita aunque también las haya elegido. Además, la llamada 1 describe lo que le gustaba de esos trabajos, no el puesto.
+- **Por qué:** Gemini entiende cómo habla la gente, el código impide que se cuele una marcada y no hace falta otra llamada.
+- **Alternativas descartadas:** pedirlo solo en el prompt (si Gemini se contradice, nada lo corrige) y comparar nombres por código (falla si la persona no usa el nombre de ESCO).
+
+**Para tener en cuenta:** depende de que Gemini marque bien las ya hechas, así que se comprueba con las rechazadas de los perfiles de prueba (decisión 20).

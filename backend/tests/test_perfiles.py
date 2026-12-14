@@ -13,7 +13,8 @@ PERFILES = json.loads((DATOS / "evaluacion" / "perfiles.json").read_text(encodin
 OBLIGATORIAS = {"experiencia", "no_quiero", "habilidades", "entorno"}
 OPCIONALES = {"condiciones", "formacion_previa"}
 
-SIN_FORMACION = {"directo", "con_experiencia"}
+# Los puestos de mando (con_experiencia) no se recomiendan (decisión 21).
+SIN_FORMACION = {"directo"}
 CON_FORMACION = SIN_FORMACION | {"con_fp", "oposicion"}
 
 
