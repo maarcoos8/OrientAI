@@ -11,7 +11,7 @@
 | [2. Sin RIASEC en adultos](#2-sin-perfil-riasec-en-la-parte-de-adultos) | Decidida | Marcos | La API de adultos no devuelve perfil RIASEC |
 | [3. Nivel de estudios](#3-filtro-por-nivel-de-estudios) | Decidida | Marcos | Mostrar una etiqueta "Requiere formación" en algunas profesiones |
 | [4. Perfil aproximado](#4-perfil-riasec-aproximado) | Descartada | Marcos | No afecta |
-| [5. Contrato de la API](#5-contrato-de-la-api-de-adultos) | Propuesta (falta que Francisco la valide) | Marcos | Forma de enviar las respuestas y de recibir las recomendaciones |
+| [5. Contrato de la API](#5-contrato-de-la-api-de-adultos) | Decidida | Marcos | Forma de enviar las respuestas y de recibir las recomendaciones |
 | [6. Preguntas de adultos](#6-preguntas-de-la-parte-de-adultos) | Decidida | Marcos | 6 pantallas (5 preguntas de texto y una de formación), con ids fijos para la API; solo 2 opcionales |
 | [7. No pedir el nombre](#7-no-pedir-el-nombre) | Decidida | Marcos | No poner ese campo en el formulario |
 | [8. Avisos legales](#8-avisos-en-la-web) | Decidida | Marcos | Citar ESCO (adaptado), quitar O\*NET, avisar del uso de Google y de no incluir datos personales |
@@ -105,7 +105,7 @@ Se proponía añadir a cada recomendación un campo `perfil_aproximado: true/fal
 
 ## 5. Contrato de la API de adultos
 
-**Estado:** propuesta · **Autor:** Marcos · **Fecha:** 12 de diciembre de 2026 · Cerrada por Marcos; falta que Francisco la valide.
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 12 de diciembre de 2026 · Validada por Francisco el 14 de diciembre de 2026.
 
 ```
 POST /adultos/recomendar
@@ -171,9 +171,9 @@ La web elige el mensaje según el código, en lugar de mostrar el texto del back
 - Se quita `encaje`: sería la similitud de los embeddings, que no significa nada para el usuario, y la maqueta no muestra ningún número.
 - Se añaden `resumen` (lo pide la maqueta) y `acepta_formacion` (decisión 6).
 
-**Pendiente de hablar con Francisco:**
-- Que valide el contrato en general.
-- **"Descargar mis resultados":** cómo se hace y si lo genera la web con los datos que ya tiene.
+**"Descargar mis resultados":** lo genera la web con los datos que ya tiene, así que no afecta a la API.
+
+**Duda para Marcos:** como el backend descarta las profesiones que no estaban entre las candidatas (decisión 9), ¿puede devolver menos de 5, o ninguna? Si puede no haber ninguna, la web necesita un mensaje para ese caso.
 
 ---
 
