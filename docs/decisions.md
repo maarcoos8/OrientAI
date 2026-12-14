@@ -26,6 +26,7 @@
 | [17. Contrato y cálculo de estudiantes](#17-contrato-y-cálculo-de-la-parte-de-estudiantes) | Decidida | Francisco | 4 preguntas obligatorias; la API devuelve las ramas ordenadas y los textos están en la web |
 | [18. Cuestionario y descarga de estudiantes](#18-cuestionario-y-descarga-de-la-parte-de-estudiantes) | Decidida | Francisco | Una sola URL para todas las preguntas; "Descargar" abre el diálogo de impresión |
 | [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Dos niveles nuevos, con su etiqueta y su frase (pendiente de Francisco) |
+| [20. Perfiles de prueba](#20-perfiles-de-prueba-de-adultos) | Decidida | Marcos | No afecta |
 
 ---
 
@@ -506,3 +507,21 @@ POST /estudiantes/recomendar
 **Formato:** `backend/data/processed/profesiones.parquet`, que se sube a git. Ocupa poco más de 1 MB y conserva los tipos. Alternativa descartada: JSON, que la API leería sin `pandas` ni `pyarrow` y cuyos cambios se verían en git.
 
 **Para tener en cuenta:** los niveles se han puesto con conocimiento general, sin una fuente oficial. Si alguno no encaja, se corrige en su tabla.
+
+---
+
+## 20. Perfiles de prueba de adultos
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 14 de diciembre de 2026
+
+**Contexto:** para saber si la búsqueda y las recomendaciones son buenas hacen falta ejemplos con el resultado esperado. Se escriben antes que la búsqueda, para no adaptar las expectativas a lo que salga.
+
+Son 10 personas inventadas en `backend/data/evaluacion/perfiles.json`. Cada una tiene sus respuestas, con el formato de la petición (decisión 5), las profesiones esperadas y las rechazadas.
+
+- **Esperadas, por grupos:** cada perfil tiene 3 o 4 ideas ("almacén", "reformas"…) con varias profesiones válidas, y un grupo se acierta si sale al menos una. El recall es la proporción de grupos acertados.
+  - **Por qué:** ESCO tiene muchas profesiones casi iguales, y la diversificación (decisión 9) evita a propósito que salgan juntas.
+  - **Alternativa descartada:** una lista simple. Es el recall clásico, pero bajaría justo cuando la diversificación funciona.
+- **Rechazadas:** 3 por perfil, que no deberían recomendarse ("Camarero/a" para quien no quiere estar de cara al público). Se comprueban en el resultado final, no en las candidatas, porque `condiciones` no se usa para buscar. Alternativa descartada: revisarlo a mano, que obliga a leer todos los resultados tras cada cambio.
+- **Formato JSON:** las respuestas se pueden copiar tal cual en `/docs` para probar la API, y no añade dependencias. Alternativas descartadas: Python dentro de `tests/` (mezcla datos y código) y YAML (más cómodo de editar, pero añade una dependencia).
+
+**Para tener en cuenta:** un test comprueba que los perfiles cumplen el contrato y que sus profesiones están en el catálogo con un nivel permitido. Si se corrige un título (decisión 19) que usa algún perfil, el test avisa.

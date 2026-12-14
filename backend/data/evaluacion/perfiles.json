@@ -1,0 +1,293 @@
+[
+  {
+    "id": "almacen_reformas",
+    "prueba": "No quiere cara al público, aunque ha trabajado de camarero.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "He sido camarero varios veranos y luego estuve casi un año de reponedor en un supermercado. Lo que más me gustaba era cuando llegaba el camión y había que colocarlo todo en la parte de atrás.",
+        "no_quiero": "No me gusta estar todo el día de cara al público, acabo quemado de aguantar a la gente.",
+        "habilidades": "Se me dan bien las reformas. Ayudo a mi tío los fines de semana: hemos puesto suelos, pintado y cambiado un baño entero.",
+        "entorno": "Prefiero moverme y hacer cosas con las manos, no estar sentado en una oficina. Si es en un equipo pequeño, mejor.",
+        "condiciones": "No puedo trabajar de noche.",
+        "formacion_previa": "Carné B y curso de manipulador de alimentos."
+      },
+      "acepta_formacion": true
+    },
+    "esperadas": {
+      "almacén": [
+        "Mozo/a de almacén",
+        "Operario/a de logística de almacén",
+        "Responsable de pedidos de almacén",
+        "Operador/a de carretilla elevadora"
+      ],
+      "reformas": ["Albañil", "Pintor/a de obra", "Alicatador/a", "Solador/a", "Escayolista"],
+      "instalaciones y montaje": [
+        "Fontanero/a",
+        "Electricista doméstico/a",
+        "Instalador/a de cocinas",
+        "Montador/a de muebles"
+      ],
+      "reparto y mudanzas": ["Conductor/a de vehículo de reparto", "Mozo/a de mudanzas"]
+    },
+    "rechazadas": ["Camarero/a", "Recepcionista", "Teleoperador/a"]
+  },
+  {
+    "id": "cuidados_familia",
+    "prueba": "Sin empleo formal: toda su experiencia es cuidar de su familia.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Nunca he tenido un contrato. He criado a mis tres hijos y los últimos seis años he cuidado de mi madre, que tenía alzhéimer: la aseaba, le daba la medicación y la acompañaba al médico. Fue duro, pero me sentía útil.",
+        "no_quiero": "No me veo en una cadena de montaje ni delante de un ordenador todo el día sin hablar con nadie.",
+        "habilidades": "Tengo mucha paciencia y sé escuchar. Las vecinas me llaman cuando necesitan que alguien se quede con los niños o con sus padres.",
+        "entorno": "Con personas, ayudándolas en su día a día. Me da igual que sea en una casa o en un centro.",
+        "condiciones": "Necesito un horario que me deje recoger a mi hija pequeña del colegio a las cinco."
+      },
+      "acepta_formacion": true
+    },
+    "esperadas": {
+      "personas mayores": [
+        "Cuidador/a en residencia de adultos",
+        "Cuidador/a",
+        "Técnico/a de atención sociosanitaria",
+        "Técnico/a de atención sociosanitaria a personas en el domicilio"
+      ],
+      "sanidad": [
+        "Auxiliar de enfermería",
+        "Técnico/a de cuidados auxiliares de enfermería",
+        "Celador/a sanitario/a"
+      ],
+      "discapacidad": ["Cuidador/a de personas con discapacidad", "Asistente en educación especial"],
+      "infancia": ["Cuidador/a infantil", "Auxiliar de educación infantil", "Niñero/a"]
+    },
+    "rechazadas": ["Grabador/a de datos", "Trabajador/a de fábrica", "Empleado/a de oficina"]
+  },
+  {
+    "id": "cocina_sin_noches",
+    "prueba": "Las condiciones de horario descartan profesiones que por lo demás encajan.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Estuve cuatro años en la cocina de un restaurante y ahora echo una mano en el comedor de un colegio. Lo que más disfruto es preparar los platos y que salga todo a tiempo.",
+        "no_quiero": "Atender mesas no va conmigo, ni estar en la barra. Prefiero quedarme dentro.",
+        "habilidades": "En casa hago tartas y galletas para los cumpleaños de toda la familia. Soy una persona muy limpia y organizada.",
+        "entorno": "Entre fogones o en un obrador, con un equipo que se lleve bien y con las cosas en su sitio.",
+        "condiciones": "Ni noches ni madrugadas, por eso dejé el restaurante. Tengo que estar en casa por la noche.",
+        "formacion_previa": "Manipulador de alimentos y un curso de alérgenos."
+      },
+      "acepta_formacion": false
+    },
+    "esperadas": {
+      "cocina": [
+        "Cocinero/a",
+        "Cocinero/a especializado/a en cocina industrial",
+        "Ayudante de cocina",
+        "Auxiliar de cocina"
+      ],
+      "dulce": ["Pastelero/a", "Repostero/a", "Chocolatero/a"],
+      "elaboración de alimentos": [
+        "Operario/a de producción de alimentos",
+        "Fabricante de pasta",
+        "Operario/a de preparados cárnicos"
+      ]
+    },
+    "rechazadas": ["Camarero/a", "Barman", "Hornero/a de panadería"]
+  },
+  {
+    "id": "campo_animales",
+    "prueba": "Trabajo al aire libre, y un rechazo dentro de su propio sector (hacer daño a animales).",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Vivo en un pueblo y he hecho de todo: la vendimia, la aceituna y unos meses en una granja de ovejas. Lo mejor era estar con los animales.",
+        "no_quiero": "Encerrarme entre cuatro paredes. Y nada de hacer daño a los animales, eso no podría.",
+        "habilidades": "Tengo un huerto y tres perros recogidos de la calle. Sé podar, regar y arreglar una valla.",
+        "entorno": "Al aire libre, haga frío o calor, y a mi ritmo. No necesito tener mucha gente alrededor.",
+        "formacion_previa": "Carné B y el de tractor."
+      },
+      "acepta_formacion": false
+    },
+    "esperadas": {
+      "ganadería": ["Operario/a de explotación ganadera", "Ganadero/a", "Pastor/a"],
+      "cuidado de animales": ["Cuidador/a de animales", "Mozo/a de cuadra", "Trabajador/a de refugio de animales"],
+      "jardines y monte": [
+        "Peón/a de jardinería",
+        "Operario/a de horticultura",
+        "Operario/a forestal",
+        "Podador/a de árboles"
+      ],
+      "campo": ["Operario/a agrícola", "Recolector/a de frutas y verduras", "Operario/a de viñedos"]
+    },
+    "rechazadas": ["Matarife", "Empleado/a de oficina", "Teleoperador/a"]
+  },
+  {
+    "id": "tienda_ropa_mando",
+    "prueba": "Tiene experiencia de mando, así que deberían salir profesiones con_experiencia.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Llevo doce años en una tienda de ropa. Los tres últimos he llevado el turno de tarde: hacía los horarios de cinco personas, cerraba la caja y formaba a las nuevas. Esa parte de organizar es la que más me gustó.",
+        "no_quiero": "Vender por teléfono o ir llamando a las puertas. Tampoco quiero estar sin hablar con nadie en una nave.",
+        "habilidades": "Tengo buen ojo para combinar ropa, mis amigas me piden que las acompañe de compras. Y sé calmar a un cliente enfadado.",
+        "entorno": "Tratando con gente, en un sitio agradable y con un equipo al que pueda ayudar a hacerlo bien."
+      },
+      "acepta_formacion": false
+    },
+    "esperadas": {
+      "mando en tienda": [
+        "Supervisor/a de tienda",
+        "Gerente de tienda",
+        "Gerente de tienda de ropa",
+        "Responsable de sección de un comercio"
+      ],
+      "venta": [
+        "Vendedor/a especializado/a en ropa",
+        "Vendedor/a especializado/a en cosmética y perfumería",
+        "Vendedor/a especializado/a en zapatería y marroquinería"
+      ],
+      "asesoramiento de imagen": ["Asistente de compras personales", "Estilista personal"],
+      "recepción": [
+        "Recepcionista",
+        "Azafato/a de información y acogida",
+        "Recepcionista de alojamientos turísticos"
+      ]
+    },
+    "rechazadas": ["Teleoperador/a", "Vendedor/a a domicilio", "Trabajador/a de fábrica"]
+  },
+  {
+    "id": "informatica_autodidacta",
+    "prueba": "Lo que le gusta es su afición y no tiene nada que ver con su experiencia, que rechaza.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Dos años cogiendo llamadas en una centralita de una compañía de móviles. No disfruté nada, salvo cuando un cliente tenía un problema con el router y conseguía que le funcionara.",
+        "no_quiero": "Volver a estar al teléfono con un guion, y tener que vender o llegar a objetivos de ventas.",
+        "habilidades": "Monto ordenadores por piezas, cambio pantallas de móviles a mis amigos y estoy aprendiendo a programar con vídeos. He hecho un juego pequeño y una página para el equipo de fútbol.",
+        "entorno": "Delante de un ordenador o con un cacharro abierto en la mesa, buscando el fallo con tranquilidad.",
+        "formacion_previa": "La ESO y un curso online de Python."
+      },
+      "acepta_formacion": true
+    },
+    "esperadas": {
+      "soporte": ["Técnico/a de TIC", "Agente del servicio de asistencia de TIC"],
+      "reparación": [
+        "Técnico/a de reparación de equipos de hardware de ordenadores",
+        "Técnico/a reparador/a de telefonía móvil",
+        "Técnico/a reparador/a de electrónica de consumo"
+      ],
+      "redes y sistemas": [
+        "Administrador/a de redes de TIC",
+        "Técnico/a de redes de TIC",
+        "Administrador/a de sistemas de TIC"
+      ],
+      "desarrollo": ["Desarrollador/a web", "Desarrollador/a de software", "Desarrollador/a de videojuegos"]
+    },
+    "rechazadas": ["Teleoperador/a", "Agente de centro de atención al cliente", "Representante comercial"]
+  },
+  {
+    "id": "conductor_sin_peso",
+    "prueba": "Una condición física descarta profesiones muy parecidas a su experiencia.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Veinte años con el camión, primero en obras y después llevando palés por toda España. Me gusta conducir y conocer las carreteras, y también disfrutaba cuando me dejaban mover las máquinas en la obra.",
+        "no_quiero": "Meterme en una oficina con papeles. Y descargar el camión a mano, que de eso ya he tenido bastante.",
+        "habilidades": "Conduzco lo que me pongan y nunca he tenido un accidente. En mi tiempo libre le hago el mantenimiento al coche.",
+        "entorno": "Al volante y por mi cuenta, o llevando una máquina. No me importa tratar con gente si es con calma.",
+        "condiciones": "No puedo cargar peso.",
+        "formacion_previa": "Carné C+E, el CAP y la tarjeta del tacógrafo."
+      },
+      "acepta_formacion": false
+    },
+    "esperadas": {
+      "mercancías": [
+        "Conductor/a de vehículo de carga",
+        "Conductor/a de camión de transporte de mercancías peligrosas"
+      ],
+      "viajeros": ["Conductor/a de autobús", "Taxista", "Chófer privado/a"],
+      "maquinaria": [
+        "Operador/a de excavadora",
+        "Operador/a de buldócer",
+        "Operador/a de grúa móvil",
+        "Operador/a de carretilla elevadora"
+      ]
+    },
+    "rechazadas": ["Mozo/a de mudanzas", "Conductor/a de camión de mudanzas", "Estibador/a"]
+  },
+  {
+    "id": "imagen_costura",
+    "prueba": "Quiere dejar el único sector en el que ha trabajado.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Siempre he trabajado limpiando: portales, oficinas y un hotel. No es que lo disfrutara, pero me gustaba ver la habitación perfecta al acabar.",
+        "no_quiero": "Seguir limpiando, quiero cambiar de vida. Tampoco quiero un trabajo en el que todos los días sean iguales.",
+        "habilidades": "Peino y maquillo a mis primas para las bodas y me salen muy bien los recogidos. También coso: arreglo bajos y me hago mis propios vestidos.",
+        "entorno": "En un sitio bonito, haciendo algo creativo con las manos y viendo la cara de la gente cuando le gusta el resultado."
+      },
+      "acepta_formacion": true
+    },
+    "esperadas": {
+      "peluquería": ["Peluquero/a", "Barbero/a", "Estilista capilar"],
+      "estética": ["Esteticista", "Manicuro/a", "Maquillador/a"],
+      "costura": ["Modisto/a", "Sastre/a", "Patronista de prendas de vestir"]
+    },
+    "rechazadas": ["Operario/a de limpieza de edificios", "Camarero/a de pisos", "Limpiador/a doméstico/a"]
+  },
+  {
+    "id": "oficina_oposicion",
+    "prueba": "Deberían salir profesiones de nivel oposicion.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Seis años en la caja de un supermercado. Lo que mejor llevaba era cuadrar el dinero al final del día, nunca me faltaba un céntimo.",
+        "no_quiero": "Estar de pie ocho horas, los turnos que cambian cada semana y trabajar los domingos.",
+        "habilidades": "Llevo las cuentas de mi comunidad de vecinos en una hoja de Excel y les ayudo con los papeles del ayuntamiento. Me gusta tenerlo todo ordenado y archivado.",
+        "entorno": "En una mesa, con tareas claras y un horario fijo. Busco algo estable para toda la vida, no me importaría ponerme a estudiar una oposición.",
+        "formacion_previa": "Bachillerato y un curso de Excel."
+      },
+      "acepta_formacion": true
+    },
+    "esperadas": {
+      "administración": [
+        "Empleado/a administrativo/a",
+        "Empleado/a de oficina",
+        "Asistente de gestión",
+        "Secretario/a"
+      ],
+      "cuentas": [
+        "Empleado/a de contabilidad",
+        "Administrativo/a contable",
+        "Administrativo/a de nóminas",
+        "Técnico/a medio/a en contabilidad"
+      ],
+      "administración pública": [
+        "Auxiliar judicial",
+        "Empleado/a administrativo/a de registro civil",
+        "Empleado/a de agencia tributaria",
+        "Empleado/a de tramitación judicial"
+      ],
+      "archivo y datos": [
+        "Empleado/a administrativo/a de archivos",
+        "Grabador/a de datos",
+        "Asistente bibliotecario/a"
+      ]
+    },
+    "rechazadas": ["Cajero/a", "Reponedor/a", "Supervisor/a de cajas"]
+  },
+  {
+    "id": "respuestas_cortas",
+    "prueba": "Respuestas muy cortas y con faltas, cerca del mínimo de 20 caracteres.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "e limpiado casas y e trabajado en la fruta",
+        "no_quiero": "ablar por telefono, me cuesta el idioma",
+        "habilidades": "soy rapida y no me canso, plancho muy bien",
+        "entorno": "tranquila con mis compañeras, sin jefes encima"
+      },
+      "acepta_formacion": false
+    },
+    "esperadas": {
+      "limpieza": ["Operario/a de limpieza de edificios", "Camarero/a de pisos", "Limpiador/a doméstico/a"],
+      "campo y envasado": [
+        "Envasador/a de frutas y verduras",
+        "Recolector/a de frutas y verduras",
+        "Operario/a de línea de envasado y embotellado"
+      ],
+      "lavandería": ["Operario/a de lavandería", "Empleado/a de lavandería", "Planchador/a de lavandería"]
+    },
+    "rechazadas": ["Teleoperador/a", "Recepcionista", "Vendedor/a"]
+  }
+]
