@@ -3,7 +3,13 @@ name = "orientai-backend"
 version = "0.1.0"
 description = "API y datos del itinerario de adultos de OrientAI"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.0",
+    "google-genai>=3.9.0",
+    "pydantic-settings>=2.16.4",
+    "slowapi>=0.1.10",
+    "uvicorn>=0.56.0",
+]
 
 [tool.uv]
 package = false
@@ -12,4 +18,10 @@ package = false
 dev = [
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",
+    "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-m 'not gemini'"
+markers = ["gemini: llama a Gemini de verdad (necesita la clave y gasta): uv run pytest -m gemini"]
