@@ -1,15 +1,29 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-type Props = { to: string; children: ReactNode }
+const variantes = {
+  primary: 'bg-coral text-white shadow-coral-oscuro hover:bg-coral-hover hover:text-white',
+  secondary: 'border-2 border-arena-oscuro text-tinta hover:bg-beis hover:text-tinta',
+}
 
-export default function Button({ to, children }: Props) {
-  return (
-    <Link
-      to={to}
-      className="inline-flex min-h-12 items-center rounded-full bg-coral px-6 font-semibold text-white no-underline shadow-relieve shadow-coral-oscuro pressable hover:bg-coral-hover hover:text-white"
-    >
+type Props = {
+  /** Con `to` es un enlace; sin él, un botón. */
+  to?: string
+  type?: 'button' | 'submit'
+  variant?: keyof typeof variantes
+  onClick?: () => void
+  children: ReactNode
+}
+
+export default function Button({ to, type = 'button', variant = 'primary', onClick, children }: Props) {
+  const className = `inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 font-semibold no-underline shadow-relieve pressable ${variantes[variant]}`
+  return to ? (
+    <Link to={to} onClick={onClick} className={className}>
       {children}
     </Link>
+  ) : (
+    <button type={type} onClick={onClick} className={className}>
+      {children}
+    </button>
   )
 }

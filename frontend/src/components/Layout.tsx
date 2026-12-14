@@ -1,16 +1,17 @@
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import Footer from './Footer'
 import Header from './Header'
 
-// Página base: cabecera y pie comunes; cada pantalla se pinta en el Outlet.
+// Página base: cabecera común y, solo en la portada, el pie; cada pantalla se pinta en el Outlet.
 export default function Layout() {
+  const { pathname } = useLocation()
   return (
     <>
       <Header />
       <main>
         <Outlet />
       </main>
-      <Footer />
+      {pathname === '/' && <Footer />}
     </>
   )
 }
