@@ -1,0 +1,374 @@
+esco_id,titulo,nivel,motivo
+http://data.europa.eu/esco/occupation/bd5a2f44-fc06-45fd-909b-3a4001c8b8a3,soldado de infantería,directo,"Se entra con la ESO y unas pruebas, sin academia militar"
+http://data.europa.eu/esco/occupation/ba3bacd4-73e9-4861-a9c0-f89f1f28055a,contratista principal de obras de construcción,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/784c98c2-96bd-4610-8da3-87d80f136285,jefe de almacén de cueros acabados/jefa de almacén de cueros acabados,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/2f5de1ab-eddf-4715-8193-e994912c22ea,jefe de almacén/jefa de almacén,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/b39a74a2-37fe-4fdc-ba8e-5bbbbdce2d89,jefe de estación/jefa de estación,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/8f928d49-da89-4d07-9123-2151a4d276d4,responsable de mudanzas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/db4057de-0c5a-4f68-8f81-2c0765978afb,responsable de recepción y acogida del público,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/3a4c4e33-ee34-4abe-ba5c-26f9037d292f,director comercial regional/directora comercial regional,requiere_universidad,Puesto directivo: lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/7dec82e0-3bfc-4c48-812d-c2095bfe05bb,director de grandes almacenes/directora de grandes almacenes,requiere_universidad,Puesto directivo: lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d,director de ventas y de cuentas de clientes/directora de ventas y de cuentas de clientes,requiere_universidad,Puesto directivo: lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/1b3e150f-8ec1-47e2-a2ef-d02632efe0d5,gerente de farmacia y tienda de productos médicos,requiere_universidad,La ley exige una carrera sanitaria al responsable
+http://data.europa.eu/esco/occupation/f88fb9dd-5a46-4086-a284-b1992174e55c,gerente de óptica,requiere_universidad,La ley exige una carrera sanitaria al responsable
+http://data.europa.eu/esco/occupation/dd25a2b0-add0-4ae2-bd85-bb644e0d0c39,director de centro de llamadas/directora de centro de llamadas,requiere_universidad,Puesto directivo: lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/a8ccc522-f57d-4800-a821-2e5c910e8301,técnico de ensayos químicos/técnica de ensayos químicos,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/e011f10f-e172-43ce-bfd9-fb56e426c0c9,agente rural,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/615920c5-4f63-4eb3-8b60-afaaed3ab1ff,técnico de mantenimiento y reparación/técnica de mantenimiento y reparación,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/2bf5169b-2c89-451a-9274-e2b4bc1f9487,técnico en tecnología de la confección textil/técnica en tecnología de la confección textil,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/95cd3d64-20d0-4681-857d-d6c63d07349f,maestro cervecero/maestra cervecera,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/d2df16f3-87d7-4c6e-a640-95cee39a8f4e,maestro sidrero/maestra sidrera,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/efa81635-9125-4276-8902-9deb12170ea7,interiorista,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/1d8f8111-79dd-41dc-aa2a-12f3192dde3c,diseñador de automóviles/diseñadora de automóviles,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/ab7bccb2-6f81-4a3d-a0c0-fca5d47d2775,diseñador industrial/diseñadora industrial,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/6833077e-e521-4605-bc1a-893f4b3d811c,especialista en el desarrollo de productos textiles,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/6d765c21-267d-4d3d-a989-9b7596670477,especialista en tintes para productos textiles,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/2561879a-dd0a-454e-ae6e-9be6c488eb56,técnico del catastro/técnica del catastro,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/0abed785-00f8-4692-9f5f-f2b56efdb829,terapeuta de masaje para animales,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/d18deca3-3063-4970-9ddc-e3c70404a28c,higienista bucodental,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/76bded28-876a-40b2-9efb-3123c8f14cf6,técnico en prótesis dentales/técnica en prótesis dentales,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/7b74626d-b487-48a1-9e80-47faf9928210,técnico en farmacia/técnica en farmacia,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/8a53f8d3-d995-4c7b-a70d-d79f76bdcb3f,dietista,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/82cbe20d-967c-4161-9ecd-eafc724d171c,asistente de terapia ocupacional,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/4f08cd74-71c6-43aa-88d4-841e5bb677f7,auxiliar de podología,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/d117ef65-b253-4f04-bc85-353ef853443a,citotecnólogo/citotecnóloga,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/5efb4fff-8c5f-4697-9587-034d9f6af094,técnico de imagen en medicina nuclear/técnica de imagen en medicina nuclear,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/4a5b3686-eea4-4ba0-b446-33f7b6a95aed,técnico en anatomía patológica/técnica en anatomía patológica,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/7d092380-1c2e-48fe-81de-0d191b4e96d6,técnico en imagen para diagnóstico/técnica en imagen para diagnóstico,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/2e8820ba-5b2d-4572-92a1-942dbd02a6d6,técnico en laboratorio clínico y biomédico/técnica en laboratorio clínico y biomédico,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/500b7b14-507c-4c49-816d-c1d0b05b85e4,técnico en ortoprótesis y productos de apoyo/técnica en ortoprótesis y productos de apoyo,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/7639a601-6db0-41ed-9fb0-813d9b8beb05,técnico en radiología/técnica en radiología,con_fp,Hay un ciclo de FP sanitario
+http://data.europa.eu/esco/occupation/39d7dca7-5e0b-4308-889e-9e3d22a3cb56,profesor de autoescuela/profesora de autoescuela,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/eda0d957-3c3c-4139-b89a-a18bc9e18897,contable,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/21af40bb-2ae3-4fc7-9b28-d2cdd8308912,asistente de promoción de ventas,con_fp,Hay ciclos de FP de marketing y comercio
+http://data.europa.eu/esco/occupation/47e81c7f-2d04-4a60-a8ff-9913c36d8344,ayudante de marketing,con_fp,Hay ciclos de FP de marketing y comercio
+http://data.europa.eu/esco/occupation/356227b9-2263-4dbd-81e9-7dfc6d3f3af7,especialista en marketing en línea,con_fp,Hay ciclos de FP de marketing y comercio
+http://data.europa.eu/esco/occupation/137b1d11-c4bc-4016-89ba-45345d4c71f0,gestor de la información para las redes sociales/gestora de la información para las redes sociales,con_fp,Hay ciclos de FP de marketing y comercio
+http://data.europa.eu/esco/occupation/8529edc5-96ad-4cde-b34a-f86ad3753e4d,ingeniero de ventas/ingeniera de ventas,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/ab762f91-d737-485f-a85c-67cab92dee01,visitador médico/visitadora médica,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/6e591f17-65c1-4a24-af2a-ca7862d4625e,representante técnico de ventas de equipo electrónico y de telecomunicaciones/representante técnica de ventas de equipo electrónico y de telecomunicaciones,con_fp,Hay ciclos de FP de marketing y comercio
+http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c,desarrollador de interfaces de usuario/desarrolladora de interfaces de usuario,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/781a6350-e686-45b9-b075-e4c8d5a05ff7,desarrollador de software en la nube/desarrolladora de software en la nube,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1,desarrollador de software/desarrolladora de software,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/bb6198c4-1d3e-40b9-9cc4-ad2dd9d7c74b,desarrollador de software para dispositivos móviles industriales/desarrolladora de software para dispositivos móviles industriales,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/57af9090-55b4-4911-b2d0-86db01c00b02,desarrollador de software para sistemas empotrados/desarrolladora de software para sistemas empotrados,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/cc325a8f-702e-4bf0-893f-5b5d456475ad,gestor de identidad en la nube/gestora de identidad en la nube,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/731f38f1-b08f-4dd5-a25e-f8627c038273,probador de integración de las TIC/probadora de integración de las TIC,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/52d5edc9-7902-4cd3-8b06-6bd77c98d440,probador de sistemas de TIC/probadora de sistemas de TIC,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/106f79e4-6264-45f1-9e7a-297435cd684b,probador de software/probadora de software,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/33e4f026-a823-4ffc-99e4-60d3fe597a1e,probador de videojuegos/probadora de videojuegos,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/8c57af09-719c-42b3-be40-6ed4946236cc,administrador de bases de datos/administradora de bases de datos,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/b11e1742-5e28-4270-b081-b0193d85ee7d,desarrollador de bases de datos/desarrolladora de bases de datos,con_fp,Hay un ciclo de FP específico de informática
+http://data.europa.eu/esco/occupation/b06a1dde-e5a1-4219-9491-2bedd0282e4b,escritor/escritora,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/e55e1a62-eab4-4829-a71e-e0d294cacf6b,letrista,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/ac80b511-fd22-4edf-8570-e531704778bd,bloguero/bloguera,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/51ec004e-aec8-4f89-b114-952bcc56b0b0,vloguero/vloguera,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/374d925a-107b-4c99-bc8b-75483441f062,pintor/pintora,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/09a40a9a-2b60-422c-abe4-96d829bc27df,restaurador de arte/restauradora de arte,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/ce8145f5-d7ea-40ea-b12e-ef168f11184a,artista sonoro/artista sonora,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/6581aa0d-c807-4091-84cc-bc041f962ab1,cantante,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/f6803a58-91d9-4251-9a07-09fc387cec16,músico/música,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/1d4a4baf-4073-43bd-ac72-ff7d443273ff,pinchadiscos,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/07b91f36-8272-493a-8e1c-5625e77efe68,bailarín/bailarina,directo,No exige título: cuenta la práctica
+http://data.europa.eu/esco/occupation/2f372afe-d513-4357-abe1-e5e0b5cf9ae5,director de iluminación/directora de iluminación,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/ac734172-ae9a-41ab-80a0-a7b33694e027,editor/editora de cine y televisión de cine y televisión,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/ef0363cf-361a-47df-9431-d94afb757ce0,productor de pódcast/productora de pódcast,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/ce7d3362-5383-47d1-b66f-57b021c3d862,productor de radio/productora de radio,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/5ff7a990-a306-40c2-9224-b2bf7f15b2f9,productor/productora musical,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/56bff5e1-3c76-4f45-b50e-e3a59bf1053e,supervisor/supervisora de postproducción,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/0dce2f9b-eda5-4dc4-ba74-36eeed8c9a44,audiodescriptor/audiodescriptora,con_fp,Hay ciclos de FP de imagen y sonido
+http://data.europa.eu/esco/occupation/83e45d86-1bce-45c5-ba8b-097738f9f28b,presentador de informativos en televisión o radio/presentadora de informativos en televisión o radio,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/4efdf62f-a1d9-450e-aebc-2d6a6110f05d,artista comunitario/artista comunitaria,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/326027fc-5408-47cd-9b32-fbe770dbbe80,especialista en control y aseguramiento de la calidad en la construcción,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/0f5cc4eb-925d-4b99-be6d-b0964a253a9a,ingeniero técnico civil/ingeniera técnica civil,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/6293a718-3fcd-433f-a010-0899821a51b7,inspector de puentes/inspectora de puentes,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/6d1e2801-3ab0-4d74-ac27-918339e8db64,inspector de seguridad de obras de construcción/inspectora de seguridad de obras de construcción,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/f0e479d9-7afd-40b1-b60f-b68c400c15fb,inspector técnico de edificios/inspectora técnica de edificios,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/3f54ceba-3c4e-4ba1-8ddb-9e49a881a60a,responsable de seguridad de obras de construcción,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/624986f9-21ef-4cdf-8cf6-8407a337ec2f,topógrafo/topógrafa,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/9aa2a36f-296e-45fe-9798-b7839e0ed389,ingeniero técnico en electricidad/ingeniera técnica en electricidad,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/51c7015c-dc81-4fcb-b15f-619a4656a9fe,ingeniero técnico en electromecánica/ingeniera técnica en electromecánica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/2bb8adee-2b84-4d7b-84f9-0620bc09ada8,ingeniero técnico de instrumentación/ingeniera técnica de instrumentación,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/26e1add0-da3f-4ed6-aa91-791cb550146f,ingeniero técnico de microsistemas/ingeniera técnica de microsistemas,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/27811419-407f-4868-a388-2f7df7aafd91,ingeniero técnico en electrónica/ingeniera técnica en electrónica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/38a7f453-a7f0-45d2-a74d-5b92506e4a21,ingeniero técnico en informática especializado en desarrollo de hardware/ingeniera técnica en informática especializada en desarrollo de hardware,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/0ea36a48-a27d-4515-b61f-3cab395cf60f,ingeniero técnico en microelectrónica/ingeniera técnica en microelectrónica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/dcfeb6e4-f39d-49fb-96cd-23292fb3e037,ingeniero técnico en optoelectrónica/ingeniera técnica en optoelectrónica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/631e504f-0db4-4e03-bf90-3f00d550170f,ingeniero técnico en sensórica/ingeniera técnica en sensórica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/30641348-f9f2-4fe5-ab8c-fe6ff9931a54,ingeniero técnico especializado en productos sanitarios/ingeniera técnica especializada en productos sanitarios,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/b9296f1a-a68b-4ac7-9904-f2cf1374fbaf,analista de resistencia de materiales,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/05a55bb3-68d6-4ff0-83fd-46a68a45a598,ingeniero técnico aeroespacial/ingeniera técnica aeroespacial,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/444c9aa9-578d-4a9a-9949-99ef1bacb20e,ingeniero técnico de automoción/ingeniera técnica de automoción,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/3ce9c89d-6f1a-48b5-942d-386e46e2fd06,ingeniero técnico de climatización/ingeniera técnica de climatización,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/0f2c04f1-9001-4a77-884f-1ea16949f6f6,ingeniero técnico de material rodante/ingeniera técnica de material rodante,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/edf2e989-d7c5-496e-b365-81fc5cb9eb39,ingeniero técnico de mecatrónica/ingeniera técnica de mecatrónica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/b31e404e-9af6-457d-a58a-208f612eeba3,ingeniero técnico de mecánica/ingeniera técnica de mecánica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/d2af4f6b-c990-4d8e-bb17-befca23a307a,ingeniero técnico de optomecánica/ingeniera técnica de optomecánica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/11833a96-fc27-4b03-a53d-892ac891a2bb,ingeniero técnico de producción/ingeniera técnica de producción,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/3046f16d-1f7d-408f-b9a5-155410fbd2ea,ingeniero técnico en sistemas neumáticos/ingeniera técnica en sistemas neumáticos,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/04849c5c-9236-4a75-aabb-11c6d03e459c,ingeniero técnico naval/ingeniera técnica naval,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/384ed128-e86e-4dd8-96ff-b6e6657cb027,inspector naval/inspectora naval,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/a9b20949-897b-481f-8642-d1f69263baff,supervisor de mantenimiento industrial/supervisora de mantenimiento industrial,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/35bc3847-58ad-46f5-8921-e58acc2762a6,ingeniero técnico químico/ingeniera técnica química,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/9ce12690-c3bf-4135-b7a5-b666bb8c68f5,ingeniero técnico de minas/ingeniera técnica de minas,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/f83f19ca-b816-484a-b8be-92b7785121ea,inspector de seguridad minera/inspectora de seguridad minera,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/364cb5ca-3002-425f-b815-aefa513df78a,arquitecto técnico especializado en diseño técnico/arquitecta técnica especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/1c9937fe-5eaa-4f7e-ba31-77e6e7db022c,ingeniero técnico aeroespacial especializado en diseño técnico/ingeniera técnica aeroespacial especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/30aef4c6-49ca-4464-bf82-78ed88b3eb9b,ingeniero técnico civil especializado en diseño técnico/ingeniera técnica civil especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/341b405b-12cd-4ece-9b4b-cbfae3551ea3,ingeniero técnico de automoción especializado en diseño técnico/ingeniera técnica de automoción especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/3f73120d-cece-4848-9fb4-61fdbaa7eba5,ingeniero técnico de material rodante especializado en diseño técnico/ingeniera técnica de material rodante especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/c52129d9-4656-4ce8-ba13-8a72a51d5400,ingeniero técnico en desarrollo de productos especializado en diseño/ingeniera técnica en desarrollo de productos especializada en diseño,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/38240cc5-d1d9-4de9-9480-29c51da291eb,ingeniero técnico en mecánica especializado en diseño técnico/ingeniera técnica en mecánica especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/2ac509e8-2850-42c3-b11d-d24077a7921b,ingeniero técnico naval especializado en diseño técnico/ingeniera técnica naval especializada en diseño técnico,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/8b828b9f-e41a-48d1-9d35-2c4378279a79,coordinador del cumplimiento de los requisitos técnicos y de calidad de infraestructuras de gasoductos y oleoductos/coordinadora del cumplimiento de los requisitos técnicos y de calidad de infraestructuras de gasoductos y oleoductos,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/5791a961-4717-4230-a245-a4082a675f04,ingeniero técnico de automatización/ingeniera técnica de automatización,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/998a0bf4-b1be-42ab-aee5-0096c9be3319,ingeniero técnico de control de calidad/ingeniera técnica de control de calidad,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/250d6493-68ab-4d69-ba67-c10293a20f49,ingeniero técnico de fotónica/ingeniera técnica de fotónica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/53be4843-8f31-4645-b25c-9a5bbb04f6b6,ingeniero técnico de procesos/ingeniera técnica de procesos,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/42381741-f3a7-4b26-b35c-da6fad9f1cfd,ingeniero técnico en diseño y desarrollo de productos/ingeniera técnica en diseño y desarrollo de productos,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/7833d5cd-873d-4fdd-b2f8-9762d68494a7,ingeniero técnico en robótica/ingeniera técnica en robótica,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/bcc21c63-7eee-4520-8fa7-43eefd389668,ingeniero técnico industrial/ingeniera técnica industrial,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/3288a2fe-4934-47c8-ad0b-11b16c9cd461,inspector de instalaciones y de seguridad industrial/inspectora de instalaciones y de seguridad industrial,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/c8ee6499-7613-4c02-9edf-2a0edcf47705,inspector de seguridad aérea/inspectora de seguridad aérea,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/23993e79-a0a0-4155-9f62-68e14ee65dab,gerente de explotación minera,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/5c14982e-375d-47c5-9ea1-e9bcf3884643,supervisor de mina/supervisora de mina,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/623958d6-775c-4586-b928-86582d9d1b69,planificador/planificadora de producción de alimentos,con_fp,No es un puesto de mando: hay ciclos de FP
+http://data.europa.eu/esco/occupation/952c766a-db5c-42b2-809d-d14cbb02cdb6,técnico de procesamiento de productos lácteos/técnica de procesamiento de productos lácteos,con_fp,No es un puesto de mando: hay ciclos de FP
+http://data.europa.eu/esco/occupation/b2eacfdf-5de5-4e8c-a8cb-3d32e201c210,operador de reactor en central nuclear/operadora de reactor en central nuclear,requiere_universidad,"Central nuclear: licencia especial y, normalmente, carrera"
+http://data.europa.eu/esco/occupation/f33a70bd-c5b6-495d-8e0c-5e2c6e56d93e,operador de sala de control en central nuclear/operadora de sala de control en central nuclear,requiere_universidad,"Central nuclear: licencia especial y, normalmente, carrera"
+http://data.europa.eu/esco/occupation/cbdbe324-81fe-48da-a8f7-0106dd94a05b,supervisor de planta de tratamiento de gas/supervisora de planta de tratamiento de gas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/7afeee90-5672-470d-b061-24ffaafb2fc9,gerente de refinería,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/b9e51ff4-d7fb-4653-bc72-65086ffc6e65,asesor técnico vitícola/asesora técnica vitícola,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/ac036ea7-883a-4265-96d5-c02bbe6667e1,supervisor de establecimiento de acuicultura/supervisora de establecimiento de acuicultura,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/cd19e8d1-6abd-4c99-a9bb-85e7c30aca31,ingeniero jefe naval/ingeniera jefe naval,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/6ce86c90-36cc-43ef-a1e0-885d8151f976,ingeniero naval especializado en maquinaria y sistemas eléctricos/ingeniera naval especializada en maquinaria y sistemas eléctricos,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/9dbbeb2c-0d51-4c03-8ef6-8dfa7360db22,ingeniero técnico naval/ingeniera técnica naval,requiere_universidad,"En España, ingeniero técnico y arquitecto técnico son títulos universitarios"
+http://data.europa.eu/esco/occupation/ee646fa1-3f09-4e43-9275-3aa958ca00ae,capitán de barco en el transporte fluvial/capitana de barco en el transporte fluvial,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/6474e4d4-e3a6-4e88-83ee-971ebbf954e9,timonel,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/27a88c48-1d09-4a8c-a82a-a61ea16476d9,piloto de drones,directo,Basta una licencia o un curso corto
+http://data.europa.eu/esco/occupation/57a73b7c-cf10-4852-b067-c25833fa149e,perfusionista,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/82b5c6dc-6a4d-4415-80d8-5cfedfc54de7,asistente de ensayos clínicos,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/289c7385-2342-4a4e-b0b1-7b2e977aea79,especialista en terapias alternativas para animales,excluida,Terapia alternativa
+http://data.europa.eu/esco/occupation/c7ad889f-10fc-4346-b740-bd479ad82b47,trabajador/trabajadora social en educación sanitaria y promoción de la salud,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/6e0e068b-cd5c-4400-8899-54056087fa14,óptico/óptica,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/ceda6443-e1dd-4890-b018-42318e3abac2,sofrólogo/sofróloga,excluida,Terapia alternativa
+http://data.europa.eu/esco/occupation/0b5dfc02-b825-4445-811d-d39ed442657e,enfermero especializado en atención de urgencias/enfermera especializada en atención de urgencias,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/d1b8c046-3867-423a-84fd-41f7be3a6d29,ayudante de psicólogo clínico,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/66ca3643-e6f3-4c75-9300-40d813185b3e,ayudante de quiropráctico,excluida,Terapia alternativa
+http://data.europa.eu/esco/occupation/abae06d8-525f-4a2d-8bbd-67b559aad8f2,controlador de la temperatura/controladora de la temperatura,directo,No exige título
+http://data.europa.eu/esco/occupation/16e65196-3449-4c88-b379-0aa98f43db2b,enfermero anestesista/enfermera anestesista,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/05a06850-d465-481e-9d68-792d4ad1da3e,cambista de divisas,directo,No exige título
+http://data.europa.eu/esco/occupation/5e4d156a-1f05-4b2c-b0f0-5abb82d52ed6,empleado bancario especializado en asesoramiento sobre cuentas bancarias/empleada bancaria especializada en asesoramiento sobre cuentas bancarias,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/8e185c49-704e-49c0-8584-a7e0b618f628,empleado bancario especializado en concesión de préstamos/empleada bancaria especializada en concesión de préstamos,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/3f277813-3cab-4c5d-bfeb-613e449b31c5,intermediario financiero para préstamos hipotecarios/intermediaria financiera para préstamos hipotecarios,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/2339733d-5a37-4031-b587-db28848e4958,especialista en ejecución de hipotecas,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/a2b81132-2147-4c8e-b250-e6290ed906ea,investigador de fraudes a seguros/investigadora de fraudes a seguros,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/bbefa1b2-521e-4d87-a7ad-9bbd0b32e271,tasador de bienes inmuebles para tributación/tasadora de bienes inmuebles para tributación,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/afc5a0f4-42e5-4bfb-910c-2b54b44f99c5,tasador de inmuebles/tasadora de inmuebles,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/e937449a-d9e0-4ab7-9ea5-4d3ac673be6d,analista de riesgos en aseguradoras,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/7bcafcd7-3f35-4a72-849c-c92b334927fd,consultor de riesgos para aseguradoras/consultora de riesgos para aseguradoras,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/d08b4700-758c-467d-ab77-d5a8029c4070,comprador público independiente/compradora pública independiente,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/29fa406d-de89-4515-be8d-0fe7bda993f1,jefe de compras/jefa de compras,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/39803100-c338-4f01-ad2c-085d488920ca,director de logística/directora de logística,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/35bedc78-1c15-4db7-9c6d-c55e9b5c7b54,gestor cultural/gestora cultural,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/dd935705-d703-40ba-9ba7-2a8a2b7651b4,administrador de fincas/administradora de fincas,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/d261a6a4-7ea7-4295-a84e-f4b1a56990d7,agente inmobiliario especializado en alquiler de propiedades/agente inmobiliaria especializada en alquiler de propiedades,directo,Agente comercial: se entra sin título
+http://data.europa.eu/esco/occupation/b915ab4a-f7b1-44bc-a5a4-585e91d31dfd,agente inmobiliario especializado en compraventa/agente inmobiliaria especializada en compraventa,directo,Agente comercial: se entra sin título
+http://data.europa.eu/esco/occupation/8ec8df02-e9dd-43b7-b416-5846ae0414ab,agente inmobiliario/agente inmobiliaria,directo,Agente comercial: se entra sin título
+http://data.europa.eu/esco/occupation/b42d8731-386b-4d34-a824-4b736feee1e5,asesor jurídico en transacciones inmobiliarias/asesora jurídica en transacciones inmobiliarias,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/0f5b4653-50b2-413a-826d-39d447480c21,director de agencia inmobiliaria/directora de agencia inmobiliaria,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/7e46c066-2b98-4eaf-bed6-9848c79902e0,inversor inmobiliario/inversora inmobiliaria,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/1da55a33-09b3-4ac7-818e-2a0fea68cecc,agente de la propiedad intelectual,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/f5332f2d-3119-4194-8b5c-d0a5d97f55ef,comercial de espacios publicitarios,directo,Agente comercial: se entra sin título
+http://data.europa.eu/esco/occupation/5a8835bf-65c7-48e3-ab2f-7ad98b3fdb59,consultor sobre propiedad intelectual/consultora sobre propiedad intelectual,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/f1ecc3c4-8212-4386-871a-6fda1b5b4d91,subastador/subastadora,directo,Agente comercial: se entra sin título
+http://data.europa.eu/esco/occupation/6e6839b6-099c-4802-906e-7f2c8203ee69,director de departamento de administración/directora de departamento de administración,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/9d2aae3e-cbfe-409f-86cc-7cef9cd0435a,supervisor de centro de atención al cliente/supervisora de centro de atención al cliente,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/6aa78e46-ce22-421f-8a75-e915ac63c9d0,supervisor de centro de llamadas/supervisora de centro de llamadas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/af355ac4-dd89-44df-99a6-bba70202d6fe,supervisor de operaciones de introducción de datos/supervisora de operaciones de introducción de datos,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/578470d7-1848-44cd-a769-96cdd64b2c37,empleado administrativo de registro civil/empleada administrativa de registro civil,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/55b4faa3-286f-4fc8-ac67-8bbb97d08820,administrador de centro educativo/administradora de centro educativo,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/bcba793e-44fe-45eb-b0fb-56772529cbab,asistente editorial,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/fcaab37b-ada2-4832-a2fd-9d64362e0280,coordinador de programas internacionales de intercambio de alumnos/coordinadora de programas internacionales de intercambio de alumnos,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/42c769cd-4c60-4bac-94d2-29a492b82b74,corrector de textos taquigráficos de tribunales/correctora de textos taquigráficos de tribunales,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/8c8b5cba-14b2-4728-b22c-eb90f1786e00,gerente de centro hospitalario,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/6296faea-1909-4943-b0e0-662b43ad855d,agente de inmigración,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/933d02c0-3dfa-418f-9c2d-470b525cc42c,controlador de equipaje de mano/controladora de equipaje de mano,directo,No exige título
+http://data.europa.eu/esco/occupation/5f16819d-50b9-475b-a2d8-607ee6d99a9d,inspector de aduanas/inspectora de aduanas,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/4a39fddb-17e7-4431-be03-613edab8d1c8,agente tributario/agente tributaria,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/c766198e-5b9c-4c85-9fef-be27c783ab19,inspector de Hacienda/inspectora de Hacienda,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/2c83f279-a1d1-4c9f-a6aa-5e5ee1850e46,inspector de la Seguridad Social/inspectora de la Seguridad Social,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/4d750b7f-f40d-447c-ba90-f5fb0ee9ef27,técnico en prestaciones sociales/técnica en prestaciones sociales,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/aaf732b5-ee19-4c82-a08f-700fb98f5ca7,agente de control de pasaportes,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/e19fe26f-0759-4bb1-af71-5bbecf3df69f,asesor sobre temas de inmigración/asesora sobre temas de inmigración,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/39c89133-bd2a-45db-b3eb-529b94daeeaf,tramitador de permisos y licencias/tramitadora de permisos y licencias,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/3cee6bea-4a19-4511-9bbb-fdf820857555,agente de investigación criminal,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/ce2b8609-34c7-40d3-a4f7-581c76bd258a,comisario de policía/comisaria de policía,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/3880e9e8-bc2b-48d9-8afc-a0f258c1c4b0,inspector de policía/inspectora de policía,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/27c5097e-a2a3-4b2e-82a6-3b874ebfb092,inspector de buque de carga/inspectora de buque de carga,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/50609eb5-9957-4cbf-9b91-6f46ce49cfad,inspector de carga y flete/inspectora de carga y flete,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/379a4f3f-4985-4764-8b2f-037946da855d,inspector de juegos de azar/inspectora de juegos de azar,con_fp,Se accede con un ciclo de FP
+http://data.europa.eu/esco/occupation/b471350e-23ce-4789-a821-5500b28cffe1,agente judicial,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/5e175ee2-6b07-4f1d-8f5e-962c36ab7bb6,auxiliar judicial,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/771a47c9-9cf4-4368-9752-2a1ea5a783d7,detective privado,requiere_universidad,La ley exige un título universitario de investigación privada
+http://data.europa.eu/esco/occupation/a7f63810-a21a-4e7e-8aa2-6637d14ea3c1,empleado de tramitación judicial/empleada de tramitación judicial,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/0f63619d-63ea-4345-81f5-4673353fe8d2,gestor procesal/gestora procesal,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/f634ce9b-68a5-4a8a-af4a-ed13fc0deba9,juez de paz,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/bac62d45-bb74-45fa-9b38-a3ebf2095212,letrado de la Administración de Justicia para gestión procesal y administrativa/letrada de la Administración de Justicia para gestión procesal y administrativa,requiere_universidad,Oposición que pide carrera
+http://data.europa.eu/esco/occupation/71c3a49a-e55e-42ce-bd3f-31f37d3cfab6,vigilante de seguridad en centros comerciales,directo,"Se entra sin título, con un carné o curso corto"
+http://data.europa.eu/esco/occupation/fc85156e-4f0b-46c4-ba66-a3b17318d932,entrenador de vida/entrenadora de vida,directo,No exige título
+http://data.europa.eu/esco/occupation/2ae76ccc-f02e-4eb6-b693-fff70ba8f409,trabajador de asistencia social a la infancia/trabajadora de asistencia social a la infancia,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/50743f62-3d5b-4ef6-b706-00d2b1adfcc3,trabajador social en residencia de personas mayores/trabajadora social en residencia de personas mayores,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/021663ca-a367-472e-a1f0-6d8ab5b2d860,tutor legal/tutora legal,requiere_universidad,Lo habitual es una carrera sanitaria o social
+http://data.europa.eu/esco/occupation/33ae2ba9-9835-410f-8ea6-e5ac991f5975,monje/monja,excluida,"Vocación religiosa, no una salida laboral"
+http://data.europa.eu/esco/occupation/58f3f9fc-c9f6-4e14-bedf-a71ace5f27c5,entrenador artístico/entrenadora artística,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/388155cc-7ab8-46c7-8051-aefc7b276c84,árbitro profesional/árbitra profesional,directo,No exige título
+http://data.europa.eu/esco/occupation/4dceca8d-9faf-487b-b342-c9d7dc209533,auxiliar de animador de actividades al aire libre/auxiliar de animadora de actividades al aire libre,directo,"Se entra sin título, con un carné o curso corto"
+http://data.europa.eu/esco/occupation/88c55070-444a-45db-abe3-7b95c40bc9ec,encargado de centro de ocio/encargada de centro de ocio,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/234be692-befb-41df-bdf0-e1b2f4eaf5e7,monitor de ocio y tiempo libre/monitora de ocio y tiempo libre,directo,"Se entra sin título, con un carné o curso corto"
+http://data.europa.eu/esco/occupation/480d2853-db07-43d4-847f-7ffdd8d368f5,fotoperiodista,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/4e4a1aa1-ca53-406e-9ca6-889d4621a0ed,encargado de los archivos de macrodatos/encargada de los archivos de macrodatos,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/949f1dc9-fb19-4212-8ac6-35ce83c88921,apuntador/apuntadora,directo,No exige título
+http://data.europa.eu/esco/occupation/40da2fc6-8cb4-4cd3-8fe3-899715905070,artista corporal,directo,No exige título
+http://data.europa.eu/esco/occupation/30739eb6-218b-4e8a-9209-e2f36b9446cd,asistente de vestuario,directo,No exige título
+http://data.europa.eu/esco/occupation/2a6784d7-c457-413d-ba99-e320de11fc98,ayudante de camerino,directo,No exige título
+http://data.europa.eu/esco/occupation/7f0d69cf-8b02-4a84-865a-37585dea9b43,director de programación de radio y televisión/directora de programación de radio y televisión,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/84f20f5d-149a-4512-b319-18a81d3d6026,doble de acción,directo,No exige título
+http://data.europa.eu/esco/occupation/1bb7c072-38c8-430a-b943-76bfa312a5f4,doble de rodaje,directo,No exige título
+http://data.europa.eu/esco/occupation/e4fca489-4c79-4392-874f-9ea1051c05c8,extra,directo,No exige título
+http://data.europa.eu/esco/occupation/7d27600b-5cff-4ebc-b259-cc2d47572035,jefe de taller - artes escénicas/jefa de taller - artes escénicas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/08edf4c5-3551-4690-9d09-f9b8b9194c90,tramoyista,directo,No exige título
+http://data.europa.eu/esco/occupation/591c5063-69ce-4551-ba60-e2304111130f,responsable de comunicaciones de datos aeronáuticos,requiere_universidad,Lo habitual es una ingeniería
+http://data.europa.eu/esco/occupation/dce6a68c-8a05-4c26-85d4-6fbc43e7d822,proyeccionista,directo,No exige título
+http://data.europa.eu/esco/occupation/6fefa90d-9a71-49c6-be92-52397e9795e6,analista de probabilidades,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/eb198788-0b99-4583-a7c5-0139ff9f91ad,jefe de sala de casino/jefa de sala de casino,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/b89f5984-3fb7-4339-80d5-00d1b0750b53,supervisor de sala de juegos de casino/supervisora de sala de juegos de casino,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/bdf2dd9d-6c92-46f4-a8e7-76c12302d3e7,agente de venta de billetes,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/7153a12d-85e0-4123-87e9-46bb1a2dc929,azafato de tierra/azafata de tierra,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/a6007269-912a-4445-b792-b4d5fe016bb2,azafato/azafata,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/9a99a5fe-875d-49b2-9b53-cc1b73be1659,vendedor de billetes de tren en ventanilla/vendedora de billetes de tren en ventanilla,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/5c1eba1e-7820-4287-9746-4c5906320100,asistente de departamento de ventas,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/1f665529-96e9-46c1-99f4-9ffbf9ffa036,auditor/auditora,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/84fabf82-4abf-4f41-99aa-55718a2e500b,empleado de agencia tributaria/empleada de agencia tributaria,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/d7a9f9e0-e2f5-4804-a0e0-b21ebb1403ee,coordinador de inventario/coordinadora de inventario,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/187f063b-1002-4d46-9b79-c46b2caedbb3,coordinador de montaje de maquinaria/coordinadora de montaje de maquinaria,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/74d47633-8e9e-4e08-9cba-d2292c211218,consejero de seguridad de productos peligrosos/consejera de seguridad de productos peligrosos,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/c3760388-d070-491a-9c1f-be305a576815,controlador de tráfico marítimo en puerto/controladora de tráfico marítimo en puerto,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/61ed67cd-67d7-44d8-bc2d-47fc79110a59,coordinador de reservas de taxis/coordinadora de reservas de taxis,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/8908d5aa-ac58-465e-9b75-7e02ed4af3a9,coordinador de tráfico marítimo/coordinadora de tráfico marítimo,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/6e785f05-969e-4940-aedb-d0f896bb0230,despachador de vuelo/despachadora de vuelo,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/2b4b5f84-4367-4cb9-9fa0-0e631eded6c8,operador de puentes/operadora de puentes,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/c3abb0cb-c78c-4136-b9f9-f9feca9179fa,planificador de flujo de gas/planificador de flujo de gas,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/656674ac-9d4e-4a91-963f-c0b6edfd55a4,supervisor de movimientos de autobús/supervisora de movimientos de autobús,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/562dd713-5745-4457-929e-5b909da084ca,supervisor de operaciones de conductos de distribución/supervisora de operaciones de conductos de distribución,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/d811881c-5241-47b1-be29-64ee488d3642,supervisor de transporte de equipaje/supervisora de transporte de equipaje,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/f8f34041-3640-41a9-852e-c5a7574de780,corrector lingüístico/correctora lingüística,requiere_universidad,Lo habitual es tener carrera
+http://data.europa.eu/esco/occupation/9cee6106-04cf-401a-ae4c-b4b8652d6915,revisor jefe/revisora jefe,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/7c5e4ca1-e8be-4297-9014-509d5ba57210,monitor de zoológico/monitora de zoológico,directo,"Se entra sin título, como ayudante o con un curso corto"
+http://data.europa.eu/esco/occupation/9ab80ce6-504f-474f-bb91-98163e9d45fd,cocinero nutricionista/cocinera nutricionista,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/53ed8787-3423-4843-8c63-7be1877d29e2,jefe de sala/jefa de sala,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/985400a7-362f-4f91-941a-2e149d94ac2a,sumiller de cerveza,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/2d92f7f5-d2b1-4223-92c4-23c33f8604fc,sumiller de vino,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/a20e4b15-a128-49b9-a06a-e790e3bd5c68,sumiller jefe,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/499f80e3-860c-48ef-8286-be929a93e254,sumiller/sumillera,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/55f6380c-7511-4c33-8fc4-c74f10f524fa,ayudante de peluquería,directo,"Se entra sin título, como ayudante o con un curso corto"
+http://data.europa.eu/esco/occupation/2d5a50c6-0bf4-45c3-805c-44d1bf1e3d12,empleado de centro termal/empleada de centro termal,directo,"Se entra sin título, como ayudante o con un curso corto"
+http://data.europa.eu/esco/occupation/be375e11-9a70-47cb-8091-711c94ed0c13,especialista de centro de bronceado,directo,"Se entra sin título, como ayudante o con un curso corto"
+http://data.europa.eu/esco/occupation/d5ce0c23-6f8a-459f-9bf9-a7cb9768740a,estilista personal,directo,"Se entra sin título, como ayudante o con un curso corto"
+http://data.europa.eu/esco/occupation/bced9b86-d4e7-42f8-bb47-acb2001b9bd0,manicuro/manicura,directo,"Se entra sin título, como ayudante o con un curso corto"
+http://data.europa.eu/esco/occupation/e65a9b0e-7347-4f6e-945e-aaeee976ef6e,mayordomo de hostelería/gobernanta de hostelería,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/fae51298-03a8-4df4-829a-685dddc1580e,supervisor de servicio de limpieza/supervisora de servicio de limpieza,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/2171a849-4065-411c-8390-835b7782ed8b,gerente de bed and breakfast,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/857ed740-f4ae-43d0-8295-d6181f1d7eed,director de pompas fúnebres/directora de pompas fúnebres,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/dc34c345-caf9-4ab7-b496-e18a572194ba,tanatopráctico/tanatopráctica,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/65a9366c-d4d3-484d-a577-c63d335987da,instructor de perros guía/instructora de perros guía,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/62204bd8-98b5-418f-b189-7333904cbde7,responsable de sección de zoológico,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/bc1748c7-29d6-43d5-a304-6b74f317ac26,supervisor de perrera/supervisora de perrera,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/c76dda38-938c-404e-8a6d-78c8705eebc0,supervisor de cajas/supervisora de cajas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/bdfb48e0-79dc-4b63-8470-db2e03b37326,supervisor de tienda/supervisora de tienda,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/3a17bd32-8a00-47cb-82aa-2b5660cf1192,especialista en venta de audioprótesis,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/aa9c6416-6a17-4e2f-a7c4-6d47c205d480,vendedor especializado en medicamentos y productos médicos/vendedora especializada en medicamentos y productos médicos,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/4a1125ee-5728-4b1f-b655-7b8eb2e27660,coordinador de restaurante de comida rápida/coordinadora de restaurante de comida rápida,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/de31a27f-c6ba-4d4f-87cd-b405e1852121,gerente de agencia de alquiler de vehículos,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/a30734bb-2f10-4747-a94c-75f5ec3c63a4,celador sanitario/celadora sanitaria,directo,Se entra sin título
+http://data.europa.eu/esco/occupation/5ee264b2-9bc5-40f6-9db3-c87143af6b2d,enfermero/enfermera,requiere_universidad,Carrera de Enfermería: ESCO lo coloca con los auxiliares
+http://data.europa.eu/esco/occupation/d4ccb6d4-ea97-47e5-a319-b72cffbf0631,bombero de brigada de rescate minero/bombera de brigada de rescate minero,con_fp,"Suele ser personal de empresa, no de oposición"
+http://data.europa.eu/esco/occupation/1cd93859-d796-4559-90c4-4b4597cd6e54,bombero industrial/bombera industrial,con_fp,"Suele ser personal de empresa, no de oposición"
+http://data.europa.eu/esco/occupation/3327a087-cd36-4b02-ac1b-6455f59f9312,funcionario de prisiones/funcionaria de prisiones,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/c66b4569-09aa-4d8d-93d9-ac9b9176655d,asesor de seguridad/asesora de seguridad,con_fp,Hay un ciclo o curso largo de la especialidad
+http://data.europa.eu/esco/occupation/37442765-f7bb-4ccd-9de1-4790296f3d37,jefe de equipo de seguridad/jefa de equipo de seguridad,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/bd1cd902-1fb1-40b1-abce-bb9ef60805b4,agente de guardacostas,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/12da0bb1-26c8-46eb-9476-797f4f1c441e,agente de movilidad,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/ea4c9aa1-cb9d-4037-a748-ac1305af7129,agente de protección civil,con_fp,Oposición que suele pedir Bachillerato o FP
+http://data.europa.eu/esco/occupation/4cbe5a17-056c-489a-9f10-f9d816905000,guardia urbano/guardia urbana,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/2de007c6-3223-4cd1-9561-e8a2e16e049d,inspector de bienestar animal/inspectora de bienestar animal,requiere_universidad,Lo habitual es la carrera de Veterinaria
+http://data.europa.eu/esco/occupation/b8b98b65-7db2-43f8-8ac4-2f1903984e7b,policía municipal,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/f5e80af5-eebe-4133-878a-5dc5ef34fe93,responsable de equipo de producción agrícola,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/8b304664-ba25-45fe-a5bf-80c727943a86,gerente de viñedo,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/5aeaea2f-6585-4d3d-8f3e-1fdd9903aa32,jefe de equipo de producción frutícola/jefa de equipo de producción frutícola,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/2104ee38-2fd1-4647-8f60-d2200f069805,supervisor de viñedos/supervisora de viñedos,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/98af7387-3974-457a-aa57-5397d1ea3949,diseñador de espacios verdes interiores/diseñadora de espacios verdes interiores,con_fp,Gestión o titulación náutica: experiencia o un ciclo de FP
+http://data.europa.eu/esco/occupation/d36b66f8-c08a-4416-953b-62c271ca7509,gestor de cultivos hortícolas/gestora de cultivos hortícolas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/8e24c53a-9dc6-46d1-986b-48a93f20df2a,jefe de equipo de producción en horticultura/jefa de equipo de producción en horticultura,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/1b5ccfe7-1cc3-4f02-974c-f852d3faf57e,responsable de producción agrícola,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/5734feab-60be-4f11-8e3f-e983ca6fb07a,gestor de centro ecuestre/gestora de centro ecuestre,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/4552095e-3396-4831-86ad-4fc34ec39a19,gestor de explotación agrícola/gestora de explotación agrícola,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/f489b1ec-3d6c-44b1-b1d7-c6c97db7df30,agente de conservación forestal,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/bcead4e9-3697-4831-b62e-ddb83d7d469d,capitán de barco pesquero/capitana de barco pesquero,con_fp,Gestión o titulación náutica: experiencia o un ciclo de FP
+http://data.europa.eu/esco/occupation/ff63fa99-c634-4e6f-a693-6a49482952e9,patrón de pesca/patrona de pesca,con_fp,Gestión o titulación náutica: experiencia o un ciclo de FP
+http://data.europa.eu/esco/occupation/97b3cab1-f4f0-41ed-8c80-e65e6c067e95,instalador de gas/instaladora de gas,con_fp,Instalación que exige carné profesional o un ciclo de FP
+http://data.europa.eu/esco/occupation/02ff199e-38b3-45fd-b659-68846cfeeb92,instalador de sistemas contra incendios por aspersión/instaladora de sistemas contra incendios por aspersión,con_fp,Instalación que exige carné profesional o un ciclo de FP
+http://data.europa.eu/esco/occupation/7259dc48-004a-4ceb-aa4e-5bbd548c2397,técnico de calefacción/técnica de calefacción,con_fp,Instalación que exige carné profesional o un ciclo de FP
+http://data.europa.eu/esco/occupation/5318abf2-2e7b-4d09-ae57-6bd500689ebc,matricero/matricera,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/cdef4961-fcc2-4e00-bfe8-4480b33aa6f3,coordinador de soldadura/coordinadora de soldadura,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/26a86453-4236-49a3-ae3a-313c1cacb5ff,mecánico naval/mecánica naval,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/a4c5fb46-1d72-47de-b349-f579a0f1edfb,supervisor de operaciones de movimiento de grandes cargas en pozos o plataformas petrolíferas/supervisora de operaciones de movimiento de grandes cargas en pozos o plataformas petrolíferas,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/aaa485d0-6787-45c0-8596-b266c0b687fd,cerrajero/cerrajera,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/5c082067-ea18-4ccb-8c43-e70b18ad8120,operador de máquinas de control numérico/operadora de máquinas de control numérico,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/98c429ad-128e-467e-803a-9a6dc1ceed72,encargado de la puesta a punto de los neumáticos/encargada de la puesta a punto de los neumáticos,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/264b00c9-84d0-4dc9-b590-aed2cea2b904,supervisor de mantenimiento de vehículos/supervisora de mantenimiento de vehículos,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/3b4eb248-6b40-42fe-9d10-cba8ccfe6613,técnico de mantenimiento básico de vehículos/técnica de mantenimiento básico de vehículos,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/b27854dd-3fbe-406e-a750-54f677d55936,coordinador de mantenimiento de aeronaves/coordinadora de mantenimiento de aeronaves,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/23eddde2-5e8b-4953-b275-cdc864e6d976,engrasador/engrasadora,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/6b46ea2f-403a-473c-b2e5-9fcf0c2bd634,mecánico ayudante en la sala de máquinas de un barco pesquero/mecánica ayudante en la sala de máquinas de un barco pesquero,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/5e748def-5b90-41e2-aa8b-2ebcc7d25ab0,montador naval/montadora naval,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/dec7ed73-8688-4328-bc50-c72d31b25956,montador de instrumentos de precisión/montadora de instrumentos de precisión,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/15d5636f-7714-4697-850a-67b7f7cb3837,montador de instrumentos de óptica/montadora de instrumentos de óptica,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/b09ffdec-b04c-41a8-bacc-2c71d7a3e5ac,cajista,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/2f1380b4-b76b-489c-a3a8-cd05ed6ad392,restaurador de libros/restauradora de libros,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/3f0b6500-dfb5-40a8-9bce-72998ec3d344,operador de remontes en una estación de esquí/operadora de remontes en una estación de esquí,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/0c328e98-6e4e-4e96-b99c-56851e666ad0,ensamblador de cableado eléctrico/ensambladora de cableado eléctrico,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/d07e6a57-a339-4cfd-bf22-a951713148a3,encargado de mantenimiento de equipos de telecomunicaciones/encargada de mantenimiento de equipos de telecomunicaciones,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/bcde2372-fcf3-4270-8f62-c5583d1bb9ec,instalador de fibra óptica/instaladora de fibra óptica,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/5a551d36-0e14-40ab-84a2-7aa9b37dc528,restaurador de muebles/restauradora de muebles,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/928dd410-c74b-4dab-94b8-fcbdcf541bd1,cortador textil/cortadora textil,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/40d76b2c-b917-4bf1-95b3-191f11472e67,especialista en desarrollo de productos de calzado en 3D,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/93aa611c-a58c-43ff-bc34-6e201dfdd0dd,patronista de calzado,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/3fa9a480-ceb3-4c2a-8a91-0508e1bb6ba5,patronista de calzado mediante diseño asistido por ordenador,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/15419750-d6e6-4ab8-a77b-b42794f2e168,técnico en calzado ortopédico/técnica en calzado ortopédico,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/204c8b13-f5de-4e39-bd23-86ff8cf89b4d,buzo recolector/buzo recolectora,directo,Se aprende en el puesto
+http://data.europa.eu/esco/occupation/82d75f3b-644a-4582-ad6b-a2a1833e44cb,especialista en pruebas no destructivos,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/a464015d-a622-44aa-a4fe-bf01e412e120,inspector de construcción naval/inspectora de construcción naval,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/43eb6228-8241-47d6-875e-7ccc214291d5,técnico de pruebas de baterías/técnica de pruebas de baterías,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/2555a1bc-9f30-4371-9499-64793e48cd55,técnico de pruebas de placas de circuito impreso/técnica de pruebas de placas de circuito impreso,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/5d549551-d94a-4e98-8444-d6608d70c8d8,encargado de equipo de perforación/encargada de equipo de perforación,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/310ad9e0-ffc9-4980-b47c-1e856a404eff,operador de destilación de petróleo/operadora de destilación de petróleo,con_fp,Proceso peligroso o complejo: suelen pedir FP
+http://data.europa.eu/esco/occupation/bfdc096e-e450-424d-9340-46968047ed68,operador de neutralización de nitroglicerina/operadora de neutralización de nitroglicerina,con_fp,Proceso peligroso o complejo: suelen pedir FP
+http://data.europa.eu/esco/occupation/30cdbb0a-4f62-4d0e-811c-72e3f95d017b,operador de nitrificación/operadora de nitrificación,con_fp,Proceso peligroso o complejo: suelen pedir FP
+http://data.europa.eu/esco/occupation/7c64479f-7a76-49e9-ac42-bd925f2bf99d,operador de sala de control de minería/operadora de sala de control de minería,con_fp,Proceso peligroso o complejo: suelen pedir FP
+http://data.europa.eu/esco/occupation/01da600c-ddb3-4a37-95e9-5301b459ae90,operador de separación de nitroglicerina/operadora de separación de nitroglicerina,con_fp,Proceso peligroso o complejo: suelen pedir FP
+http://data.europa.eu/esco/occupation/ab104661-db96-4752-8c84-97d98f6e8969,supervisor de máquina tejedora/supervisora de máquina tejedora,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/5d0e1510-7248-4eca-abe4-13de830d1614,supervisor de telar/supervisora de telar,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/e614861b-4685-4699-a12d-965cdd65ec64,técnico de mantenimiento de maquinaria para fabricar calzado/técnica de mantenimiento de maquinaria para fabricar calzado,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/f31e25d0-8794-4f88-ac07-a229199c6f0f,técnico de mantenimiento de maquinaria para fabricar productos de piel y cuero/técnica de mantenimiento de maquinaria para fabricar productos de piel y cuero,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/dfb93ddb-ce34-4d2e-a178-541d45a7d98b,supervisor de operadores de lavandería/supervisora de operadores de lavandería,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/ad7c76e8-af96-42af-99a5-d579f707758c,montador de aeronaves/montadora de aeronaves,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/036dc42f-bd4d-4533-a3cc-fcd313227ce3,montador de motores aeronáuticos/montadora de motores aeronáuticos,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/1a6d1acf-5956-4ba0-95bf-b15b05a02013,montador en mecatrónica/montadora en mecatrónica,con_fp,Hay un ciclo de FP de la especialidad
+http://data.europa.eu/esco/occupation/140613c4-8c3c-43c5-8525-2f63231c95b0,procesador de semiconductores/procesadora de semiconductores,con_fp,Proceso peligroso o complejo: suelen pedir FP
+http://data.europa.eu/esco/occupation/5a16dff6-ca31-4a39-85dd-4b5aa0f45419,capataz de maniobras ferroviarias,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/1bb2aa65-1524-4961-8dba-ad25f34f195f,bombero-conductor/bombera-conductora,oposicion,Se entra por oposición
+http://data.europa.eu/esco/occupation/1765f9b2-8483-490d-8df6-6e39db30ad82,supervisor de maquinaria agrícola/supervisora de maquinaria agrícola,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/2e46a2a3-4d33-469e-8d50-588cc17e6bed,contramaestre de cubierta,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/e4f33b45-ee95-48b5-b2f8-e397aa14ed41,gerente de distribución,con_experiencia,Puesto de mando: se llega con experiencia en el sector
+http://data.europa.eu/esco/occupation/dddf9385-2939-4395-951a-70ef8a36cabe,jefe de estibadores/jefa de estibadores,con_experiencia,Puesto de mando: se llega con experiencia en el sector

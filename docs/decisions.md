@@ -25,6 +25,7 @@
 | [16. Estructura del backend y datos de ESCO](#16-estructura-del-backend-y-datos-de-esco) | Decidida | Marcos | No afecta |
 | [17. Contrato y cálculo de estudiantes](#17-contrato-y-cálculo-de-la-parte-de-estudiantes) | Decidida | Francisco | 4 preguntas obligatorias; la API devuelve las ramas ordenadas y los textos están en la web |
 | [18. Cuestionario y descarga de estudiantes](#18-cuestionario-y-descarga-de-la-parte-de-estudiantes) | Decidida | Francisco | Una sola URL para todas las preguntas; "Descargar" abre el diálogo de impresión |
+| [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Dos niveles nuevos, con su etiqueta y su frase (pendiente de Francisco) |
 
 ---
 
@@ -77,19 +78,21 @@ Valores de 0 a 1.
 
 **Estado:** decidida · **Autor:** Marcos · **Fecha:** 11 de diciembre de 2026
 
-Las profesiones se clasifican en tres niveles:
+Las profesiones se clasifican en cinco niveles (al principio eran tres; `con_experiencia` y `oposicion` se añadieron el 14 de diciembre de 2026, decisión 19):
 
 | Nivel | Significado | Qué hacemos |
 |---|---|---|
 | `directo` | Accesible sin estudios superiores | Se recomienda |
-| `con_fp` | Accesible con un ciclo de FP | Se recomienda, con una etiqueta |
+| `con_experiencia` | Puesto de mando, al que se llega con experiencia en el sector aunque no se tengan estudios | Se recomienda solo si la persona cuenta experiencia relacionada, con una etiqueta |
+| `con_fp` | Accesible con un ciclo de FP | Se recomienda si acepta formarse, con una etiqueta |
+| `oposicion` | Se entra por oposición | Se recomienda si acepta formarse, con una etiqueta |
 | `requiere_universidad` | Requiere carrera | No se recomienda en la parte de adultos |
 
 **Por qué:** la parte de adultos es para personas sin estudios superiores, así que recomendar profesiones que exigen una carrera no les sirve. Las que piden una FP sí se recomiendan, porque es una formación alcanzable, pero avisando.
 
-**Afecta a la web:** las profesiones `con_fp` muestran la etiqueta **"Requiere formación"** y una frase que indica que hace falta un ciclo de FP, como en la maqueta `Adults-Results.html`.
+**Afecta a la web:** las profesiones `con_fp` muestran la etiqueta **"Requiere formación"** y una frase que indica que hace falta un ciclo de FP, como en la maqueta `Adults-Results.html`. Las `oposicion` y `con_experiencia` necesitan su propia etiqueta y frase (decisión 5).
 
-**Pendiente (cuando estemos con los datos):** cómo asignar el nivel a cada profesión. ESCO no tiene un campo de estudios necesarios; lo más parecido es su grupo ISCO. El grupo 9 sería `directo` y los grupos 1–2 `requiere_universidad`, pero los grupos 4–8 mezclan trabajos sin formación con oficios que en España piden FP (por ejemplo, electricista). Probablemente haga falta usar el grupo ISCO por defecto y corregir esos grupos a mano o con Gemini. No afecta a la web.
+**Cómo se asigna el nivel a cada profesión:** con una tabla por grupo ISCO y una lista de excepciones (decisión 19).
 
 ---
 
@@ -148,7 +151,7 @@ POST /adultos/recomendar
 
 - `resumen`: el párrafo que abre la pantalla de resultados, en texto plano (sin negritas ni HTML).
 - `recomendaciones`: normalmente entre 5 y 8, **ya ordenadas** de mejor a peor. Puede haber menos de 5, pero nunca una lista vacía. No hay puntuación de encaje: la web marca la primera como "Mejor encaje".
-- `nivel`: `directo` o `con_fp`. Solo aparece `con_fp` si `acepta_formacion` es `true` (decisiones 3 y 6). La frase "necesitas un ciclo de FP" la pone la web según el nivel.
+- `nivel`: `directo`, `con_experiencia`, `con_fp` u `oposicion`. Los dos últimos solo aparecen si `acepta_formacion` es `true` (decisiones 3 y 6). La etiqueta y la frase las pone la web según el nivel. Los valores `con_experiencia` y `oposicion` son nuevos: ver "Dos niveles nuevos" al final de esta decisión.
 - `titulo`: en forma neutra ("Mozo/a"). Lo resuelve el backend.
 
 **Errores:**
@@ -178,6 +181,17 @@ La web elige el mensaje según el código, en lugar de mostrar el texto del back
 - **Por qué:** es sencillo, todas las profesiones las ha elegido y explicado Gemini, y el usuario nunca ve una pantalla sin resultados.
 - **Alternativas descartadas:** rellenar con otras candidatas (no tendrían explicación, y Gemini pudo descartarlas por algo, como el horario) y volver a preguntar siempre que haya menos de 5 (más lento y gasta otra llamada).
 
+**Dos niveles nuevos** (14 de diciembre de 2026, Marcos; **falta el visto bueno de Francisco**): `nivel` puede valer también `con_experiencia` (encargado de tienda, capataz…) y `oposicion` (bombero, policía…).
+- **Por qué:** iban como `con_fp`, y la web habría dicho "necesitas un ciclo de FP", que no es cierto.
+- **Qué cambia en la web:** una etiqueta y una frase para cada uno. Propuesta, que Francisco puede cambiar:
+
+| `nivel` | Etiqueta | Frase |
+|---|---|---|
+| `con_experiencia` | Requiere experiencia | Se suele llegar a este puesto con experiencia en el sector. |
+| `oposicion` | Oposición | Se entra por oposición: tendrás que preparar unas pruebas y cumplir sus requisitos. |
+
+- **Alternativa descartada:** un campo aparte (`requisito`), que separa mejor los conceptos, pero obliga a la web a combinar dos campos.
+
 ---
 
 ## 6. Preguntas de la parte de adultos
@@ -201,7 +215,7 @@ Son 6 pantallas: una por pregunta de texto y una de "Formación" con las dos úl
 - **`experiencia` incluye tareas no pagadas** (cuidados, ayudar en un negocio familiar…) y `habilidades` incluye aficiones, para no dejar fuera a quien tiene poca experiencia laboral.
 - **`no_quiero`:** saber lo que la persona rechaza es tan útil como saber lo que le gusta, y Gemini lo tiene en cuenta al reescribir la consulta (decisión 2).
 - **`condiciones` en lugar de "limitaciones físicas":** no preguntamos directamente por salud o discapacidad, porque son datos sensibles y las respuestas se envían a Google. La persona cuenta lo que quiera. Esta respuesta no se usa para buscar; solo la usa Gemini para descartar candidatas que no encajan.
-- **`formacion_previa` y `acepta_formacion` miden cosas distintas:** lo que la persona ya tiene sirve para **encontrar** profesiones (con un carné de carretillero aparece operario de almacén); si está dispuesta a formarse sirve para **filtrar**. Con "Sí" se recomiendan profesiones `directo` y `con_fp`; con "Prefiero empezar ya", solo `directo` (decisión 3).
+- **`formacion_previa` y `acepta_formacion` miden cosas distintas:** lo que la persona ya tiene sirve para **encontrar** profesiones (con un carné de carretillero aparece operario de almacén); si está dispuesta a formarse sirve para **filtrar**. Con "Sí" se recomiendan profesiones de todos los niveles salvo `requiere_universidad`; con "Prefiero empezar ya", solo `directo` y `con_experiencia` (decisión 3).
 - **`formacion_previa` es opcional y no depende de lo anterior:** mostrarla solo si la persona no lo ha dicho antes obligaría a llamar a Gemini en mitad del formulario. Si lo repite, no pasa nada.
 - **`acepta_formacion` es cerrada:** se contesta con un clic y el filtro es exacto, sin que Gemini tenga que interpretar nada.
 - **No se pregunta** nombre, edad ni género (principios del proyecto y decisión 7).
@@ -463,3 +477,32 @@ POST /estudiantes/recomendar
 - **Respuestas en `sessionStorage`:** sobreviven a una recarga y se borran al cerrar la pestaña, como promete la portada. Alternativas descartadas: `localStorage` (seguirían ahí al cerrar el navegador, también en un ordenador compartido) y solo en memoria (se pierden al recargar).
 - **Aviso de Google, solo en el pie de la portada:** estaba repetido en los dos recuadros de la portada y en cada pregunta, y no dejaba ver el botón. Bajo las preguntas queda solo "No incluyas datos personales…". En contra: quien entre directamente en `/estudiantes` no ve el aviso de Google. Falta acordarlo con Marcos para adultos, porque la decisión 8 lo pone en la portada y debajo de cada pregunta.
 - **"Descargar mis resultados"** abre el diálogo de impresión del navegador, que permite guardar un PDF. No añade dependencias. De momento: quizá se cambie por una descarga directa con una librería.
+
+---
+
+## 19. Nivel de estudios y títulos de las profesiones
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 14 de diciembre de 2026
+
+**Contexto:** ESCO no dice qué estudios pide cada profesión (pendiente de la decisión 3), y sus títulos vienen en dos formas ("mozo de almacén/moza de almacén"), no en la neutra que pide el contrato (decisión 5).
+
+**Cómo se asigna el nivel:** una tabla con el nivel de cada grupo ISCO de 4 dígitos (`niveles_isco.csv`) y una lista de profesiones que no siguen a su grupo, con el motivo (`niveles_excepciones.csv`). Están en `backend/data/manual/` y se corrigen a mano.
+- **Por qué:** es gratis, siempre da el mismo resultado y cada nivel se puede explicar. Las excepciones hacen falta porque ESCO coloca mal algunas profesiones: "enfermero" está en el grupo de los auxiliares.
+- **Alternativas descartadas:** clasificar las 3.039 con Gemini (puede variar entre ejecuciones y cuesta más revisarlo) y usar Gemini solo en los grupos dudosos (dos sistemas que mantener).
+
+**Criterio:** lo habitual en España para entrar en la profesión.
+- **En la duda, `directo`:** por ejemplo, cocinero, soldador o fontanero. Da más opciones a quien quiere empezar ya, a cambio de que alguna sea difícil sin formación. Alternativas descartadas: en la duda, `con_fp` (ocultaría esas opciones), y mirar solo lo que obliga la ley (casi todo sería `directo`).
+- **Un carné o un curso corto no cambia el nivel:** vigilante o camionero son `directo`.
+- **Grupos 1 y 2 (directivos y profesionales):** se rescatan las que se alcanzan con FP o experiencia, como desarrollador web o gerente de tienda. Alternativa descartada: quitarlos enteros.
+- **Militares:** solo queda "Soldado de infantería". Las otras 20 son ascensos o piden academia militar, y se quitan del catálogo.
+- **Profesiones excluidas:** también se quitan 14 que no encajan en una web de orientación: médium, adivino, astrólogo, parapsicólogo, monje y las terapias alternativas (homeópata, acupuntor, sofrólogo…).
+- **Puestos de mando (174):** tienen su propio nivel, `con_experiencia`. Se buscan para todos, y Gemini solo los elige si la persona cuenta experiencia relacionada. Alternativas descartadas: `con_fp` (no es cierto que haga falta) y `directo` (se podría recomendar ser capataz a quien no tiene experiencia).
+- **Oposiciones (23):** tienen su propio nivel, `oposicion`. Solo se recomiendan a quien acepta formarse, porque hay que prepararlas.
+
+**Resultado:** 3.005 profesiones: 947 `directo`, 174 `con_experiencia`, 664 `con_fp`, 23 `oposicion` y 1.197 `requiere_universidad`.
+
+**Títulos:** el código une las dos formas palabra a palabra ("Mozo/a de almacén"). Los que no se pueden unir, los repetidos y las erratas de ESCO se corrigen en `titulos_corregidos.csv`.
+
+**Formato:** `backend/data/processed/profesiones.parquet`, que se sube a git. Ocupa poco más de 1 MB y conserva los tipos. Alternativa descartada: JSON, que la API leería sin `pandas` ni `pyarrow` y cuyos cambios se verían en git.
+
+**Para tener en cuenta:** los niveles se han puesto con conocimiento general, sin una fuente oficial. Si alguno no encaja, se corrige en su tabla.

@@ -1,0 +1,427 @@
+isco,grupo,nivel
+0110,Oficiales de las fuerzas armadas,excluida
+0210,Suboficiales de las fuerzas armadas,excluida
+0310,Otros miembros de las fuerzas armadas,excluida
+1111,Miembros del poder legislativo,requiere_universidad
+1112,Personal directivo de la administración pública,requiere_universidad
+1114,Dirigentes de organizaciones que presentan un interés especial,requiere_universidad
+1120,Directores generales y gerentes generales,requiere_universidad
+1211,Directores financieros,requiere_universidad
+1212,Directores de recursos humanos,requiere_universidad
+1213,Directores de políticas y planificación,requiere_universidad
+1219,Directores de administración y servicios no clasificados bajo otros epígrafes,requiere_universidad
+1221,Directores de ventas y comercialización,requiere_universidad
+1222,Directores de publicidad y relaciones públicas,requiere_universidad
+1223,Directores de investigación y desarrollo,requiere_universidad
+1311,Directores de producción agropecuaria y silvicultura,requiere_universidad
+1312,Directores de producción de piscicultura y pesca,requiere_universidad
+1321,Directores de industrias manufactureras,requiere_universidad
+1322,Directores de explotaciones de minería,requiere_universidad
+1323,Directores de empresas de construcción,requiere_universidad
+1324,"Directores de empresas de abastecimiento, distribución y afines",requiere_universidad
+1330,Directores de servicios de tecnología de la información y las comunicaciones,requiere_universidad
+1341,Directores de servicios de cuidados infantiles,requiere_universidad
+1342,Directores de servicios de salud,requiere_universidad
+1343,Directores de servicios de cuidado de las personas de edad,requiere_universidad
+1344,Directores de servicios de bienestar social,requiere_universidad
+1345,Directores de servicios de educación,requiere_universidad
+1346,"Gerentes de sucursales de bancos, de servicios financieros y de seguros",requiere_universidad
+1349,Directores y gerentes de servicios profesionales no clasificados bajo otros epígrafes,requiere_universidad
+1411,Gerentes de hoteles,con_experiencia
+1412,Gerentes de restaurantes,con_experiencia
+1420,Gerentes de comercios al por mayor y al por menor,con_experiencia
+1431,"Gerentes de centros deportivos, de esparcimiento y culturales",requiere_universidad
+1439,Gerentes de servicios no clasificados bajo otros epígrafes,con_experiencia
+2111,Físicos y astrónomos,requiere_universidad
+2112,Meteorólogos,requiere_universidad
+2113,Químicos,requiere_universidad
+2114,Geólogos y geofísicos,requiere_universidad
+2120,"Matemáticos, actuarios y estadísticos",requiere_universidad
+2131,"Biólogos, botánicos, zoólogos y afines",requiere_universidad
+2132,Agrónomos y afines,requiere_universidad
+2133,Profesionales de la protección medioambiental,requiere_universidad
+2141,Ingenieros industriales y de producción,requiere_universidad
+2142,Ingenieros civiles,requiere_universidad
+2143,Ingenieros medioambientales,requiere_universidad
+2144,Ingenieros mecánicos,requiere_universidad
+2145,Ingenieros químicos,requiere_universidad
+2146,"Ingenieros de minas, metalúrgicos y afines",requiere_universidad
+2149,Ingenieros no clasificados bajo otros epígrafes,requiere_universidad
+2151,Ingenieros electricistas,requiere_universidad
+2152,Ingenieros electrónicos,requiere_universidad
+2153,Ingenieros en telecomunicaciones,requiere_universidad
+2161,Arquitectos,requiere_universidad
+2162,Arquitectos paisajistas,requiere_universidad
+2163,Diseñadores de productos y de prendas,con_fp
+2164,Urbanistas e ingenieros de tránsito,requiere_universidad
+2165,Cartógrafos y agrimensores,requiere_universidad
+2166,Diseñadores gráficos y multimedia,con_fp
+2211,Médicos generales,requiere_universidad
+2212,Médicos especialistas,requiere_universidad
+2221,Profesionales de enfermería,requiere_universidad
+2222,Profesionales de partería,requiere_universidad
+2230,Profesionales de medicina tradicional y alternativa,excluida
+2250,Veterinarios,requiere_universidad
+2261,Dentistas,requiere_universidad
+2262,Farmacéuticos,requiere_universidad
+2263,Profesionales de la salud y la higiene laboral y ambiental,requiere_universidad
+2264,Fisioterapeutas,requiere_universidad
+2265,Dietistas y nutricionistas,requiere_universidad
+2266,Audiólogos y logopedas,requiere_universidad
+2267,Optometristas,requiere_universidad
+2269,Profesionales de la salud no clasificados bajo otros epígrafes,requiere_universidad
+2310,Profesores de universidades y de la enseñanza superior,requiere_universidad
+2320,Profesores de formación profesional,requiere_universidad
+2330,Profesores de enseñanza secundaria,requiere_universidad
+2341,Maestros de enseñanza primaria,requiere_universidad
+2342,Maestros preescolares,requiere_universidad
+2351,Especialistas en métodos pedagógicos,requiere_universidad
+2352,Educadores para necesidades especiales,requiere_universidad
+2353,Otros profesores de idiomas,requiere_universidad
+2354,Otros profesores de música,requiere_universidad
+2355,Otros profesores de artes,requiere_universidad
+2356,Instructores en tecnología de la información,requiere_universidad
+2359,Profesionales de la enseñanza no clasificados bajo otros epígrafes,requiere_universidad
+2411,Contables,requiere_universidad
+2412,Asesores financieros y en inversiones,requiere_universidad
+2413,Analistas financieros,requiere_universidad
+2421,Analistas de gestión y organización,requiere_universidad
+2422,Especialistas en políticas de administración,requiere_universidad
+2423,Especialistas en políticas y servicios de personal y afines,requiere_universidad
+2424,Especialistas en formación del personal,requiere_universidad
+2431,Profesionales de la publicidad y la comercialización,requiere_universidad
+2432,Profesionales de relaciones públicas,requiere_universidad
+2433,Profesionales de ventas técnicas y médicas (excluyendo la TIC),con_fp
+2434,Profesionales de ventas de tecnología de la información y las comunicaciones,requiere_universidad
+2511,Analistas de sistemas,requiere_universidad
+2512,Desarrolladores de software,requiere_universidad
+2513,Desarrolladores web y multimedios,con_fp
+2514,Programadores de aplicaciones,con_fp
+2519,Desarrolladores y analistas de software y multimedios y analistas no clasificados bajo otros epígrafes,requiere_universidad
+2521,Diseñadores y administradores de bases de datos,requiere_universidad
+2522,Administradores de sistemas,con_fp
+2523,Profesionales en redes de computadores,requiere_universidad
+2529,Especialistas en bases de datos y en redes de computadores no clasificados bajo otros epígrafes,requiere_universidad
+2611,Abogados,requiere_universidad
+2612,Jueces,requiere_universidad
+2619,Profesionales en derecho no clasificados bajo otros epígrafes,requiere_universidad
+2621,Archivistas y curadores de museos,requiere_universidad
+2622,"Bibliotecarios, documentalistas y afines",requiere_universidad
+2631,Economistas,requiere_universidad
+2632,"Sociólogos, antropólogos y afines",requiere_universidad
+2633,"Filósofos, historiadores y especialistas en ciencias políticas",requiere_universidad
+2634,Psicólogos,requiere_universidad
+2635,Profesionales del trabajo social,requiere_universidad
+2636,Profesionales religiosos,requiere_universidad
+2641,Autores y otros escritores,requiere_universidad
+2642,Periodistas,requiere_universidad
+2643,"Traductores, intérpretes y lingüistas",requiere_universidad
+2651,Artistas de artes plásticas,con_fp
+2652,"Músicos, cantantes y compositores",requiere_universidad
+2653,Bailarines y coreógrafos,requiere_universidad
+2654,"Directores de cine, de teatro y afines",requiere_universidad
+2655,Actores,directo
+2656,"Locutores de radio, televisión y otros medios de comunicación",directo
+2659,Artistas creativos e interpretativos no clasificados bajo otros epígrafes,directo
+3111,Técnicos en ciencias físicas y químicas,con_fp
+3112,Técnicos en ingeniería civil,con_fp
+3113,Electrotécnicos,con_fp
+3114,Técnicos en electrónica,con_fp
+3115,Técnicos en ingeniería mecánica,con_fp
+3116,Técnicos en química industrial,con_fp
+3117,Técnicos en ingeniería de minas y metalurgia,con_fp
+3118,Delineantes y dibujantes técnicos,con_fp
+3119,Técnicos en ciencias físicas y en ingeniería no clasificados bajo otros epígrafes,con_fp
+3121,Supervisores en ingeniería de minas,con_fp
+3122,Supervisores de industrias manufactureras,con_experiencia
+3123,Supervisores de la construcción,con_experiencia
+3131,Operadores de instalaciones de producción de energía,con_fp
+3132,"Operadores de incineradores, instalaciones de tratamiento de agua y afines",con_fp
+3133,Controladores de instalaciones de procesamiento de productos químicos,con_fp
+3134,Operadores de instalaciones de refinación de petróleo y gas natural,con_fp
+3135,Controladores de procesos de producción de metales,con_fp
+3139,Técnicos en control de procesos no clasificados bajo otros epígrafes,con_fp
+3141,Técnicos en ciencias biológicas (excluyendo la medicina),con_fp
+3142,Técnicos agropecuarios,con_fp
+3143,Técnicos forestales,con_fp
+3151,Oficiales maquinistas en navegación,con_fp
+3152,"Capitanes, oficiales de cubierta y prácticos",requiere_universidad
+3153,Pilotos de aviación y afines,requiere_universidad
+3154,Controladores de tráfico aéreo,requiere_universidad
+3155,Técnicos en seguridad aeronáutica,con_fp
+3211,Técnicos en aparatos de diagnóstico y tratamiento médico,con_fp
+3212,Técnicos de laboratorios médicos,con_fp
+3213,Técnicos y asistentes farmacéuticos,con_fp
+3214,Técnicos de prótesis médicas y dentales,con_fp
+3222,Profesionales de nivel medio de partería,con_fp
+3230,Profesionales de nivel medio de medicina tradicional y alternativa,excluida
+3240,Técnicos y asistentes veterinarios,con_fp
+3251,Dentistas auxiliares y ayudantes de odontología,con_fp
+3252,Técnicos en documentación sanitaria,con_fp
+3253,Trabajadores comunitarios de la salud,con_fp
+3254,Técnicos en optometría y ópticos,con_fp
+3255,Técnicos y asistentes fisioterapeutas,con_fp
+3256,Practicantes y asistentes médicos,con_fp
+3257,"Inspectores de la salud laboral, medioambiental y afines",requiere_universidad
+3258,Ayudantes de ambulancias,con_fp
+3259,Profesionales de la salud de nivel medio no clasificados bajo otros epígrafes,con_fp
+3311,"Agentes de bolsa, cambio y otros servicios financieros",requiere_universidad
+3312,Oficiales de préstamos y créditos,requiere_universidad
+3313,Tenedores de libros,con_fp
+3314,"Profesionales de nivel medio de servicios estadísticos, matemáticos y afines",requiere_universidad
+3315,Tasadores,con_fp
+3321,Agentes de seguros,con_fp
+3322,Representantes comerciales,directo
+3323,Agentes de compras,con_fp
+3324,Agentes de compras y consignatarios,con_fp
+3331,Declarantes o gestores de aduana,con_fp
+3332,Organizadores de conferencias y eventos,con_fp
+3333,Agentes de empleo y contratistas de mano de obra,requiere_universidad
+3334,Agentes inmobiliarios,con_fp
+3339,Agentes de servicios comerciales no clasificados bajo otros epígrafes,con_fp
+3341,Supervisores de secretaría,con_fp
+3342,Secretarios jurídicos,con_fp
+3343,Secretarios administrativos y ejecutivos,con_fp
+3344,Secretarios médicos,con_fp
+3351,Agentes de aduana e inspectores de fronteras,con_fp
+3352,Agentes de administración tributaria,con_fp
+3353,Agentes de servicios de seguridad social,con_fp
+3354,Agentes de servicios de expedición de licencias y permisos,con_fp
+3355,Inspectores de policía y detectives,con_fp
+3359,Agentes de la administración pública para la aplicación de la ley y afines no clasificados bajo otros epígrafes,requiere_universidad
+3411,Profesionales de nivel medio del derecho y servicios legales y afines,con_fp
+3412,Trabajadores y asistentes sociales de nivel medio,con_fp
+3413,Auxiliares laicos de las religiones,directo
+3421,Atletas y deportistas,directo
+3422,"Entrenadores, instructores y árbitros de actividades deportivas",con_fp
+3423,Instructores de educación física y actividades recreativas,con_fp
+3431,Fotógrafos,con_fp
+3432,Diseñadores y decoradores de interior,con_fp
+3433,"Técnicos en galerías de arte, museos y bibliotecas",con_fp
+3434,Chefs,con_experiencia
+3435,Otros profesionales de nivel medio en actividades culturales y artísticas,con_fp
+3511,Técnicos en operaciones de tecnología de la información y las comunicaciones,con_fp
+3512,Técnicos en asistencia al usuario de tecnología de la información y las comunicaciones,con_fp
+3513,Técnicos en redes y sistemas de computadores,con_fp
+3514,Técnicos de la web,con_fp
+3521,Técnicos de radiodifusión y grabación audio visual,con_fp
+3522,Técnicos de ingeniería de las telecomunicaciones,con_fp
+4110,Oficinistas generales,directo
+4120,Secretarios (general),directo
+4131,Operadores de máquinas de procesamiento de texto y mecanógrafos,directo
+4132,Grabadores de datos,directo
+4211,Cajeros de bancos y afines,directo
+4212,Receptores de apuestas y afines,directo
+4213,Prestamistas,directo
+4214,Cobradores y afines,directo
+4221,Empleados de agencias de viajes,con_fp
+4222,Empleados de centros de llamadas,directo
+4223,Telefonistas,directo
+4224,Recepcionistas de hoteles,directo
+4225,Empleados de ventanillas de informaciones,directo
+4226,Recepcionistas (general),directo
+4227,Entrevistadores de encuestas y de investigaciones de mercados,directo
+4229,Empleados de servicios de información al cliente no clasificados bajo otros epígrafes,directo
+4311,Empleados de contabilidad y cálculo de costos,con_fp
+4312,"Empleados de servicios estadísticos, financieros y de seguros",con_fp
+4313,Empleados encargados de las nóminas,con_fp
+4321,Empleados de control de abastecimientos e inventario,directo
+4322,Empleados de servicios de apoyo a la producción,con_fp
+4323,Empleados de servicios de transporte,con_fp
+4411,Empleados de bibliotecas,directo
+4412,Empleados de servicios de correos,directo
+4413,"Codificadores de datos, correctores de pruebas de imprenta y afines",con_fp
+4415,Empleados de archivos,directo
+4416,Empleados del servicio de personal,con_fp
+4419,Personal de apoyo administrativo no clasificado bajo otros epígrafes,con_fp
+5111,Auxiliares de servicio de a bordo,directo
+5112,Revisores y cobradores de los transportes públicos,directo
+5113,Guías de turismo,con_fp
+5120,Cocineros,directo
+5131,Camareros de mesas,directo
+5132,Camareros de barra,directo
+5141,Peluqueros,con_fp
+5142,Especialistas en tratamientos de belleza y afines,con_fp
+5151,"Supervisores de mantenimiento y limpieza en oficinas, hoteles y otros establecimientos",directo
+5152,Ecónomos y mayordomos domésticos,directo
+5153,Conserjes,directo
+5161,"Astrólogos, adivinadores y afines",excluida
+5162,Acompañantes y ayudantes de cámara,directo
+5163,Personal de pompas fúnebres y embalsamadores,directo
+5164,Cuidadores de animales,directo
+5165,Instructores de autoescuela,con_fp
+5169,Trabajadores de servicios personales no clasificados bajo otros epígrafes,directo
+5211,Vendedores de quioscos y de puestos de mercado,directo
+5212,Vendedores ambulantes de productos comestibles,directo
+5221,Comerciantes de tiendas,directo
+5222,Supervisores de tiendas y almacenes,directo
+5223,Asistentes de venta de tiendas y almacenes,directo
+5230,Cajeros y expendedores de billetes,directo
+5241,"Modelos de moda, arte y publicidad",directo
+5242,Demostradores de tiendas,directo
+5243,Vendedores puerta a puerta,directo
+5244,Vendedores por teléfono,directo
+5245,Expendedores de gasolineras,directo
+5246,Vendedores de comidas al mostrador,directo
+5249,Vendedores no clasificados bajo otros epígrafes,directo
+5311,Cuidadores de niños,directo
+5312,Auxiliares de maestros,con_fp
+5321,Trabajadores de los cuidados personales en instituciones,con_fp
+5322,Trabajadores de los cuidados personales a domicilio,con_fp
+5329,Trabajadores de los cuidados personales en servicios de salud no clasificados bajo otros epígrafes,con_fp
+5411,Bomberos,oposicion
+5412,Policías,oposicion
+5413,Guardianes de prisión,con_fp
+5414,Guardias de protección,directo
+5419,Personal de los servicios de protección no clasificados bajo otros epígrafes,directo
+6111,Agricultores y trabajadores calificados de cultivos extensivos,directo
+6112,Agricultores y trabajadores calificados de plantaciones de árboles y arbustos,directo
+6113,"Agricultores y trabajadores calificados de huertas, invernaderos, viveros y jardines",directo
+6114,Agricultores y trabajadores calificados de cultivos mixtos,directo
+6121,Criadores de ganado,directo
+6122,Avicultores y trabajadores calificados de la avicultura,directo
+6123,Apicultores y sericultores y trabajadores calificados de la apicultura y la sericultura,directo
+6129,Criadores y trabajadores pecuarios calificados de la cría de animales no clasificados bajo otros epígrafes,directo
+6130,Productores y trabajadores calificados de explotaciones agropecuarias mixtas cuya producción se destina al mercado,directo
+6210,Trabajadores forestales calificados y afines,directo
+6221,Trabajadores de explotaciones de acuicultura,directo
+6222,Pescadores de agua dulce y en aguas costeras,directo
+6223,Pescadores de alta mar,directo
+6224,Cazadores y tramperos,directo
+7111,Constructores de casas,directo
+7112,Albañiles,directo
+7113,"Mamposteros, tronzadores, labrantes y grabadores de piedra",directo
+7114,"Operarios en cemento armado, enfoscadores y afines",directo
+7115,Carpinteros de armar y de obra blanca,directo
+7119,Oficiales y operarios de la construcción (obra gruesa) y afines no clasificados bajo otros epígrafes,directo
+7121,Techadores,directo
+7122,Parqueteros y colocadores de suelos,directo
+7123,Revocadores,directo
+7124,Instaladores de material aislante y de insonorización,directo
+7125,Cristaleros,directo
+7126,Fontaneros e instaladores de tuberías,directo
+7127,Mecánicos-montadores de instalaciones de refrigeración y climatización,con_fp
+7131,Pintores y empapeladores,directo
+7132,Barnizadores y afines,directo
+7133,Limpiadores de fachadas y deshollinadores,directo
+7211,Moldeadores y macheros,directo
+7212,Soldadores y oxicortadores,directo
+7213,Chapistas y caldereros,directo
+7214,Montadores de estructuras metálicas,directo
+7215,Aparejadores y empalmadores de cables,directo
+7221,Herreros y forjadores,directo
+7222,Herramentistas y afines,con_fp
+7223,Reguladores y operadores de máquinas herramientas,directo
+7224,Pulidores de metales y afiladores de herramientas,directo
+7231,Mecánicos y reparadores de vehículos de motor,con_fp
+7232,Mecánicos y reparadores de motores de avión,con_fp
+7233,Mecánicos y reparadores de máquinas agrícolas e industriales,con_fp
+7234,Reparadores de bicicletas y afines,directo
+7311,Mecánicos y reparadores de instrumentos de precisión,con_fp
+7312,Fabricantes y afinadores de instrumentos musicales,directo
+7313,"Joyeros, orfebres y plateros",directo
+7314,"Alfareros y afines (barro, arcilla y abrasivos)",directo
+7315,"Sopladores, modeladores, laminadores, cortadores y pulidores de vidrio",directo
+7316,"Redactores de carteles, pintores decorativos y grabadores",directo
+7317,"Artesanos en madera, cestería y materiales similares",directo
+7318,"Artesanos de los tejidos, el cuero y materiales similares",directo
+7319,Artesanos no clasificados bajo otros epígrafes,directo
+7321,"Cajistas, tipógrafos y afines",con_fp
+7322,Impresores,directo
+7323,Encuadernadores y afines,directo
+7411,Electricistas de obras y afines,con_fp
+7412,Mecánicos y ajustadores electricistas,con_fp
+7413,Instaladores y reparadores de líneas eléctricas,con_fp
+7421,Mecánicos y reparadores en electrónica,con_fp
+7422,Instaladores y reparadores en tecnología de la información y las comunicaciones,con_fp
+7511,"Carniceros, pescaderos y afines",directo
+7512,"Panaderos, pasteleros y confiteros",directo
+7513,Operarios de la elaboración de productos lácteos,directo
+7514,"Operarios de la conservación de frutas, legumbres, verduras y afines",directo
+7515,Catadores y clasificadores de alimentos y bebidas,directo
+7516,Preparadores y elaboradores de tabaco y sus productos,directo
+7521,Operarios del tratamiento de la madera,directo
+7522,Ebanistas y afines,directo
+7523,Reguladores y operadores de máquinas de labrar madera,directo
+7531,"Sastres, modistos, peleteros y sombrereros",directo
+7532,Patronistas y cortadores de tela y afines,con_fp
+7533,"Costureros, bordadores y afines",directo
+7534,"Tapiceros, colchoneros y afines",directo
+7535,"Apelambradores, pellejeros y curtidores",directo
+7536,Zapateros y afines,directo
+7541,Buzos,con_fp
+7542,Dinamiteros y pegadores,directo
+7543,Clasificadores y probadores de productos (excluyendo alimentos y bebidas),directo
+7544,Fumigadores y otros controladores de plagas y malas hierbas,directo
+8111,Mineros y operadores de instalaciones mineras,directo
+8112,Operadores de instalaciones de procesamiento de minerales y rocas,directo
+8113,Perforadores y sondistas de pozos y afines,directo
+8114,Operadores de máquinas para fabricar cemento y otros productos minerales,directo
+8121,Operadores de instalaciones de procesamiento de metales,directo
+8122,"Operadores de máquinas pulidoras, galvanizadoras y recubridoras de metales",directo
+8131,Operadores de plantas y máquinas de productos químicos,directo
+8132,Operadores de máquinas para fabricar productos fotográficos,directo
+8141,Operadores de máquinas para fabricar productos de caucho,directo
+8142,Operadores de máquinas para fabricar productos de material plástico,directo
+8143,Operadores de máquinas para fabricar productos de papel,directo
+8151,"Operadores de máquinas de preparación de fibras, hilado y devanado",directo
+8152,Operadores de telares y otras máquinas tejedoras,directo
+8153,Operadores de máquinas de coser,directo
+8154,"Operadores de máquinas de blanqueamiento, teñido y limpieza de tejidos",directo
+8155,Operadores de máquinas de tratamiento de pieles y cueros,directo
+8156,Operadores de máquinas para la fabricación de calzado y afines,directo
+8157,Operadores de máquinas lavarropas,directo
+8159,Operadores de máquinas para fabricar productos textiles y artículos de piel y cuero no clasificados bajo otros epígrafes,directo
+8160,Operadores de máquinas para elaborar alimentos y productos afines,directo
+8171,Operadores de instalaciones para la preparación de pasta para papel y papel,directo
+8172,Operadores de instalaciones de procesamiento de la madera,directo
+8181,Operadores de instalaciones de vidriería y cerámica,directo
+8182,Operadores de máquinas de vapor y calderas,directo
+8183,"Operadores de máquinas de embalaje, embotellamiento y etiquetado",directo
+8189,Operadores de máquinas y de instalaciones fijas no clasificados bajo otros epígrafes,directo
+8211,Ensambladores de maquinaria mecánica,directo
+8212,Ensambladores de equipos eléctricos y electrónicos,directo
+8219,Ensambladores no clasificados bajo otros epígrafes,directo
+8311,Maquinistas de locomotoras,con_fp
+8312,"Guardafrenos, guardagujas y agentes de maniobras",directo
+8321,Conductores de motocicletas,directo
+8322,"Conductores de automóviles, taxis y camionetas",directo
+8331,Conductores de autobuses y tranvías,directo
+8332,Conductores de camiones pesados,directo
+8341,Operadores de maquinaria agrícola y forestal móvil,directo
+8342,Operadores de máquinas de movimiento de tierras y afines,directo
+8343,"Operadores de grúas, aparatos elevadores y afines",directo
+8344,Operadores de autoelevadoras,directo
+8350,Marineros de cubierta y afines,directo
+9111,Limpiadores y asistentes domésticos,directo
+9112,"Limpiadores y asistentes de oficinas, hoteles y otros establecimientos",directo
+9121,Lavanderos y planchadores manuales,directo
+9122,Lavadores de vehículos,directo
+9123,Lavadores de ventanas,directo
+9129,Otro personal de limpieza,directo
+9211,Peones de explotaciones agrícolas,directo
+9212,Peones de explotaciones ganaderas,directo
+9213,Peones de explotaciones de cultivos mixtos y ganaderos,directo
+9214,Peones de jardinería y horticultura,directo
+9215,Peones forestales,directo
+9216,Peones de pesca y acuicultura,directo
+9311,Peones de minas y canteras,directo
+9312,Peones de obras públicas y mantenimiento,directo
+9313,Peones de la construcción de edificios,directo
+9321,Empacadores manuales,directo
+9329,Peones de la industria manufacturera no clasificados bajo otros epígrafes,directo
+9331,Conductores de vehículos accionados a pedal o a brazo,directo
+9332,Conductores de vehículos y máquinas de tracción animal,directo
+9333,Peones de carga,directo
+9334,Reponedores de estanterías,directo
+9411,Cocineros de comidas rápidas,directo
+9412,Ayudantes de cocina,directo
+9510,Trabajadores ambulantes de servicios y afines,directo
+9520,Vendedores ambulantes (excluyendo de comida),directo
+9611,Recolectores de basura y material reciclable,directo
+9612,Clasificadores de desechos,directo
+9613,Barrenderos y afines,directo
+9621,"Mensajeros, mandaderos, maleteros y repartidores",directo
+9622,Personas que realizan trabajos varios,directo
+9623,Recolectores de dinero en aparatos de venta automática y lectores de medidores,directo
+9629,Ocupaciones elementales no clasificadas bajo otros epígrafes,directo
