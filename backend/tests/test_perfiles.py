@@ -6,14 +6,11 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from app.adults.schemas import Peticion
 from app.adults.search import NIVELES_CON_FORMACION, NIVELES_SIN_FORMACION
 
 DATOS = Path(__file__).resolve().parent.parent / "data"
 PERFILES = json.loads((DATOS / "evaluacion" / "perfiles.json").read_text(encoding="utf-8"))
-
-# Contrato de la API de adultos (decisión 5).
-OBLIGATORIAS = {"experiencia", "no_quiero", "habilidades", "entorno"}
-OPCIONALES = {"condiciones", "formacion_previa"}
 
 
 @pytest.fixture(scope="module")
@@ -35,15 +32,9 @@ def test_cada_perfil_tiene_su_trabajo_ideal():
 
 @pytest.mark.parametrize("perfil", PERFILES, ids=lambda perfil: perfil["id"])
 def test_peticion_cumple_el_contrato(perfil):
-    peticion = perfil["peticion"]
-    respuestas = peticion["respuestas"]
-
-    assert peticion.keys() == {"respuestas", "acepta_formacion"}
-    assert isinstance(peticion["acepta_formacion"], bool)
-    assert OBLIGATORIAS <= respuestas.keys() <= OBLIGATORIAS | OPCIONALES
-    for pregunta, texto in respuestas.items():
-        minimo = 20 if pregunta in OBLIGATORIAS else 1
-        assert minimo <= len(texto) <= 1000, pregunta
+    # strict y la comparación: ni un campo de más ni un valor convertido sin querer.
+    peticion = Peticion.model_validate(perfil["peticion"], strict=True)
+    assert peticion.model_dump(exclude_unset=True) == perfil["peticion"]
 
 
 @pytest.mark.parametrize("perfil", PERFILES, ids=lambda perfil: perfil["id"])
