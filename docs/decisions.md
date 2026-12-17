@@ -28,6 +28,7 @@
 | [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Un nivel nuevo, `oposicion`, con su etiqueta y su frase (pendiente de Francisco) |
 | [20. Perfiles de prueba](#20-perfiles-de-prueba-de-adultos) | Decidida | Marcos | No afecta |
 | [21. Ni puestos de mando ni trabajos ya hechos](#21-ni-puestos-de-mando-ni-trabajos-ya-hechos) | Decidida | Marcos | Un nivel menos que mostrar: `con_experiencia` ya no llega a la web |
+| [22. Cómo se generan los embeddings](#22-cómo-se-generan-los-embeddings) | Decidida | Marcos | No afecta |
 
 ---
 
@@ -549,3 +550,23 @@ Son 10 personas inventadas en `backend/data/evaluacion/perfiles.json`. Cada una 
 - **Alternativas descartadas:** pedirlo solo en el prompt (si Gemini se contradice, nada lo corrige) y comparar nombres por código (falla si la persona no usa el nombre de ESCO).
 
 **Para tener en cuenta:** depende de que Gemini marque bien las ya hechas, así que se comprueba con las rechazadas de los perfiles de prueba (decisión 20).
+
+---
+
+## 22. Cómo se generan los embeddings
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 17 de diciembre de 2026
+
+**Contexto:** la decisión 1 elige los embeddings de Gemini, pero faltaba concretar el modelo, el tamaño de los vectores y qué texto de cada profesión se convierte (pendiente de la decisión 16).
+
+- **Modelo:** `gemini-embedding-2`, el actual y sin fecha de retirada. Alternativa descartada: `gemini-embedding-001`, algo más barato, pero se retira en mayo de 2028.
+- **Dimensiones:** 768. En la tabla de calidad de Google sacan casi lo mismo que 1536 (67,99 frente a 68,17) y ocupan la mitad. Alternativas descartadas: 1536 y 3072 (el valor por defecto), que ocupan más en git y en memoria.
+- **Texto:** título, nombres alternativos, descripción y las 15 primeras competencias. Conserva las que distinguen a cada profesión y deja fuera las genéricas del final. Alternativas descartadas: 10 (pesa más lo anecdótico) y todas (muchas se repiten en cientos de profesiones y hacen que se parezcan más entre sí).
+- **Qué se convierte:** solo las 1.634 profesiones que se pueden recomendar (`directo`, `con_fp` y `oposicion`), con el nivel gratuito. Son casi la mitad de peticiones y de tamaño. Alternativas descartadas: convertir las 3.005 (el resto no se recomienda nunca) y activar la facturación (no hay que esperar si se agota el límite, pero se cobran también las demás llamadas).
+
+**Dónde está:** el código va en `app/adults/`, con el mismo esquema por itinerario que estudiantes (decisión 17). Los vectores están en `data/processed/embeddings.npy`, y `embeddings_meta.json` dice cómo se generaron y a qué profesión corresponde cada fila.
+
+**Para tener en cuenta:**
+- **Límite gratuito:** 1.000 textos al día, y cada profesión cuenta como uno, así que generar todas lleva dos días. Las consultas de los usuarios gastan del mismo límite.
+- Si cambia un título, o un nivel hace que una profesión pase a ser recomendable o deje de serlo, hay que volver a ejecutar `04_generar_embeddings.py`. Solo convierte lo que ha cambiado si se conserva `data/interim/`, y un test avisa si sobran o faltan profesiones.
+- Las consultas usan el mismo modelo y las mismas dimensiones, con el formato de `texto_consulta()`. El modelo no admite `task_type`: la tarea se escribe en el texto.
