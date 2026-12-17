@@ -4,7 +4,7 @@ import Bar from '../components/Bar'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import ScreenTitle from '../components/ScreenTitle'
-import { borrarTodo, leerResultado, ramas } from '../students'
+import { leerResultado, ramas } from '../students'
 
 export default function StudentsResults() {
   const resultado = leerResultado()
@@ -94,7 +94,7 @@ export default function StudentsResults() {
           </svg>
           Descargar mis resultados
         </Button>
-        <Button to="/" variant="secondary" onClick={borrarTodo}>
+        <Button to="/" variant="secondary">
           Empezar de nuevo
         </Button>
       </div>

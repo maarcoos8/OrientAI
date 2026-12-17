@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router'
 import IllustrationBackground, { type Tone } from '../components/IllustrationBackground'
 import Bar from '../components/Bar'
 import Button from '../components/Button'
 import Card from '../components/Card'
+import { borrarTodo } from '../students'
 
 // Las pantallas de adultos aún no existen.
 const RUTA_ESTUDIANTES = '/estudiantes'
@@ -39,6 +41,12 @@ const principios: { titulo: string; texto: string; tone: Tone; img: string; alto
 ]
 
 export default function Home() {
+  // Volver a la portada es empezar de nuevo: sin respuestas y desde arriba (el navegador conserva el scroll).
+  useEffect(() => {
+    borrarTodo()
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
   return (
     <>
       {/* Con la cabecera llena la pantalla. El hueco que sobra va más abajo que arriba. */}

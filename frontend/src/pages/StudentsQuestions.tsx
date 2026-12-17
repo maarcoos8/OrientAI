@@ -1,5 +1,5 @@
 import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import IllustrationBackground from '../components/IllustrationBackground'
 import Bar from '../components/Bar'
 import Button from '../components/Button'
@@ -76,6 +76,8 @@ export default function StudentsQuestions() {
     else analizar()
   }
 
+  // Se corrige también el historial: si no, al completar esta respuesta saltaría a la pedida a media palabra.
+  if (actual !== pedida) return <Navigate to="/estudiantes" replace state={{ pregunta: actual }} />
   if (enviando) return <StudentsAnalyzing />
 
   const enlace = 'cursor-pointer text-nota text-pizarra underline hover:text-coral-hover'

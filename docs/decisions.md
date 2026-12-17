@@ -478,6 +478,7 @@ POST /estudiantes/recomendar
 
 - **Una sola URL para las preguntas** (`/estudiantes`): la pregunta actual va en el estado del historial del navegador, así que "atrás", "adelante" y recargar funcionan. Los resultados tienen su propia URL (`/estudiantes/resultados`). Alternativa descartada: una URL por pregunta, que permite enlazar a una concreta, pero también saltarse las anteriores.
 - **Respuestas en `sessionStorage`:** sobreviven a una recarga y se borran al cerrar la pestaña, como promete la portada. Alternativas descartadas: `localStorage` (seguirían ahí al cerrar el navegador, también en un ordenador compartido) y solo en memoria (se pierden al recargar).
+- **Volver a la portada borra las respuestas** (17 de diciembre de 2026, Francisco), se llegue con "Empezar de nuevo", con el logo o con "Anterior" desde la primera pregunta. Antes solo las borraba "Empezar de nuevo". En contra: si se pulsa el logo sin querer, hay que volver a escribirlas.
 - **Aviso de Google, solo en el pie de la portada:** estaba repetido en los dos recuadros de la portada y en cada pregunta, y no dejaba ver el botón. Bajo las preguntas queda solo "No incluyas datos personales…". En contra: quien entre directamente en `/estudiantes` no ve el aviso de Google. Falta acordarlo con Marcos para adultos, porque la decisión 8 lo pone en la portada y debajo de cada pregunta.
 - **"Descargar mis resultados"** abre el diálogo de impresión del navegador, que permite guardar un PDF. No añade dependencias. De momento: quizá se cambie por una descarga directa con una librería.
 
