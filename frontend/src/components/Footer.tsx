@@ -8,7 +8,7 @@ export default function Footer() {
       </p>
       <p>
         Tus respuestas se envían a la IA de Google (Gemini) para analizarlas. Nosotros no las guardamos, pero Google puede
-        conservarlas un tiempo para evitar abusos.
+        usarlas para mejorar sus productos y puede leerlas una persona.
       </p>
       <p>Proyecto de Francisco y Marcos</p>
     </footer>
