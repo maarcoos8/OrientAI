@@ -31,6 +31,7 @@
 | [22. Cómo se generan los embeddings](#22-cómo-se-generan-los-embeddings) | Decidida | Marcos | No afecta |
 | [23. Búsqueda de profesiones](#23-búsqueda-de-profesiones) | Decidida | Marcos | No afecta |
 | [24. Llamadas a Gemini de adultos](#24-llamadas-a-gemini-de-adultos) | Decidida | Marcos | No afecta |
+| [25. Límite y CORS de adultos](#25-límite-de-peticiones-y-cors-de-adultos) | Decidida | Marcos | Error 429 a partir de 5 peticiones por minuto; se llama a la API por `/api`, como en estudiantes |
 
 ---
 
@@ -636,3 +637,18 @@ Se repite con `uv run python -m scripts.evaluar --gemini`.
 - **Alguna llamada tarda mucho:** una llegó a 41,6 s. Con el límite de 30 s habría dado error 503.
 - **Género:** aunque el prompt pide evitarlo, a veces se escapa alguna palabra ("rodeada", "sentada").
 - **`pandas` y `pyarrow`** pasan a ser dependencias normales, porque la aplicación lee el catálogo.
+
+---
+
+## 25. Límite de peticiones y CORS de adultos
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 17 de diciembre de 2026
+
+**Contexto:** al crear `POST /adultos/recomendar` faltaba concretar el límite de peticiones (error 429, decisión 5) y si la API acepta llamadas desde otro dominio (CORS).
+
+- **Límite:** 5 peticiones por minuto e IP. Cada recomendación gasta 2 llamadas al modelo generativo, y el nivel gratuito permite 15 por minuto en total, compartidas con estudiantes. Alternativas descartadas: 10 por minuto, como en estudiantes (una sola IP agotaría el límite de Gemini y vería errores 503), y añadir un máximo de 30 al día (puede cortar una demo larga).
+- **Sin CORS, de momento:** en desarrollo, Vite reenvía `/api` al backend y el navegador lo ve todo como el mismo dominio. Alternativa descartada: dejarlo configurable en `.env`, que hoy no usaría nadie.
+
+**Para tener en cuenta:**
+- Varios equipos en la misma wifi suelen salir con la misma IP, así que comparten el límite.
+- Al decidir el despliegue hay que revisar dos cosas: CORS, si la web y la API van en dominios distintos, y cómo leer la IP real si hay un proxy delante.
