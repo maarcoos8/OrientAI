@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 
 from app.adults.embeddings import DIMENSIONES, MAX_COMPETENCIAS, MODELO, embed, texto_consulta, texto_profesion
+from app.adults.search import NIVELES_CON_FORMACION
 
 PROCESADOS = Path(__file__).resolve().parent.parent / "data" / "processed"
 
@@ -62,7 +63,7 @@ def test_ficheros_generados_cuadran_con_el_catalogo():
     vectores = np.load(PROCESADOS / "embeddings.npy")
     meta = json.loads((PROCESADOS / "embeddings_meta.json").read_text(encoding="utf-8"))
     tabla = pd.read_parquet(PROCESADOS / "profesiones.parquet", columns=["esco_id", "nivel"])
-    recomendables = tabla.loc[tabla["nivel"].isin(["directo", "con_fp", "oposicion"]), "esco_id"]
+    recomendables = tabla.loc[tabla["nivel"].isin(NIVELES_CON_FORMACION), "esco_id"]
 
     assert (meta["modelo"], meta["dimensiones"], meta["max_competencias"]) == (MODELO, DIMENSIONES, MAX_COMPETENCIAS)
     assert meta["ids"] == recomendables.tolist()

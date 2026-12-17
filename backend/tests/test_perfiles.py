@@ -6,16 +6,14 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from app.adults.search import NIVELES_CON_FORMACION, NIVELES_SIN_FORMACION
+
 DATOS = Path(__file__).resolve().parent.parent / "data"
 PERFILES = json.loads((DATOS / "evaluacion" / "perfiles.json").read_text(encoding="utf-8"))
 
 # Contrato de la API de adultos (decisión 5).
 OBLIGATORIAS = {"experiencia", "no_quiero", "habilidades", "entorno"}
 OPCIONALES = {"condiciones", "formacion_previa"}
-
-# Los puestos de mando (con_experiencia) no se recomiendan (decisión 21).
-SIN_FORMACION = {"directo"}
-CON_FORMACION = SIN_FORMACION | {"con_fp", "oposicion"}
 
 
 @pytest.fixture(scope="module")
@@ -27,6 +25,12 @@ def niveles() -> dict[str, str]:
 def test_ids_unicos():
     ids = [perfil["id"] for perfil in PERFILES]
     assert len(ids) == len(set(ids))
+
+
+def test_cada_perfil_tiene_su_trabajo_ideal():
+    ideales = json.loads((DATOS / "evaluacion" / "trabajos_ideales.json").read_text(encoding="utf-8"))
+    assert ideales.keys() == {perfil["id"] for perfil in PERFILES}
+    assert all(ideales.values())
 
 
 @pytest.mark.parametrize("perfil", PERFILES, ids=lambda perfil: perfil["id"])
@@ -46,7 +50,7 @@ def test_peticion_cumple_el_contrato(perfil):
 def test_profesiones_cuadran_con_el_catalogo(perfil, niveles):
     esperadas = [titulo for grupo in perfil["esperadas"].values() for titulo in grupo]
     rechazadas = perfil["rechazadas"]
-    permitidos = CON_FORMACION if perfil["peticion"]["acepta_formacion"] else SIN_FORMACION
+    permitidos = NIVELES_CON_FORMACION if perfil["peticion"]["acepta_formacion"] else NIVELES_SIN_FORMACION
 
     assert all(perfil["esperadas"].values()), "hay grupos vacíos"
     assert rechazadas

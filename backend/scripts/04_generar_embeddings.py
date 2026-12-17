@@ -23,6 +23,7 @@ from google import genai
 from google.genai import errors
 
 from app.adults.embeddings import DIMENSIONES, MAX_COMPETENCIAS, MODELO, embed, texto_profesion
+from app.adults.search import NIVELES_CON_FORMACION
 from app.config import Config
 
 DATOS = Path(__file__).resolve().parent.parent / "data"
@@ -31,7 +32,6 @@ HECHOS = DATOS / "interim" / "embeddings_hechos.npz"
 VECTORES = DATOS / "processed" / "embeddings.npy"
 META = DATOS / "processed" / "embeddings_meta.json"
 
-RECOMENDABLES = {"directo", "con_fp", "oposicion"}  # el resto no se recomienda nunca (decisiones 3 y 21)
 LOTE = 50
 ESPERA = 60  # segundos: el límite por minuto se renueva en ese tiempo
 INTENTOS = 4
@@ -92,7 +92,7 @@ async def completar(textos: dict[str, str], hechos: dict[str, np.ndarray]) -> No
 
 def main() -> None:
     tabla = pd.read_parquet(ORIGEN)
-    tabla = tabla[tabla["nivel"].isin(RECOMENDABLES)]
+    tabla = tabla[tabla["nivel"].isin(NIVELES_CON_FORMACION)]
     columnas = tabla[["titulo", "alternativos", "descripcion", "competencias"]]
     textos = [texto_profesion(*fila) for fila in columnas.itertuples(index=False)]
     claves = [calcular_clave(texto) for texto in textos]

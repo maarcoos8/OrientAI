@@ -29,6 +29,7 @@
 | [20. Perfiles de prueba](#20-perfiles-de-prueba-de-adultos) | Decidida | Marcos | No afecta |
 | [21. Ni puestos de mando ni trabajos ya hechos](#21-ni-puestos-de-mando-ni-trabajos-ya-hechos) | Decidida | Marcos | Un nivel menos que mostrar: `con_experiencia` ya no llega a la web |
 | [22. Cómo se generan los embeddings](#22-cómo-se-generan-los-embeddings) | Decidida | Marcos | No afecta |
+| [23. Búsqueda de profesiones](#23-búsqueda-de-profesiones) | Decidida | Marcos | No afecta |
 
 ---
 
@@ -265,7 +266,7 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 
 1. **Validar** las respuestas: que estén las obligatorias y que cada una tenga entre 20 y 1000 caracteres.
 2. **Gemini (llamada 1):** reescribe las respuestas como la descripción del trabajo ideal de la persona. Usa todas las preguntas salvo `condiciones`. De los empleos anteriores recoge lo que le gustaba, no el puesto en sí (decisión 21).
-3. **Búsqueda, sin IA generativa:** se calcula el embedding de ese texto y se compara con el de todas las profesiones. Se aplica el filtro de nivel según `acepta_formacion` y se diversifican los resultados. Salen unas 20–30 candidatas.
+3. **Búsqueda, sin IA generativa:** se calcula el embedding de ese texto y se compara con el de todas las profesiones. Se aplica el filtro de nivel según `acepta_formacion` y se diversifican los resultados. Salen 25 candidatas (decisión 23).
 4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Marca las candidatas que son un empleo que la persona ya ha tenido (decisión 21), elige entre 5 y 8 de las demás, las ordena, explica cada una y escribe el resumen.
 5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna, y las marcadas como ya hechas. Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
 
@@ -570,3 +571,32 @@ Son 10 personas inventadas en `backend/data/evaluacion/perfiles.json`. Cada una 
 - **Límite gratuito:** 1.000 textos al día, y cada profesión cuenta como uno, así que generar todas lleva dos días. Las consultas de los usuarios gastan del mismo límite.
 - Si cambia un título, o un nivel hace que una profesión pase a ser recomendable o deje de serlo, hay que volver a ejecutar `04_generar_embeddings.py`. Solo convierte lo que ha cambiado si se conserva `data/interim/`, y un test avisa si sobran o faltan profesiones.
 - Las consultas usan el mismo modelo y las mismas dimensiones, con el formato de `texto_consulta()`. El modelo no admite `task_type`: la tarea se escribe en el texto.
+
+---
+
+## 23. Búsqueda de profesiones
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 17 de diciembre de 2026
+
+**Contexto:** la decisión 9 fija los pasos de la búsqueda, pero faltaba concretar cuántas candidatas se pasan a Gemini y cuánto se diversifica (MMR). Se ha medido con los 10 perfiles de prueba (decisión 20), que suman 33 grupos de profesiones esperadas.
+
+**Grupos encontrados, de 33.** Con λ = 1 solo cuenta el encaje con la persona; cuanto más baja, más variedad se fuerza:
+
+| Candidatas | λ = 1 (sin MMR) | λ = 0,9 | λ = 0,8 | λ = 0,7 | λ = 0,5 |
+|---|---|---|---|---|---|
+| 20 | 30 | 30 | 30 | 28 | 18 |
+| **25** | 31 | **31** | 31 | 28 | 20 |
+| 30 | 31 | 31 | 31 | 28 | 21 |
+| 40 | 32 | 32 | 32 | 30 | 23 |
+
+- **Candidatas:** 25. Encuentran lo mismo que 30 con un prompt algo más corto. Alternativas descartadas: 30 (más margen para lo que descarta la llamada 2) y 40 (un grupo más, pero también más ruido).
+- **Diversificación:** λ = 0,9. No pierde ningún grupo respecto a no usarla, aunque su efecto es pequeño. Alternativas descartadas: 0,8 (mismo total, pero la persona de la tienda de ropa pierde el grupo "venta") y quitar MMR (más simple y con el mismo resultado).
+- **Textos de prueba:** como la llamada 1 a Gemini aún no existe, se busca con un "trabajo ideal" escrito a mano para cada perfil. Van en `data/evaluacion/trabajos_ideales.json`, aparte de `perfiles.json`, que queda solo con las entradas y lo esperado. Alternativa descartada: meterlos en `perfiles.json`.
+
+**Resultado:** 31 de 33 grupos, con un recall medio por perfil de 0,94. Se repite con `uv run python -m scripts.evaluar`.
+
+**Para tener en cuenta:**
+- **El resultado puede bajar con Gemini:** los textos los escribió Claude conociendo las profesiones esperadas. Hay que volver a medir con los que escriba la llamada 1.
+- **Son solo 10 perfiles:** una diferencia de un grupo no es concluyente.
+- **Dos grupos no salen:** "desarrollo" (`informatica_autodidacta`) y "envasado" (`respuestas_cortas`). En el segundo sí sale "Envasador/a de frutas y verduras", que no está entre las esperadas. No se añade, para no adaptar los perfiles a lo que sale.
+- **Se cuelan rechazadas** (11 en total), como "Reponedor/a". Tiene que quitarlas la llamada 2.
