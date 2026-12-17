@@ -19,6 +19,9 @@ PESOS: dict[Rama, dict[str, float]] = {
 # Lo que el estudiante no menciona. No es 0 porque el 0 es para lo que rechaza.
 SIN_PISTAS = 0.2
 
+# Desde aquí, lo que dice de una rama es a favor ("lo menciona de pasada" en la escala de Gemini).
+A_FAVOR = 0.3
+
 
 def normalizar(texto: str) -> str:
     """Sin tildes, mayúsculas ni espacios de más: Gemini a veces los corrige al citar."""
@@ -47,6 +50,7 @@ def calcular_ramas(riasec: dict[str, float], directas: dict[str, float]) -> list
     """Ramas de más a menos afín.
 
     La afinidad sale del perfil RIASEC y, si el estudiante habla de esa rama, es la media con lo que dice de ella.
+    Si habla bien, la media solo puede subirla: contar que algo te gusta nunca debe restar.
     RIASEC no distingue materias: sin esto, "me aburre la historia" no bajaría Humanidades.
     """
     # Si nada muestra interés, todo vale 0: no hay con qué recomendar.
@@ -55,7 +59,8 @@ def calcular_ramas(riasec: dict[str, float], directas: dict[str, float]) -> list
     for rama, pesos in PESOS.items():
         afinidad = sum(peso * riasec.get(dimension, sin_mencionar) for dimension, peso in pesos.items())
         if rama in directas:
-            afinidad = (afinidad + directas[rama]) / 2
+            media = (afinidad + directas[rama]) / 2
+            afinidad = max(afinidad, media) if directas[rama] >= A_FAVOR else media
         ramas.append(Afinidad(id=rama, afinidad=round(100 * afinidad)))
     # En un empate va antes la rama de la que habla mejor.
     return sorted(ramas, key=lambda rama: (rama.afinidad, directas.get(rama.id, 0)), reverse=True)

@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 14 de diciembre de 2026.
+> Última actualización: 17 de diciembre de 2026.
 
 ## Resumen
 
@@ -448,6 +448,7 @@ POST /estudiantes/recomendar
 | `tecnologia` | 0,5 | 0,4 | | | | 0,1 |
 
 **Lo que dice de cada rama:** en la misma llamada, Gemini también puntúa, con su cita, lo que el estudiante dice expresamente de las materias de cada rama. Si habla de una rama, su afinidad es la media entre la de RIASEC y esa puntuación; si no, se queda la de RIASEC.
+- **Hablar bien de una rama nunca la baja** (17 de diciembre de 2026, Francisco): si la puntuación es de 0,3 o más ("lo menciona de pasada"), la media solo se usa si sube la afinidad. Antes, con un perfil de 69 en Ciencias, mencionarlas de pasada las dejaba en 50. Por debajo de 0,3 es un rechazo y la media la baja, como antes. Alternativa descartada: dejar la media siempre, que es más simple, pero castiga a quien cuenta más.
 - **Por qué:** RIASEC mide formas de ser, no materias. En una prueba real, "me aburren la historia y la filosofía" no bajaba Humanidades, y "me gustan los ordenadores" no subía Tecnología: salían Artes y Humanidades por delante.
 - **Alternativas descartadas:** mejorar solo el prompt (el rechazo seguía sin contar) y quitar RIASEC para que Gemini puntúe las ramas directamente (decidiría Gemini y no el código, que es lo que diferencia esta parte de la de adultos).
 

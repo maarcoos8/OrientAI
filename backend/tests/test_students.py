@@ -62,6 +62,12 @@ def test_en_un_empate_va_antes_la_rama_de_la_que_habla():
     assert [(r.id, r.afinidad) for r in ramas[:2]] == [("tecnologia", 69), ("ciencias", 69)]
 
 
+@pytest.mark.parametrize(("dicho", "afinidad"), [(0, 34), (0.3, 69), (0.6, 69), (0.9, 80)])
+def test_hablar_bien_de_una_rama_nunca_la_baja(dicho, afinidad):
+    ramas = {r.id: r.afinidad for r in calcular_ramas({"I": 0.9}, {"ciencias": dicho})}
+    assert ramas["ciencias"] == afinidad  # sin hablar de ella sería 69
+
+
 @pytest.mark.parametrize(
     ("cita", "literal"),
     [
