@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import Backdrop, { type Tone } from '../components/Backdrop'
+import IllustrationBackground, { type Tone } from '../components/IllustrationBackground'
 import Bar from '../components/Bar'
 import Button from '../components/Button'
 import Card from '../components/Card'
@@ -56,9 +56,9 @@ export default function Home() {
                   to={p.to}
                   className="flex items-center gap-4 rounded-3xl border-2 border-arena-oscuro bg-white px-5 py-4 no-underline shadow-relieve pressable hover:bg-beis"
                 >
-                  <Backdrop tone={p.tone} variant="raised" className="size-14 flex-none items-center justify-center rounded-2xl">
+                  <IllustrationBackground tone={p.tone} variant="raised" className="size-14 flex-none items-center justify-center rounded-2xl">
                     <img src={`/img/${p.img}.png`} alt="" className={`${p.alto} w-auto max-w-full`} />
-                  </Backdrop>
+                  </IllustrationBackground>
                   <span className="flex flex-col">
                     <span className="text-lg font-semibold">{p.texto}</span>
                     <span className="text-sm text-pizarra">{p.detalle}</span>
@@ -84,9 +84,9 @@ export default function Home() {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
             {pasos.map((p) => (
               <div key={p.titulo} className="flex flex-col gap-4 rounded-4xl bg-crema px-4 pt-4 pb-7">
-                <Backdrop tone={p.tone} className="h-48 items-end justify-center rounded-3xl px-5 pt-5 pb-1.5">
+                <IllustrationBackground tone={p.tone} className="h-48 items-end justify-center rounded-3xl px-5 pt-5 pb-1.5">
                   <img src={`/img/${p.img}.png`} alt="" className="h-36 w-auto max-w-full" />
-                </Backdrop>
+                </IllustrationBackground>
                 <h3 className="mx-3 text-xl font-semibold">{p.titulo}</h3>
                 <p className="mx-3 text-pizarra">{p.texto}</p>
               </div>
@@ -97,9 +97,9 @@ export default function Home() {
 
       <section className="mx-auto grid max-w-pagina grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6 px-6 py-16">
         <Card className="flex flex-col gap-4 p-9">
-          <Backdrop tone="menta" className="h-48 items-end justify-center rounded-3xl pt-5">
+          <IllustrationBackground tone="menta" className="h-48 items-end justify-center rounded-3xl pt-5">
             <img src="/img/graduate.png" alt="" className="h-40 w-auto max-w-full" />
-          </Backdrop>
+          </IllustrationBackground>
           <h2 className="text-2xl font-semibold tracking-tight">Descubre hacia qué rama enfocar tu camino</h2>
           <p className="text-pizarra">
             Te mostramos cuánto encaja contigo cada rama: ciencias, tecnología, artes, social… Sirve si piensas en
@@ -120,9 +120,9 @@ export default function Home() {
         </Card>
 
         <Card className="flex flex-col gap-4 p-9">
-          <Backdrop tone="cielo" className="h-48 items-end justify-center rounded-3xl pt-5">
+          <IllustrationBackground tone="cielo" className="h-48 items-end justify-center rounded-3xl pt-5">
             <img src="/img/computer.png" alt="" className="h-38 w-auto max-w-full" />
-          </Backdrop>
+          </IllustrationBackground>
           <h2 className="text-2xl font-semibold tracking-tight">Encuentra profesiones reales que encajan contigo</h2>
           <p className="text-pizarra">
             Buscamos entre las profesiones de la base de datos pública europea ESCO y te explicamos por qué cada una
@@ -131,9 +131,9 @@ export default function Home() {
           <div aria-hidden="true" className="mt-2 flex flex-col gap-2.5 rounded-2xl bg-crema p-5">
             {profesionesEjemplo.map((p) => (
               <div key={p.titulo} className="flex items-center gap-3 rounded-xl bg-white px-3.5 py-3 text-sm font-semibold">
-                <Backdrop tone={p.tone} variant="flat" className="size-9 flex-none items-center justify-center rounded-lg">
+                <IllustrationBackground tone={p.tone} variant="flat" className="size-9 flex-none items-center justify-center rounded-lg">
                   <img src={`/img/${p.img}.png`} alt="" className="max-h-6 max-w-6.5" />
-                </Backdrop>
+                </IllustrationBackground>
                 {p.titulo}
               </div>
             ))}
@@ -150,9 +150,9 @@ export default function Home() {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
             {principios.map((p) => (
               <div key={p.titulo} className="flex flex-col items-center gap-3.5 text-center">
-                <Backdrop tone={p.tone} variant="raised" className="size-34 items-center justify-center rounded-full">
+                <IllustrationBackground tone={p.tone} variant="raised" className="size-34 items-center justify-center rounded-full">
                   <img src={`/img/${p.img}.png`} alt="" className={`${p.alto} w-auto`} />
-                </Backdrop>
+                </IllustrationBackground>
                 <strong className="text-lg font-semibold">{p.titulo}</strong>
                 <span className="text-niebla">{p.texto}</span>
               </div>

@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router'
-import Backdrop from '../components/Backdrop'
+import IllustrationBackground from '../components/IllustrationBackground'
 import Bar from '../components/Bar'
 import Button from '../components/Button'
 import Card from '../components/Card'
@@ -65,9 +65,9 @@ export default function StudentsResults() {
       </section>
 
       <section className="flex break-inside-avoid items-end gap-3 sm:gap-6">
-        <Backdrop tone="melocoton" variant="raised" className="size-16 flex-none overflow-hidden rounded-full sm:size-24">
+        <IllustrationBackground tone="melocoton" variant="raised" className="size-16 flex-none overflow-hidden rounded-full sm:size-24">
           <img src="/img/counselor.png" alt="" className="size-full object-cover" />
-        </Backdrop>
+        </IllustrationBackground>
         <Card className="rounded-bl-md p-5">
           <p>
             No tienes que decidirlo hoy. Tómalo como un punto de partida y coméntalo con alguien de confianza o con un

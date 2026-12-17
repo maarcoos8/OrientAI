@@ -1,13 +1,13 @@
 import { ramas } from '../students'
-import Backdrop from './Backdrop'
+import IllustrationBackground from './IllustrationBackground'
 import ScreenTitle from './ScreenTitle'
 
 export default function StudentsAnalyzing() {
   return (
     <div className="mx-auto flex max-w-150 flex-col items-center gap-6 px-6 pb-6 text-center">
-      <Backdrop tone="amarillo" variant="raised" className="size-36 items-end justify-center overflow-hidden rounded-full sm:size-48">
+      <IllustrationBackground tone="amarillo" variant="raised" className="size-36 items-end justify-center overflow-hidden rounded-full sm:size-48">
         <img src="/img/thinking.png" alt="" className="h-31 w-auto sm:h-41" />
-      </Backdrop>
+      </IllustrationBackground>
       <div className="flex flex-col gap-3">
         <ScreenTitle>Pensando en tus respuestas</ScreenTitle>
         <p className="text-pizarra">Estamos comparando lo que nos has contado con cada rama. Tarda unos segundos.</p>

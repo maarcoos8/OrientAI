@@ -1,6 +1,6 @@
 import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import Backdrop from '../components/Backdrop'
+import IllustrationBackground from '../components/IllustrationBackground'
 import Bar from '../components/Bar'
 import Button from '../components/Button'
 import ScreenTitle from '../components/ScreenTitle'
@@ -89,9 +89,9 @@ export default function StudentsQuestions() {
       </div>
 
       <div className="flex items-center gap-4 sm:gap-7">
-        <Backdrop tone="melocoton" variant="raised" className="size-16 flex-none overflow-hidden sm:size-24 rounded-full">
+        <IllustrationBackground tone="melocoton" variant="raised" className="size-16 flex-none overflow-hidden sm:size-24 rounded-full">
           <img src="/img/counselor.png" alt="" className="size-full object-cover" />
-        </Backdrop>
+        </IllustrationBackground>
         <div className="min-w-0 flex-1">
           <ScreenTitle key={id}>
             <label htmlFor="respuesta">{texto}</label>
