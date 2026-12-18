@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 17 de diciembre de 2026.
+> Última actualización: 18 de diciembre de 2026.
 
 ## Resumen
 
@@ -12,7 +12,7 @@
 | [3. Nivel de estudios](#3-filtro-por-nivel-de-estudios) | Decidida | Marcos | Mostrar una etiqueta "Requiere formación" en algunas profesiones |
 | [4. Perfil aproximado](#4-perfil-riasec-aproximado) | Descartada | Marcos | No afecta |
 | [5. Contrato de la API](#5-contrato-de-la-api-de-adultos) | Decidida | Marcos | Forma de enviar las respuestas y de recibir las recomendaciones |
-| [6. Preguntas de adultos](#6-preguntas-de-la-parte-de-adultos) | Decidida | Marcos | 6 pantallas (5 preguntas de texto y una de formación), con ids fijos para la API; solo 2 opcionales |
+| [6. Preguntas de adultos](#6-preguntas-de-la-parte-de-adultos) | Decidida | Marcos | 6 pantallas (5 preguntas de texto y una final con dos), con ids fijos para la API; solo 2 opcionales |
 | [7. No pedir el nombre](#7-no-pedir-el-nombre) | Decidida | Marcos | No poner ese campo en el formulario |
 | [8. Avisos legales](#8-avisos-en-la-web) | Decidida | Marcos | Citar ESCO (adaptado), quitar O\*NET, avisar del uso de Google y de no incluir datos personales |
 | [9. Decisiones internas](#9-otras-decisiones-internas-no-afectan-a-la-web) | Decidida | Marcos | No afecta |
@@ -21,17 +21,18 @@
 | [12. Recomendación de estudiantes](#12-recomendación-de-la-parte-de-estudiantes) | Decidida | Francisco | Pantallas de preguntas de texto libre y de resultados de la parte de estudiantes, sin test; el aviso de Google va solo en el pie de la portada |
 | [13. Rutas del frontend](#13-rutas-del-frontend) | Decidida | Francisco | Cada pantalla tiene su URL y funciona el botón "atrás" |
 | [14. Estructura del frontend](#14-estructura-del-frontend) | Decidida | Francisco | Cabecera común, con menú y pie solo en la portada; solo los colores del sistema de diseño |
-| [15. Stack del backend](#15-stack-del-backend) | Decidida | Marcos | La web genera sus tipos a partir del OpenAPI de FastAPI |
+| [15. Stack del backend](#15-stack-del-backend) | Decidida | Marcos | Los tipos de la API se escriben a mano en la web (decisión 26) |
 | [16. Estructura del backend y datos de ESCO](#16-estructura-del-backend-y-datos-de-esco) | Decidida | Marcos | No afecta |
 | [17. Contrato y cálculo de estudiantes](#17-contrato-y-cálculo-de-la-parte-de-estudiantes) | Decidida | Francisco | 4 preguntas obligatorias; la API devuelve las ramas ordenadas y los textos están en la web |
 | [18. Cuestionario y descarga de estudiantes](#18-cuestionario-y-descarga-de-la-parte-de-estudiantes) | Decidida | Francisco | Una sola URL para todas las preguntas; "Descargar" abre el diálogo de impresión |
-| [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Un nivel nuevo, `oposicion`, con su etiqueta y su frase (pendiente de Francisco) |
+| [19. Nivel y títulos de las profesiones](#19-nivel-de-estudios-y-títulos-de-las-profesiones) | Decidida | Marcos | Un nivel nuevo, `oposicion`, con su etiqueta |
 | [20. Perfiles de prueba](#20-perfiles-de-prueba-de-adultos) | Decidida | Marcos | No afecta |
 | [21. Ni puestos de mando ni trabajos ya hechos](#21-ni-puestos-de-mando-ni-trabajos-ya-hechos) | Decidida | Marcos | Un nivel menos que mostrar: `con_experiencia` ya no llega a la web |
 | [22. Cómo se generan los embeddings](#22-cómo-se-generan-los-embeddings) | Decidida | Marcos | No afecta |
 | [23. Búsqueda de profesiones](#23-búsqueda-de-profesiones) | Decidida | Marcos | No afecta |
 | [24. Llamadas a Gemini de adultos](#24-llamadas-a-gemini-de-adultos) | Decidida | Marcos | No afecta |
 | [25. Límite y CORS de adultos](#25-límite-de-peticiones-y-cors-de-adultos) | Decidida | Marcos | Error 429 a partir de 5 peticiones por minuto; se llama a la API por `/api`, como en estudiantes |
+| [26. Pantallas de adultos](#26-pantallas-de-la-parte-de-adultos) | Decidida | Francisco | Cuestionario común a los dos itinerarios; "Ver ofertas" busca en LinkedIn; ESCO se cita también en los resultados |
 
 ---
 
@@ -96,7 +97,7 @@ Las profesiones se clasifican en cinco niveles (al principio eran tres; `con_exp
 
 **Por qué:** la parte de adultos es para personas sin estudios superiores, así que recomendar profesiones que exigen una carrera no les sirve. Las que piden una FP sí se recomiendan, porque es una formación alcanzable, pero avisando.
 
-**Afecta a la web:** las profesiones `con_fp` muestran la etiqueta **"Requiere formación"** y una frase que indica que hace falta un ciclo de FP, como en la maqueta `Adults-Results.html`. Las `oposicion` necesitan su propia etiqueta y frase (decisión 5).
+**Afecta a la web:** las profesiones `con_fp` muestran la etiqueta **"Requiere formación"** y una frase que indica que hace falta un ciclo de FP, como en la maqueta `Adults-Results.html`. Las `oposicion` muestran solo la etiqueta "Oposición" (decisión 5).
 
 **Cómo se asigna el nivel a cada profesión:** con una tabla por grupo ISCO y una lista de excepciones (decisión 19).
 
@@ -137,7 +138,7 @@ POST /adultos/recomendar
 
 - Las respuestas van como **objeto con un campo por pregunta** (los `pregunta_id` de la decisión 6), no como lista: así Pydantic valida cada campo directamente y los tipos de TypeScript salen exactos.
 - **Obligatorias** (`experiencia`, `no_quiero`, `habilidades`, `entorno`): entre 20 y 1000 caracteres.
-- **Opcionales** (`condiciones`, `formacion_previa`): si la persona pulsa "No tengo nada que añadir", no se envían. Si se envían, máximo 1000 caracteres y sin mínimo ("Carné B" es una respuesta válida).
+- **Opcionales** (`condiciones`, `formacion_previa`): se pueden dejar vacías o no enviarse. Si se envían, máximo 1000 caracteres y sin mínimo ("Carné B" es una respuesta válida).
 - `acepta_formacion`: obligatorio, `true` o `false`.
 
 **Respuesta:**
@@ -182,19 +183,14 @@ La web elige el mensaje según el código, en lugar de mostrar el texto del back
 
 **"Descargar mis resultados":** lo genera la web con los datos que ya tiene, así que no afecta a la API.
 
-**Menos de 5 profesiones** (14 de diciembre de 2026, Marcos; **falta el visto bueno de Francisco**): responde a su duda de si la API puede devolver menos de 5, o ninguna, porque el backend descarta las profesiones que no estaban entre las candidatas (decisión 9).
+**Menos de 5 profesiones** (14 de diciembre de 2026, Marcos; aceptado por Francisco el 18 de diciembre de 2026): responde a su duda de si la API puede devolver menos de 5, o ninguna, porque el backend descarta las profesiones que no estaban entre las candidatas (decisión 9).
 - **Elegido:** devolver las que queden. Si no queda ninguna, se repite una vez la llamada que las elige y, si vuelve a fallar, error 503. La web no necesita un mensaje nuevo.
 - **Por qué:** es sencillo, todas las profesiones las ha elegido y explicado Gemini, y el usuario nunca ve una pantalla sin resultados.
 - **Alternativas descartadas:** rellenar con otras candidatas (no tendrían explicación, y Gemini pudo descartarlas por algo, como el horario) y volver a preguntar siempre que haya menos de 5 (más lento y gasta otra llamada).
 
-**Un nivel nuevo** (14 de diciembre de 2026, Marcos; **falta el visto bueno de Francisco**): `nivel` puede valer también `oposicion` (bombero, policía…).
+**Un nivel nuevo** (14 de diciembre de 2026, Marcos; aceptado por Francisco el 18 de diciembre de 2026): `nivel` puede valer también `oposicion` (bombero, policía…).
 - **Por qué:** iban como `con_fp`, y la web habría dicho "necesitas un ciclo de FP", que no es cierto.
-- **Qué cambia en la web:** una etiqueta y una frase. Propuesta, que Francisco puede cambiar:
-
-| `nivel` | Etiqueta | Frase |
-|---|---|---|
-| `oposicion` | Oposición | Se entra por oposición: tendrás que preparar unas pruebas y cumplir sus requisitos. |
-
+- **Qué cambia en la web:** la etiqueta "Oposición", sin frase (Francisco). Marcos había propuesto añadir "Se entra por oposición: tendrás que preparar unas pruebas y cumplir sus requisitos."
 - **Alternativa descartada:** un campo aparte (`requisito`), que separa mejor los conceptos, pero obliga a la web a combinar dos campos.
 - **Ya no hace falta `con_experiencia`:** se había propuesto a la vez, pero esos puestos no se recomiendan (decisión 21).
 
@@ -206,18 +202,23 @@ La web elige el mensaje según el código, en lugar de mostrar el texto del back
 
 | `pregunta_id` | Pregunta | Tipo | Obligatoria |
 |---|---|---|---|
-| `experiencia` | ¿Qué trabajos o tareas has hecho, y cuáles disfrutaste más? | Texto | Sí |
-| `no_quiero` | ¿Qué es lo que menos te gustó, o qué no querrías hacer en un trabajo? | Texto | Sí |
-| `habilidades` | ¿Qué se te da bien o a qué dedicas tu tiempo libre? | Texto | Sí |
-| `entorno` | ¿Cómo te imaginas tu día a día en el trabajo? (al aire libre, en un taller, con gente, por tu cuenta…) | Texto | Sí |
-| `condiciones` | ¿Hay algo que debamos tener en cuenta? (horario, esfuerzo físico, carné de conducir…) | Texto | No |
-| `formacion_previa` | ¿Tienes algún curso, certificado o carné? Si ya lo has contado, puedes saltarla. | Texto | No |
-| `acepta_formacion` | ¿Estarías dispuesto/a a formarte para un nuevo trabajo? (Sí, aunque sea un ciclo de FP / Prefiero empezar a trabajar ya) | Sí / No | Sí |
+| `experiencia` | ¿En qué has trabajado o de qué te has encargado, y qué parte te gustaba más? | Texto | Sí |
+| `formacion_previa` | ¿Tienes algún curso, certificado o carné? | Texto | No |
+| `habilidades` | ¿Qué se te da bien, o para qué te suele pedir ayuda la gente? | Texto | Sí |
+| `no_quiero` | ¿Qué no querrías tener que hacer en un trabajo? | Texto | Sí |
+| `entorno` | ¿Dónde y cómo te gustaría trabajar? | Texto | Sí |
+| `condiciones` | ¿Necesitas algún horario o condición en concreto? | Texto | No |
+| `acepta_formacion` | ¿Estarías dispuesto/a a formarte para un nuevo trabajo? (Sí, aunque me lleve un par de años (una FP o una oposición) / Prefiero empezar a trabajar ya) | Sí / No | Sí |
 
-Son 6 pantallas: una por pregunta de texto y una de "Formación" con las dos últimas. Cada pregunta de texto lleva **ejemplos de respuesta debajo**, porque las respuestas cortas dan malos resultados.
+Son 6 pantallas: una por cada una de las cinco primeras y una final ("Para terminar") con las dos últimas. Cada pregunta de texto lleva **ejemplos de respuesta debajo**, porque las respuestas cortas dan malos resultados.
 
 **Por qué:**
-- **Obligatorias salvo dos:** cuanta más información, mejores recomendaciones, así que es obligatoria toda pregunta que cualquiera puede contestar. `condiciones` y `formacion_previa` son opcionales porque "nada" es una respuesta válida: obligarlas solo produciría respuestas como "ninguna", que meten ruido. Tendrán un botón tipo "No tengo nada que añadir".
+- **Textos y orden nuevos** (18 de diciembre de 2026, a propuesta de Francisco): la tabla ya los recoge.
+  - **Textos:** varias preguntas eran dobles o abstractas, y era fácil contestar solo a la mitad. `experiencia` pregunta ahora por la parte que gustaba, porque es lo que se usa para buscar (decisión 21), y el "Sí" de `acepta_formacion` avisa de las oposiciones y del tiempo que lleva.
+  - **Orden:** primero lo que la persona trae, después lo que busca y al final lo práctico. `formacion_previa` va justo después de `experiencia`, que es cuando suelen salir los cursos y carnés, para no repetirse. `acepta_formacion` va la última, cuando ya se ha pensado en lo que se busca.
+  - **Alternativas descartadas:** la pantalla de "Formación" entera al principio (se contestaría demasiado pronto a `acepta_formacion`, que filtra todas las FP y oposiciones) y al final, como antes (los carnés ya se habrían contado).
+  - **Comprobado con los perfiles de prueba** (decisión 20), el mismo día y con dos vueltas de cada uno: 24 y 22 grupos acertados con los textos nuevos, 20 y 24 con los anteriores. No empeoran. Falta ver con personas si se entienden mejor.
+- **Obligatorias salvo dos:** cuanta más información, mejores recomendaciones, así que es obligatoria toda pregunta que cualquiera puede contestar. `condiciones` y `formacion_previa` son opcionales porque "nada" es una respuesta válida: obligarlas solo produciría respuestas como "ninguna", que meten ruido. En la web se marcan con "(opcional)" (decisión 26).
 - **`experiencia` incluye tareas no pagadas** (cuidados, ayudar en un negocio familiar…) y `habilidades` incluye aficiones, para no dejar fuera a quien tiene poca experiencia laboral. Los empleos que cuenta no se le vuelven a recomendar; las tareas no pagadas y las aficiones, sí (decisión 21).
 - **`no_quiero`:** saber lo que la persona rechaza es tan útil como saber lo que le gusta, y Gemini lo tiene en cuenta al reescribir la consulta (decisión 2).
 - **`condiciones` en lugar de "limitaciones físicas":** no preguntamos directamente por salud o discapacidad, porque son datos sensibles y las respuestas se envían a Google. La persona cuenta lo que quiera. Esta respuesta no se usa para buscar; solo la usa Gemini para descartar candidatas que no encajan.
@@ -228,7 +229,7 @@ Son 6 pantallas: una por pregunta de texto y una de "Formación" con las dos úl
 
 **Afecta a la web:**
 - Los `pregunta_id` son fijos y forman parte de la API. `acepta_formacion` no es un texto, así que irá como campo aparte en la petición (se cierra en la decisión 5).
-- La pantalla de "Formación" tiene su maqueta: `frontend/design/Adults-Training.html`.
+- La maqueta de la pantalla final es `frontend/design/Adults-Training.html`, pero muestra los textos y el orden anteriores.
 - Los textos exactos y los ejemplos de cada pregunta se pueden pulir al maquetar.
 
 ---
@@ -248,12 +249,12 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 **Estado:** decidida · **Autor:** Marcos · **Fecha:** 12 de diciembre de 2026
 
 - **Aviso de demo:** se mantiene como está en las maquetas (etiqueta "Demo" en la cabecera y "Demo con resultados orientativos" en el pie).
-- **Uso de Google en la parte de adultos:** se mantiene como está (portada y debajo de cada pregunta). El texto tiene que contar lo que implica el nivel gratuito (punto siguiente).
+- **Uso de Google en la parte de adultos:** va solo en el pie de la portada (decisión 26); al principio iba también debajo de cada pregunta. El texto tiene que contar lo que implica el nivel gratuito (punto siguiente).
 - **Nivel gratuito de Gemini** (14 de diciembre de 2026, Marcos): se acepta usarlo porque es una demo y se avisa en la web. Antes se exigía la versión de pago, que no usa los datos para entrenar.
   - **Para tener en cuenta:** Google puede usar las respuestas para mejorar sus productos, y puede leerlas una persona. Además, sus términos piden la versión de pago en Europa. Si la web se abre al público, hay que pasar a la de pago.
   - **Hecho (Francisco, 17 de diciembre de 2026):** el pie de la portada ya dice que Google puede usar las respuestas para mejorar sus productos y que puede leerlas una persona.
-- **No incluir datos personales:** junto al aviso de Google en las preguntas de adultos se añade una línea como *"No incluyas datos personales como tu nombre, dirección o información de salud."*, porque las respuestas libres se envían a Google.
-- **ESCO:** en el pie se pone *"Este servicio utiliza la clasificación ESCO de la Comisión Europea. Versión adaptada: hemos modificado títulos y seleccionado profesiones."*, con enlace a su web. Sus condiciones de descarga (comprobadas el 13 de diciembre de 2026) obligan a publicar la primera frase (en inglés, *"This service uses the ESCO classification of the European Commission."*) y a indicar claramente que es una versión adaptada.
+- **No incluir datos personales:** debajo de cada pregunta de adultos se añade una línea como *"No incluyas datos personales como tu nombre, dirección o información de salud."*, porque las respuestas libres se envían a Google.
+- **ESCO:** en el pie y al final de los resultados de adultos (decisión 26) se pone *"Este servicio utiliza la clasificación ESCO de la Comisión Europea. Versión adaptada: hemos modificado títulos y seleccionado profesiones."*, con enlace a su web. Sus condiciones de descarga (comprobadas el 13 de diciembre de 2026) obligan a publicar la primera frase (en inglés, *"This service uses the ESCO classification of the European Commission."*) y a indicar claramente que es una versión adaptada.
 - **Se quita O\*NET del pie:** ya no se usa en ninguna parte (decisiones 2 y 12), y citar una fuente que no usamos es incorrecto. Afecta a `Footer.tsx` y a las maquetas.
 
 **Resuelto el 14 de diciembre de 2026:** la parte de estudiantes también usa Gemini, con los mismos avisos que adultos, y su endpoint va en el backend (decisión 12).
@@ -360,9 +361,10 @@ React Router (modo declarativo, con `BrowserRouter`) para navegar entre las pant
 
 **Estado:** decidida · **Autor:** Francisco · **Fecha:** 11 de diciembre de 2026
 
-- **Página base común:** una ruta de React Router (`components/Layout.tsx`) pinta la cabecera, el `<main>` y el pie; cada pantalla solo tiene su contenido. Alternativa descartada: que cada pantalla incluya su cabecera y pie, que obliga a repetirlos.
-- **Menú y pie, solo en la portada** (14 de diciembre de 2026): el menú enlaza a secciones de la portada, y sin el pie las demás pantallas caben enteras. La etiqueta "Demo" sigue en todas. Falta ver con Marcos si los resultados de adultos deben llevar también la atribución de ESCO (decisión 8), porque ahí es donde se usan sus datos.
+- **Página base común:** una ruta de React Router (`components/layout/Layout.tsx`) pinta la cabecera, el `<main>` y el pie; cada pantalla solo tiene su contenido. Alternativa descartada: que cada pantalla incluya su cabecera y pie, que obliga a repetirlos.
+- **Menú y pie, solo en la portada** (14 de diciembre de 2026): el menú enlaza a secciones de la portada, y sin el pie las demás pantallas caben enteras. La etiqueta "Demo" sigue en todas. Los resultados de adultos llevan también la atribución de ESCO (decisión 26).
 - **Entrada por objetivo, no por perfil** (14 de diciembre de 2026): los botones de la portada son "Qué estudiar" y "A qué dedicarme", con una línea que dice qué da cada uno, en lugar de "Soy estudiante" y "Soy adulto". Un adulto puede querer estudiar y un estudiante, orientar su vida laboral. Alternativas descartadas: "Quiero estudiar" / "Quiero trabajar" (quien busca una FP puede dudar) y "Busco qué estudiar" / "Busco trabajo" (suena a portal de ofertas). Las rutas `/estudiantes` y `/adultos` no cambian. Por lo mismo, los textos de la parte de estudiantes (incluidas las instrucciones de Gemini) no dan por hecho que quien responde esté en la ESO o en Bachillerato: hablan de alguien de cualquier edad que busca Bachillerato, FP o una carrera.
+- **Componentes en subcarpetas según su función** (18 de diciembre de 2026): `ui/` (piezas básicas), `layout/` (página base), `questionnaire/` (preguntas y carga) y `results/` (resultados). Con las pantallas de adultos eran ya 20 ficheros sueltos. Alternativas descartadas: carpetas por itinerario, como en el backend (18 de los 20 son comunes a los dos), juntar los más pequeños en un mismo fichero y dejarlos sueltos.
 - **Solo los colores del sistema de diseño:** en `@theme` se quita la paleta de Tailwind (`--color-*: initial`), así que clases como `bg-red-500` no generan estilos. Si falta un color, se añade como token. Alternativa descartada: dejar la paleta y confiar en revisarlo a mano.
 
 **Por qué:** menos código repetido al añadir pantallas, y la regla de no usar valores sueltos se cumple sola.
@@ -472,7 +474,7 @@ POST /estudiantes/recomendar
 
 **Límite:** 10 peticiones por minuto e IP.
 
-**Tipos de la API en la web:** escritos a mano de momento, porque son muy pocos. Se generarán del OpenAPI (decisiones 11 y 15) cuando llegue la API de adultos.
+**Tipos de la API en la web:** escritos a mano de momento, porque son muy pocos. Se iban a generar del OpenAPI (decisiones 11 y 15) al llegar la API de adultos, pero se quedan a mano (decisión 26).
 
 ---
 
@@ -483,7 +485,7 @@ POST /estudiantes/recomendar
 - **Una sola URL para las preguntas** (`/estudiantes`): la pregunta actual va en el estado del historial del navegador, así que "atrás", "adelante" y recargar funcionan. Los resultados tienen su propia URL (`/estudiantes/resultados`). Alternativa descartada: una URL por pregunta, que permite enlazar a una concreta, pero también saltarse las anteriores.
 - **Respuestas en `sessionStorage`:** sobreviven a una recarga y se borran al cerrar la pestaña, como promete la portada. Alternativas descartadas: `localStorage` (seguirían ahí al cerrar el navegador, también en un ordenador compartido) y solo en memoria (se pierden al recargar).
 - **Volver a la portada borra las respuestas** (17 de diciembre de 2026, Francisco), se llegue con "Empezar de nuevo", con el logo o con "Anterior" desde la primera pregunta. Antes solo las borraba "Empezar de nuevo". En contra: si se pulsa el logo sin querer, hay que volver a escribirlas.
-- **Aviso de Google, solo en el pie de la portada:** estaba repetido en los dos recuadros de la portada y en cada pregunta, y no dejaba ver el botón. Bajo las preguntas queda solo "No incluyas datos personales…". En contra: quien entre directamente en `/estudiantes` no ve el aviso de Google. Falta acordarlo con Marcos para adultos, porque la decisión 8 lo pone en la portada y debajo de cada pregunta.
+- **Aviso de Google, solo en el pie de la portada:** estaba repetido en los dos recuadros de la portada y en cada pregunta, y no dejaba ver el botón. Bajo las preguntas queda solo "No incluyas datos personales…". En contra: quien entre directamente en `/estudiantes` no ve el aviso de Google. En adultos se hace igual (decisión 26).
 - **"Descargar mis resultados"** abre el diálogo de impresión del navegador, que permite guardar un PDF. No añade dependencias. De momento: quizá se cambie por una descarga directa con una librería.
 
 ---
@@ -652,3 +654,19 @@ Se repite con `uv run python -m scripts.evaluar --gemini`.
 **Para tener en cuenta:**
 - Varios equipos en la misma wifi suelen salir con la misma IP, así que comparten el límite.
 - Al decidir el despliegue hay que revisar dos cosas: CORS, si la web y la API van en dominios distintos, y cómo leer la IP real si hay un proxy delante.
+
+---
+
+## 26. Pantallas de la parte de adultos
+
+**Estado:** decidida · **Autor:** Francisco · **Fecha:** 18 de diciembre de 2026 · Acordado con Marcos lo que cambia la decisión 8.
+
+**Contexto:** con la API de adultos lista (decisión 25), faltaba concretar cómo se montan sus pantallas. Lo que no se dice aquí es igual que en estudiantes (decisión 18): rutas `/adultos` y `/adultos/resultados`, respuestas en `sessionStorage` y descarga con la impresión del navegador.
+
+- **Cuestionario común:** el progreso, el envío, los errores y el guardado son los mismos para los dos itinerarios (`components/questionnaire/Questionnaire.tsx` y `questionnaire.ts`), y cada uno pone sus preguntas. Alternativa descartada: copiar la pantalla de estudiantes, que no la toca, pero obliga a hacer cada arreglo dos veces.
+- **Tipos de la API, a mano:** es lo más sencillo y no se esperan más cambios en la API. En contra: si cambia un campo en el backend, la web no avisa. Alternativa descartada: generarlos del OpenAPI con `openapi-typescript`, como preveían las decisiones 11 y 15; funciona, pero añade un paso y un fichero generado.
+- **"Ver ofertas":** busca en LinkedIn, en España, el título sin la segunda forma ("Mozo/a de almacén" se busca como "Mozo de almacén"). La barra, que llevan 1.317 de los 1.634 títulos, podría dar malos resultados. En contra: busca solo en masculino. Alternativa descartada: enviar el título tal cual.
+- **Preguntas opcionales, sin botón:** `formacion_previa` y `condiciones` llevan "(opcional)" y se pueden dejar vacías. Alternativas descartadas: el botón "No tengo nada que añadir" (sobra, porque "Siguiente" hace lo mismo) y hacer obligatoria `formacion_previa` (habría que escribir "No", que a Gemini no le aporta nada).
+- **Aviso de Google, solo en el pie de la portada** (acordado con Marcos; cambia la decisión 8): como en estudiantes. Bajo cada pregunta queda "No incluyas datos personales…". Alternativa descartada: repetirlo en cada pregunta.
+- **Atribución de ESCO, también al final de los resultados** (acordado con Marcos): es donde se usan sus datos, y así sale en el PDF. Alternativa descartada: dejarla solo en el pie de la portada.
+- **Sin micrófono:** la maqueta lo muestra, pero no se ha hecho en ninguno de los dos itinerarios.
