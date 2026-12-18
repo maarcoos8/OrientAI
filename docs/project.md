@@ -1,6 +1,6 @@
 # OrientAI — Qué vamos a hacer
 
-> Última actualización: 2 de diciembre de 2026
+> Última actualización: 18 de diciembre de 2026
 
 ## La idea
 
@@ -49,14 +49,13 @@ Les ayudamos a descubrir hacia qué profesiones orientar su búsqueda de empleo.
 
 - **Web** pensada sobre todo para el móvil.
 - **IA de Google (Gemini)** para las dos partes, con un límite de gasto.
-- **Datos públicos** de profesiones y estudios (base europea de profesiones, oferta de carreras y FP).
-- Empezamos con los estudios de **una sola comunidad autónoma**.
+- **Datos públicos** de profesiones (ESCO, la base de datos europea).
 
 ## De dónde sacamos los datos
 
-### Los perfiles: el modelo RIASEC
+### Estudiantes: el modelo RIASEC
 
-Para relacionar a una persona con estudios y profesiones usamos el **modelo RIASEC**, el que usan muchos orientadores. Clasifica los intereses en seis tipos:
+Para relacionar a un estudiante con las ramas usamos el **modelo RIASEC**, el que usan muchos orientadores. Clasifica los intereses en seis tipos:
 
 | Tipo | Le gusta… |
 |---|---|
@@ -67,39 +66,16 @@ Para relacionar a una persona con estudios y profesiones usamos el **modelo RIAS
 | **E**mprendedor | Liderar, convencer, organizar proyectos |
 | **C**onvencional | Ordenar, gestionar datos, seguir procedimientos |
 
-Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomendamos los caminos cuyo perfil más se parece al de la persona.
+Gemini puntúa cada tipo a partir de las respuestas, y una tabla nuestra lo convierte en la afinidad con cada rama (decisión 17). Los ejemplos de estudios de cada rama están escritos a mano en la web.
 
-**De dónde sale cada perfil:**
-- **Personas:** de sus respuestas (interpretadas por Gemini).
-- **Profesiones:** de O\*NET, que ya tiene el perfil RIASEC de cada profesión.
-- **Estudios:** no existe ninguna fuente que lo tenga. Lo calculamos nosotros a partir de las profesiones a las que lleva cada carrera o ciclo.
+### Adultos: las profesiones de ESCO
 
-### Profesiones
-
-| Fuente | Qué nos da | Cómo se obtiene |
-|---|---|---|
-| **ESCO** (Comisión Europea) | Lista de profesiones en español, con su descripción y lo que hay que saber hacer | Descarga gratuita en CSV o mediante API |
-| **O\*NET** (EE. UU.) | El perfil RIASEC de cada profesión | Descarga gratuita (licencia Creative Commons) |
-| **Tabla ESCO ↔ O\*NET** | Qué profesión de una base corresponde a cuál de la otra | La publica ESCO, descarga gratuita |
-
-**Cómo los juntamos:** cada profesión de ESCO (en español) recibe el perfil RIASEC de su equivalente en O\*NET gracias a la tabla de equivalencias.
-
-### Estudios
-
-| Fuente | Qué nos da | Cómo se obtiene |
-|---|---|---|
-| **QEDU** (Ministerio) | Carreras, universidades, plazas, notas de corte e inserción laboral | Consulta en su web. No hay descarga de datos abiertos |
-| **Universidades / distrito único de la comunidad** | Notas de corte oficiales | Documentos publicados cada curso |
-| **Oferta oficial de FP** (Ministerio y consejería de educación) | Ciclos de grado medio y superior, y a qué profesiones llevan | Consulta en sus webs |
-
-**Cómo lo hacemos:** como no hay descarga directa, recopilamos a mano los datos de **una sola comunidad autónoma**. Por eso empezamos solo por una.
+**ESCO** (Comisión Europea) es una lista de profesiones en español, con su descripción y lo que hay que saber hacer. Se descarga gratis en CSV. Nosotros añadimos a cada una el nivel de estudios que pide en España (decisión 19). Esta parte no usa RIASEC (decisión 2).
 
 ### Limitaciones de los datos
 
-- Los perfiles de O\*NET están pensados para el mercado de EE. UU. Sirven como referencia, pero no son perfectos para España.
-- La tabla ESCO ↔ O\*NET no siempre encaja uno a uno: algunas profesiones tendrán un perfil aproximado.
-- El perfil de cada estudio es una estimación nuestra.
-- Las notas de corte cambian cada año: hay que indicar de qué curso son.
+- Cuánto pesa cada tipo RIASEC en cada rama es una estimación nuestra.
+- Los niveles de estudios de las profesiones se han puesto con conocimiento general, sin una fuente oficial.
 
 ## Cosas a tener en cuenta
 
@@ -111,7 +87,6 @@ Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomenda
 | Riesgo | Qué hacemos |
 |---|---|
 | Gemini interpreta mal las respuestas de los estudiantes | Probarlo con los casos de ejemplo y ajustar el prompt |
-| Reunir los datos de estudios y profesiones lleva mucho trabajo | Empezar con una sola comunidad autónoma |
 | Respuestas muy cortas dan malos resultados | Poner ejemplos bajo cada pregunta |
 
 ## Cómo comprobamos que funciona
@@ -129,7 +104,7 @@ Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomenda
 - Comprobar que la recomendación de estudiantes funciona bien.
 
 **Marcos — Datos e IA del servidor**
-- Reunir los datos de profesiones y de estudios.
+- Reunir los datos de profesiones.
 - La lógica que relaciona el perfil de la persona con sus posibles caminos.
 - La búsqueda de profesiones y la conexión con la IA de Google.
 - Las herramientas para comprobar que todo funciona.
@@ -138,10 +113,3 @@ Cada persona, profesión y estudio tiene una puntuación en cada tipo. Recomenda
 - El primer día decidimos juntos cómo se guardan los datos y cómo se comunican las dos partes.
 - Mientras Marcos reúne los datos, Francisco trabaja con unos de prueba.
 - Francisco revisa la parte de búsqueda, porque ya ha hecho algo parecido.
-
-## Pendiente
-
-- [ ] Escribir las preguntas.
-- [ ] Elegir las herramientas concretas de la web.
-- [ ] Revisar los términos actuales de Google.
-- [ ] Probar Gemini con respuestas de estudiantes en español.

@@ -33,6 +33,7 @@
 | [24. Llamadas a Gemini de adultos](#24-llamadas-a-gemini-de-adultos) | Decidida | Marcos | No afecta |
 | [25. Límite y CORS de adultos](#25-límite-de-peticiones-y-cors-de-adultos) | Decidida | Marcos | Error 429 a partir de 5 peticiones por minuto; se llama a la API por `/api`, como en estudiantes |
 | [26. Pantallas de adultos](#26-pantallas-de-la-parte-de-adultos) | Decidida | Francisco | Cuestionario común a los dos itinerarios; "Ver ofertas" busca en LinkedIn; ESCO se cita también en los resultados |
+| [27. Tests del frontend](#27-tests-del-frontend) | Decidida | Francisco | `pnpm test` prueba el cuestionario en Chrome, sin backend |
 
 ---
 
@@ -355,6 +356,8 @@ React Router (modo declarativo, con `BrowserRouter`) para navegar entre las pant
 
 **Por qué:** es la opción estándar y da URLs y navegación del navegador sin trabajo extra.
 
+**Dirección desconocida** (18 de diciembre de 2026, Francisco): se muestra una pantalla propia, "No hemos encontrado esta página", con un botón al inicio. Antes salía en blanco. Alternativa descartada: redirigir a la portada, que no explica qué ha pasado y borra las respuestas (decisión 18).
+
 ---
 
 ## 14. Estructura del frontend
@@ -471,6 +474,8 @@ POST /estudiantes/recomendar
 - **Alternativas descartadas:** capas globales (`routers/`, `services/`…), que reparten cada cambio por varias carpetas, y arquitectura limpia completa con interfaces, demasiado código para un solo endpoint.
 
 **Modelo:** `gemini-3.5-flash-lite`. Se empezó con `gemini-3.8-flash`, pero estaba saturado y el nivel gratuito solo permite 20 peticiones al día. El Lite responde en 1 o 2 segundos casi siempre y permite 15 peticiones por minuto. Se cambia con `GEMINI_MODELO` en `backend/.env`.
+
+**Reintentos** (18 de diciembre de 2026, Francisco): si Gemini está saturado, se repite la llamada como en adultos (decisión 24). Los reintentos y el manejo de fallos son comunes a los dos itinerarios y están en `app/gemini.py`. Alternativa descartada: que cada itinerario tenga su copia, como antes; por eso los reintentos solo habían llegado a adultos.
 
 **Límite:** 10 peticiones por minuto e IP.
 
@@ -670,3 +675,19 @@ Se repite con `uv run python -m scripts.evaluar --gemini`.
 - **Aviso de Google, solo en el pie de la portada** (acordado con Marcos; cambia la decisión 8): como en estudiantes. Bajo cada pregunta queda "No incluyas datos personales…". Alternativa descartada: repetirlo en cada pregunta.
 - **Atribución de ESCO, también al final de los resultados** (acordado con Marcos): es donde se usan sus datos, y así sale en el PDF. Alternativa descartada: dejarla solo en el pie de la portada.
 - **Sin micrófono:** la maqueta lo muestra, pero no se ha hecho en ninguno de los dos itinerarios.
+
+---
+
+## 27. Tests del frontend
+
+**Estado:** decidida · **Autor:** Francisco · **Fecha:** 18 de diciembre de 2026
+
+**Contexto:** el frontend no tenía tests, y el cuestionario lo comparten los dos itinerarios: un fallo en él afecta a los dos.
+
+**Opciones consideradas:**
+- **Playwright** (elegida): prueba la web en un navegador de verdad, con su historial y su botón "atrás".
+- **Seguir probando a mano:** sin dependencias, pero hay que repetirlo tras cada cambio. Así se coló un fallo en el botón "Anterior".
+
+**Cómo se usa:** `pnpm test`, desde `frontend/`. Compila la web, la arranca en otro puerto y simula la API, así que funciona con `pnpm dev` abierto y no hace falta el backend ni gasta cuota de Gemini.
+
+**Para tener en cuenta:** usa el Chrome instalado en el equipo, para no descargar otro navegador.
