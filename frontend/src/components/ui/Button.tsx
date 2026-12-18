@@ -9,16 +9,18 @@ const variantes = {
 type Props = {
   /** Con `to` es un enlace; sin él, un botón. */
   to?: string
+  /** Solo para enlaces: se abre en otra pestaña. */
+  target?: '_blank'
   type?: 'button' | 'submit'
   variant?: keyof typeof variantes
   onClick?: () => void
   children: ReactNode
 }
 
-export default function Button({ to, type = 'button', variant = 'primary', onClick, children }: Props) {
+export default function Button({ to, target, type = 'button', variant = 'primary', onClick, children }: Props) {
   const className = `inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 font-semibold no-underline shadow-relieve pressable ${variantes[variant]}`
   return to ? (
-    <Link to={to} onClick={onClick} className={className}>
+    <Link to={to} target={target} onClick={onClick} className={className}>
       {children}
     </Link>
   ) : (

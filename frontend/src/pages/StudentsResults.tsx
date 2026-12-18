@@ -1,13 +1,16 @@
 import { Navigate } from 'react-router'
-import IllustrationBackground from '../components/IllustrationBackground'
-import Bar from '../components/Bar'
-import Button from '../components/Button'
-import Card from '../components/Card'
-import ScreenTitle from '../components/ScreenTitle'
-import { leerResultado, ramas } from '../students'
+import Bar from '../components/ui/Bar'
+import Button from '../components/ui/Button'
+import Card from '../components/ui/Card'
+import CounselorMessage from '../components/results/CounselorMessage'
+import ResultsActions from '../components/results/ResultsActions'
+import ScreenTitle from '../components/ui/ScreenTitle'
+import Tag from '../components/ui/Tag'
+import { leerResultado } from '../questionnaire'
+import { ramas, type Recomendacion } from '../students'
 
 export default function StudentsResults() {
-  const resultado = leerResultado()
+  const resultado: Recomendacion | null = leerResultado('estudiantes')
   if (!resultado) return <Navigate to="/estudiantes" replace />
 
   const [principal, ...otras] = resultado.ramas
@@ -34,9 +37,7 @@ export default function StudentsResults() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
                 <h2 className="text-xl font-semibold">{nombre}</h2>
-                <span className="rounded-full bg-melocoton px-2.5 py-0.5 text-xs font-semibold text-coral-hover">
-                  Tu rama principal
-                </span>
+                <Tag>Tu rama principal</Tag>
               </div>
               <p className="text-pizarra">{descripcion}</p>
             </div>
@@ -64,40 +65,12 @@ export default function StudentsResults() {
         </Card>
       </section>
 
-      <section className="flex break-inside-avoid items-end gap-3 sm:gap-6">
-        <IllustrationBackground tone="melocoton" variant="raised" className="size-16 flex-none overflow-hidden rounded-full sm:size-24">
-          <img src="/img/counselor.png" alt="" className="size-full object-cover" />
-        </IllustrationBackground>
-        <Card className="rounded-bl-md p-5">
-          <p>
-            No tienes que decidirlo hoy. Tómalo como un punto de partida y coméntalo con alguien de confianza o con un
-            profesional de la orientación.
-          </p>
-        </Card>
-      </section>
+      <CounselorMessage>
+        No tienes que decidirlo hoy. Tómalo como un punto de partida y coméntalo con alguien de confianza o con un
+        profesional de la orientación.
+      </CounselorMessage>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-4 print:hidden">
-        <Button onClick={() => window.print()}>
-          <svg
-            className="size-4.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 4v11" />
-            <path d="M7 10l5 5 5-5" />
-            <path d="M5 20h14" />
-          </svg>
-          Descargar mis resultados
-        </Button>
-        <Button to="/" variant="secondary">
-          Empezar de nuevo
-        </Button>
-      </div>
+      <ResultsActions />
     </div>
   )
 }

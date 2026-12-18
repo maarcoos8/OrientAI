@@ -1,10 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
-import Layout from './components/Layout'
+import Layout from './components/layout/Layout'
 import Home from './pages/Home'
 import StudentsQuestions from './pages/StudentsQuestions'
 import StudentsResults from './pages/StudentsResults'
 
-// La ruta /adultos se añade con sus pantallas.
 export default function App() {
   return (
     <BrowserRouter>

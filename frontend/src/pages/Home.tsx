@@ -1,12 +1,11 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
-import IllustrationBackground, { type Tone } from '../components/IllustrationBackground'
-import Bar from '../components/Bar'
-import Button from '../components/Button'
-import Card from '../components/Card'
-import { borrarTodo } from '../students'
+import IllustrationBackground, { type Tone } from '../components/ui/IllustrationBackground'
+import Bar from '../components/ui/Bar'
+import Button from '../components/ui/Button'
+import Card from '../components/ui/Card'
+import { borrarTodo } from '../questionnaire'
 
-// Las pantallas de adultos aún no existen.
 const RUTA_ESTUDIANTES = '/estudiantes'
 const RUTA_ADULTOS = '/adultos'
 

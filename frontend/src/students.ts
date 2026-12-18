@@ -1,15 +1,13 @@
-// Parte de estudiantes: preguntas, textos de las ramas, respuestas guardadas y llamada a la API.
+// Parte de estudiantes: preguntas y textos de las ramas.
+import type { Pregunta } from './questionnaire'
 
-// shortcut: tipos escritos a mano a partir de backend/app/students/schemas.py, generarlos del OpenAPI cuando crezca la API.
+// Tipos escritos a mano a partir de backend/app/students/schemas.py (decisión 26).
 export type PreguntaId = 'aficiones' | 'asignaturas' | 'grupo' | 'no_gusta'
 export type RamaId = 'social' | 'artes' | 'humanidades' | 'ciencias' | 'economia' | 'tecnologia'
 export type Respuestas = Partial<Record<PreguntaId, string>>
 export type Recomendacion = { ramas: { id: RamaId; afinidad: number }[] }
 
-export const MIN_CARACTERES = 20
-export const MAX_CARACTERES = 1000
-
-export const preguntas: { id: PreguntaId; texto: string; ejemplos: string }[] = [
+export const preguntas: Pregunta<PreguntaId>[] = [
   {
     id: 'aficiones',
     texto: '¿En qué cosas se te pasa el tiempo volando?',
@@ -70,35 +68,3 @@ export const ramas: Record<RamaId, { corto: string; nombre: string; descripcion:
     estudios: 'Bachillerato de Ciencias y Tecnología, FP de informática, electricidad o mecánica, o una ingeniería.',
   },
 }
-
-/** Igual que el backend: sin contar los espacios de los extremos, y un emoji cuenta como un carácter. */
-export const esValida = (texto = '') => [...texto.trim()].length >= MIN_CARACTERES
-
-// sessionStorage y no localStorage: la portada promete que al cerrar la página desaparecen.
-const RESPUESTAS = 'estudiantes.respuestas'
-const RESULTADO = 'estudiantes.resultado'
-
-export const leerRespuestas = (): Respuestas => JSON.parse(sessionStorage.getItem(RESPUESTAS) ?? '{}')
-export const leerResultado = (): Recomendacion | null => JSON.parse(sessionStorage.getItem(RESULTADO) ?? 'null')
-
-export function guardarRespuestas(respuestas: Respuestas) {
-  sessionStorage.setItem(RESPUESTAS, JSON.stringify(respuestas))
-  sessionStorage.removeItem(RESULTADO) // ya no corresponde a lo que ha escrito
-}
-
-export function guardarResultado(resultado: Recomendacion) {
-  sessionStorage.setItem(RESULTADO, JSON.stringify(resultado))
-}
-
-export function borrarTodo() {
-  sessionStorage.removeItem(RESPUESTAS)
-  sessionStorage.removeItem(RESULTADO)
-}
-
-export const pedirRecomendacion = (respuestas: Respuestas, signal: AbortSignal) =>
-  fetch('/api/estudiantes/recomendar', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(respuestas),
-    signal,
-  })
