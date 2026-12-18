@@ -28,11 +28,12 @@ from google.genai import types
 
 from app.adults.catalog import Catalogo, Profesion, cargar_catalogo
 from app.adults.embeddings import DIMENSIONES, MODELO, embed, texto_consulta
-from app.adults.gemini import INSTRUCCIONES_TRABAJO_IDEAL, GeminiNoDisponible, describir_trabajo_ideal
+from app.adults.gemini import INSTRUCCIONES_TRABAJO_IDEAL, describir_trabajo_ideal
 from app.adults.recommend import PENSAMIENTO, seleccionar
 from app.adults.schemas import Peticion, Resultado
 from app.adults.search import CANDIDATAS, LAMBDA, buscar
 from app.config import Config
+from app.gemini import GeminiNoDisponible
 
 DATOS = Path(__file__).resolve().parent.parent / "data"
 EVALUACION = DATOS / "evaluacion"

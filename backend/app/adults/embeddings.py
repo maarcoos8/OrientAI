@@ -10,14 +10,11 @@ import numpy as np
 from google import genai
 from google.genai import types
 
+from app.gemini import REINTENTOS
+
 MODELO = "gemini-embedding-2"
 DIMENSIONES = 768
 MAX_COMPETENCIAS = 15  # vienen ordenadas de más específica a más genérica (decisión 16)
-
-# Gemini se satura a menudo (error 503): se repite hasta 2 veces más, con 1 s de espera (decisión 24).
-REINTENTOS = types.HttpOptions(
-    retry_options=types.HttpRetryOptions(attempts=3, initial_delay=1, exp_base=1, jitter=0, http_status_codes=[503])
-)
 
 
 def texto_profesion(

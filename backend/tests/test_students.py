@@ -1,5 +1,6 @@
 """Pruebas sin red: Gemini se sustituye por uno simulado."""
 
+import asyncio
 import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -7,10 +8,14 @@ from unittest.mock import AsyncMock
 import httpx2
 import pytest
 from fastapi.testclient import TestClient
-from google.genai import errors
+from google import genai
+from google.genai import errors, types
 
 from app.config import limitador
+from app.gemini import REINTENTOS
 from app.main import app
+from app.students.gemini import interpretar
+from app.students.schemas import Respuestas
 from app.students.scoring import PESOS, calcular_ramas, es_literal
 
 RESPUESTAS = {
@@ -138,6 +143,23 @@ def test_respuesta_de_gemini_no_valida(gemini, texto):
 def test_gemini_falla(gemini, error):
     gemini.side_effect = error
     assert pedir().status_code == 503
+
+
+def test_si_gemini_esta_saturado_se_repite(monkeypatch):
+    """Con el cliente de verdad y una red falsa, porque los reintentos los hace la librería de Google."""
+    monkeypatch.setattr(REINTENTOS.retry_options, "initial_delay", 0)
+    recibidas = []
+
+    def responder(peticion: httpx2.Request) -> httpx2.Response:
+        recibidas.append(peticion)
+        if len(recibidas) == 1:
+            return httpx2.Response(503, json={"error": {"code": 503, "message": "", "status": "UNAVAILABLE"}})
+        return httpx2.Response(200, json={"candidates": [{"content": {"parts": [{"text": lectura()}]}}]})
+
+    red = httpx2.AsyncClient(transport=httpx2.MockTransport(responder))
+    cliente = genai.Client(api_key="falsa", http_options=types.HttpOptions(httpx_async_client=red))
+    asyncio.run(interpretar(cliente, "prueba", Respuestas(**RESPUESTAS)))
+    assert len(recibidas) == 2
 
 
 def test_limite_de_peticiones(gemini):

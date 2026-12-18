@@ -2,10 +2,10 @@
 
 from fastapi import APIRouter, HTTPException, Request
 
-from app.adults.gemini import GeminiNoDisponible
 from app.adults.recommend import recomendar
 from app.adults.schemas import Peticion, Resultado
 from app.config import limitador
+from app.gemini import GeminiNoDisponible
 
 router = APIRouter(prefix="/adultos", tags=["adultos"])
 

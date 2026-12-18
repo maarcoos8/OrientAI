@@ -3,7 +3,8 @@
 from fastapi import APIRouter, HTTPException, Request
 
 from app.config import limitador
-from app.students.gemini import GeminiNoDisponible, interpretar
+from app.gemini import GeminiNoDisponible
+from app.students.gemini import interpretar
 from app.students.schemas import Recomendacion, Respuestas
 from app.students.scoring import recomendar_ramas
 

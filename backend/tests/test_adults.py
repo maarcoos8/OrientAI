@@ -13,10 +13,11 @@ from pydantic import ValidationError
 
 from app.adults import recommend
 from app.adults.catalog import Catalogo, Profesion, cargar_catalogo
-from app.adults.embeddings import DIMENSIONES, REINTENTOS
-from app.adults.gemini import GeminiNoDisponible, describir_trabajo_ideal
+from app.adults.embeddings import DIMENSIONES
+from app.adults.gemini import describir_trabajo_ideal
 from app.adults.recommend import MAX_RECOMENDACIONES, comprobar, recomendar
 from app.adults.schemas import Elegida, Peticion, Seleccion
+from app.gemini import REINTENTOS, GeminiNoDisponible
 
 CANDIDATAS = [
     Profesion(f"id-{n}", f"Profesión {n}", [], "Descripción", ["competencia"], "directo") for n in range(1, 11)

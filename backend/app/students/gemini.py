@@ -2,15 +2,12 @@
 
 import asyncio
 import json
-import logging
 
-import httpx2
 from google import genai
-from google.genai import errors, types
+from google.genai import types
 
+from app.gemini import REINTENTOS, fallos_de_gemini
 from app.students.schemas import Lectura, Respuestas
-
-logger = logging.getLogger(__name__)
 
 SEGUNDOS_MAXIMOS = 30
 
@@ -53,15 +50,11 @@ repartir las tareas es hablar de economía. Eso cuenta solo en "riasec".
 """
 
 
-class GeminiNoDisponible(Exception):
-    """Gemini falla, tarda demasiado o responde algo que no se puede usar."""
-
-
 async def interpretar(cliente: genai.Client, modelo: str, respuestas: Respuestas) -> Lectura:
     preguntas = {
         campo.description: getattr(respuestas, nombre) for nombre, campo in Respuestas.model_fields.items()
     }
-    try:
+    with fallos_de_gemini():
         async with asyncio.timeout(SEGUNDOS_MAXIMOS):
             respuesta = await cliente.aio.models.generate_content(
                 model=modelo,
@@ -70,11 +63,8 @@ async def interpretar(cliente: genai.Client, modelo: str, respuestas: Respuestas
                     system_instruction=INSTRUCCIONES,
                     response_mime_type="application/json",
                     response_schema=Lectura,
+                    http_options=REINTENTOS,
                 ),
             )
         # Si Gemini bloquea la respuesta o la corta, el texto no es un JSON válido (ValueError).
         return Lectura.model_validate_json(respuesta.text or "")
-    except (errors.APIError, httpx2.HTTPError, TimeoutError, ValueError) as error:
-        # Solo el tipo: el mensaje de validación incluiría lo que ha escrito el estudiante.
-        logger.warning("Gemini ha fallado: %s", error if isinstance(error, errors.APIError) else type(error).__name__)
-        raise GeminiNoDisponible from None

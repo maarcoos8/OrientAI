@@ -9,9 +9,10 @@ from google.genai import types
 
 from app.adults.catalog import Catalogo, Profesion
 from app.adults.embeddings import embed, texto_consulta
-from app.adults.gemini import GeminiNoDisponible, describir_trabajo_ideal, elegir, fallos_de_gemini
+from app.adults.gemini import describir_trabajo_ideal, elegir
 from app.adults.schemas import Peticion, Recomendacion, Respuestas, Resultado, Seleccion
 from app.adults.search import buscar
+from app.gemini import GeminiNoDisponible, fallos_de_gemini
 
 logger = logging.getLogger(__name__)
 
