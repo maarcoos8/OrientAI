@@ -1,9 +1,9 @@
 import { ramas } from '../../students'
-import LoadingScreen from './LoadingScreen'
+import IllustratedScreen from '../ui/IllustratedScreen'
 
 export default function StudentsAnalyzing() {
   return (
-    <LoadingScreen
+    <IllustratedScreen
       tone="amarillo"
       img="thinking"
       imgClassName="h-31 sm:h-41"
@@ -21,6 +21,6 @@ export default function StudentsAnalyzing() {
           </li>
         ))}
       </ul>
-    </LoadingScreen>
+    </IllustratedScreen>
   )
 }

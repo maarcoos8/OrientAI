@@ -1,4 +1,4 @@
-import LoadingScreen from './LoadingScreen'
+import IllustratedScreen from '../ui/IllustratedScreen'
 
 // El hueco de tres profesiones, cada una más tenue.
 const huecos = [
@@ -9,7 +9,7 @@ const huecos = [
 
 export default function AdultsSearching() {
   return (
-    <LoadingScreen
+    <IllustratedScreen
       tone="cielo"
       img="briefcase"
       imgClassName="h-18 self-center sm:h-24"
@@ -32,6 +32,6 @@ export default function AdultsSearching() {
           </div>
         ))}
       </div>
-    </LoadingScreen>
+    </IllustratedScreen>
   )
 }
