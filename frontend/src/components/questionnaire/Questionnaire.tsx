@@ -77,11 +77,13 @@ export default function Questionnaire<R extends object>(props: Props<R>) {
     setEnviando(false)
   }
 
+  const irA = (pregunta: number) => navigate(`/${itinerario}`, { state: { pregunta } })
+
   function siguiente(e: FormEvent) {
     e.preventDefault()
     const falta = comprobaciones[actual](respuestas)
     if (falta) setError(falta)
-    else if (actual < total - 1) navigate(`/${itinerario}`, { state: { pregunta: actual + 1 } })
+    else if (actual < total - 1) irA(actual + 1)
     else analizar()
   }
 
@@ -107,7 +109,7 @@ export default function Questionnaire<R extends object>(props: Props<R>) {
             Anterior
           </Link>
         ) : (
-          <button type="button" onClick={() => navigate(-1)} className={enlace}>
+          <button type="button" onClick={() => irA(actual - 1)} className={enlace}>
             Anterior
           </button>
         )}
