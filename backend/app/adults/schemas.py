@@ -11,16 +11,14 @@ Opcional = Annotated[str, StringConstraints(strip_whitespace=True, max_length=10
 class Respuestas(BaseModel):
     # La descripción es la pregunta que ve la persona, y también se envía a Gemini.
     experiencia: Obligatoria = Field(
-        description="¿Qué trabajos o tareas has hecho, y cuáles disfrutaste más?",
+        description="¿En qué has trabajado o de qué te has encargado, y qué parte te gustaba más?",
     )
-    no_quiero: Obligatoria = Field(
-        description="¿Qué es lo que menos te gustó, o qué no querrías hacer en un trabajo?",
+    no_quiero: Obligatoria = Field(description="¿Qué no querrías tener que hacer en un trabajo?")
+    habilidades: Obligatoria = Field(
+        description="¿Qué se te da bien, o para qué te suele pedir ayuda la gente?",
     )
-    habilidades: Obligatoria = Field(description="¿Qué se te da bien o a qué dedicas tu tiempo libre?")
-    entorno: Obligatoria = Field(description="¿Cómo te imaginas tu día a día en el trabajo?")
-    condiciones: Opcional = Field(
-        None, description="¿Hay algo que debamos tener en cuenta? (horario, esfuerzo físico, carné de conducir…)"
-    )
+    entorno: Obligatoria = Field(description="¿Dónde y cómo te gustaría trabajar?")
+    condiciones: Opcional = Field(None, description="¿Necesitas algún horario o condición en concreto?")
     formacion_previa: Opcional = Field(None, description="¿Tienes algún curso, certificado o carné?")
 
 
