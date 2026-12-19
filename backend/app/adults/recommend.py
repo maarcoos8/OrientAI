@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from collections import Counter
 from collections.abc import Sequence
 
 from google import genai
@@ -18,22 +19,32 @@ logger = logging.getLogger(__name__)
 
 SEGUNDOS_MAXIMOS = 30  # para todo el recorrido, incluido el reintento (decisión 5)
 MAX_RECOMENDACIONES = 8
+MAX_POR_FAMILIA = 3  # para que no salgan seis variantes del mismo trabajo (decisión 29)
+CIFRAS_FAMILIA = 3  # las primeras del grupo ISCO: con 4, los montadores se reparten en tres grupos
 INTENTOS = 2
 PENSAMIENTO = types.ThinkingLevel.MINIMAL  # pensar más no mejora y tarda más (decisión 24)
 
 
-def comprobar(seleccion: Seleccion, candidatas: Sequence[Profesion]) -> list[Recomendacion]:
+def comprobar(
+    seleccion: Seleccion, candidatas: Sequence[Profesion], max_por_familia: int = MAX_POR_FAMILIA
+) -> list[Recomendacion]:
     """Solo las elegidas que están en la lista, la persona no ha hecho ya y no chocan con lo que pide, sin repetir.
 
-    Es lo que impide que Gemini recomiende algo inventado o que él mismo ha descartado.
+    Es lo que impide que Gemini recomiende algo inventado o que él mismo ha descartado. También deja pocas de cada
+    familia: Gemini elige más de las que se enseñan, y las siguientes ocupan el hueco.
     """
     vistas = set(seleccion.ya_hechas)
+    por_familia: Counter[str] = Counter()
     recomendaciones = []
     for elegida in seleccion.elegidas:
         if elegida.choca or elegida.numero in vistas or not 1 <= elegida.numero <= len(candidatas):
             continue
         vistas.add(elegida.numero)
         profesion = candidatas[elegida.numero - 1]
+        familia = profesion.isco[:CIFRAS_FAMILIA]
+        if por_familia[familia] == max_por_familia:
+            continue
+        por_familia[familia] += 1
         recomendaciones.append(
             Recomendacion(
                 esco_id=profesion.esco_id,

@@ -18,6 +18,7 @@ class Profesion:
     descripcion: str
     competencias: list[str]
     nivel: str
+    isco: str  # grupo profesional, de 4 cifras
 
 
 @dataclass(frozen=True)
@@ -41,6 +42,7 @@ def cargar_catalogo() -> Catalogo:
             descripcion=fila.descripcion,
             competencias=list(fila.competencias),
             nivel=fila.nivel,
+            isco=fila.isco,
         )
         for esco_id, fila in zip(ids, tabla.itertuples(), strict=True)
     ]

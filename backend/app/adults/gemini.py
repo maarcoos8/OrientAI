@@ -48,14 +48,14 @@ forma.
 - No cuentan las tareas no pagadas, los cuidados a la familia, las aficiones ni lo que se le da bien.
 - En la duda, no la marques.
 
-2. "elegidas": entre 5 y 8 candidatas, de mejor a peor encaje.
+2. "elegidas": entre 8 y 12 candidatas, de mejor a peor encaje. Las últimas son reservas, por si falla alguna.
 - No elijas ninguna de "ya_hechas".
 - Descarta las que choquen con lo que no quiere o con sus condiciones.
 - Que abran caminos distintos. Antes de elegir, agrupa las que encajan por tipo de trabajo y coge la mejor de cada \
 grupo; repite grupo solo si te quedan huecos. Si varias son casi iguales, quédate con una.
 - Si ha pedido algo expresamente (un sector, una forma de trabajar, una manera de acceder al empleo), incluye al \
 menos una que lo cumpla, si la hay.
-- Es mejor elegir menos de 5 que incluir una que no encaja.
+- Es mejor elegir menos de 8 que incluir una que no encaja.
 - "como_es": una frase corta con lo habitual de ese trabajo en España: a qué horas se trabaja (también si se empieza \
 de madrugada o hay noches), qué esfuerzo físico pide, cuánto trato hay con el público y dónde se hace. Describe el \
 trabajo tal como es, sin suavizarlo para que encaje.

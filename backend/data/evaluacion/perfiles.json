@@ -272,5 +272,41 @@
       "lavandería": ["Operario/a de lavandería", "Empleado/a de lavandería", "Planchador/a de lavandería"]
     },
     "rechazadas": ["Limpiador/a doméstico/a", "Teleoperador/a", "Recepcionista", "Vendedor/a"]
+  },
+  {
+    "id": "respuestas_generales",
+    "prueba": "Respuestas poco concretas: deberían salir trabajos distintos, no variantes del mismo.",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "He hecho sobre todo tareas manuales, y es lo que más me gusta.",
+        "no_quiero": "No quiero trabajar de cara al público.",
+        "habilidades": "Se me dan bien los trabajos manuales, trabajo rápido y me concentro bien.",
+        "entorno": "En un espacio cerrado, haciendo cosas con las manos.",
+        "condiciones": "No quiero trabajar de noche.",
+        "formacion_previa": "Carné de conducir."
+      },
+      "acepta_formacion": false
+    },
+    "esperadas": {
+      "montaje": [
+        "Montador/a de muebles",
+        "Montador/a de productos metálicos",
+        "Montador/a de productos de madera",
+        "Montador/a de productos de plástico"
+      ],
+      "almacén": [
+        "Mozo/a de almacén",
+        "Operario/a de logística de almacén",
+        "Responsable de pedidos de almacén",
+        "Operador/a de carretilla elevadora"
+      ],
+      "envasado": [
+        "Operario/a de máquinas de embalaje y llenado",
+        "Operario/a de línea de envasado y embotellado",
+        "Responsable de empaquetado manual",
+        "Clasificador/a de productos"
+      ]
+    },
+    "rechazadas": ["Camarero/a", "Vendedor/a", "Recepcionista", "Teleoperador/a"]
   }
 ]

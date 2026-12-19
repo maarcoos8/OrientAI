@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from dataclasses import replace
 from types import SimpleNamespace
 
 import httpx2
@@ -20,7 +21,9 @@ from app.adults.schemas import Elegida, Peticion, Seleccion
 from app.gemini import REINTENTOS, GeminiNoDisponible
 
 CANDIDATAS = [
-    Profesion(f"id-{n}", f"Profesión {n}", [], "Descripción", ["competencia"], "directo") for n in range(1, 11)
+    # Cada una de una familia distinta, para que el límite por familia no las quite.
+    Profesion(f"id-{n}", f"Profesión {n}", [], "Descripción", ["competencia"], "directo", isco=f"{n:03}1")
+    for n in range(1, 11)
 ]
 CATALOGO = Catalogo(CANDIDATAS, np.eye(len(CANDIDATAS), DIMENSIONES, dtype=np.float32), ["directo"] * len(CANDIDATAS))
 RESPUESTAS = {
@@ -86,6 +89,13 @@ def test_comprobar_quita_las_que_chocan():
 
 def test_comprobar_deja_8_como_maximo():
     assert len(comprobar(seleccion(*range(1, 11)), CANDIDATAS)) == MAX_RECOMENDACIONES
+
+
+def test_comprobar_limita_las_de_la_misma_familia_y_usa_las_reservas():
+    # La 1, la 2 y la 3 son de la familia 821 aunque cambie la cuarta cifra.
+    candidatas = [replace(p, isco=f"821{n}") if n < 3 else p for n, p in enumerate(CANDIDATAS)]
+    elegidas = comprobar(seleccion(1, 2, 3, 4, 5), candidatas, max_por_familia=2)
+    assert [r.esco_id for r in elegidas] == ["id-1", "id-2", "id-4", "id-5"]
 
 
 def test_recorrido_completo():

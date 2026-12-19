@@ -35,6 +35,7 @@
 | [26. Pantallas de adultos](#26-pantallas-de-la-parte-de-adultos) | Decidida | Francisco | Cuestionario común a los dos itinerarios; "Ver ofertas" busca en LinkedIn; ESCO se cita también en los resultados |
 | [27. Tests del frontend](#27-tests-del-frontend) | Decidida | Francisco | `pnpm test` prueba el cuestionario en Chrome, sin backend |
 | [28. Evaluación final de adultos](#28-evaluación-final-de-la-parte-de-adultos) | Decidida | Marcos | Pueden llegar menos de 5 profesiones algo más a menudo |
+| [29. Variedad de los resultados](#29-variedad-de-los-resultados-de-adultos) | Decidida | Marcos | No afecta |
 
 ---
 
@@ -272,7 +273,7 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 1. **Validar** las respuestas: que estén las obligatorias y que cada una tenga entre 20 y 1000 caracteres.
 2. **Gemini (llamada 1):** reescribe las respuestas como la descripción del trabajo ideal de la persona. Usa todas las preguntas salvo `condiciones`. De los empleos anteriores recoge lo que le gustaba, no el puesto en sí (decisión 21).
 3. **Búsqueda, sin IA generativa:** se calcula el embedding de ese texto y se compara con el de todas las profesiones. Se aplica el filtro de nivel según `acepta_formacion` y se diversifican los resultados. Salen 25 candidatas (decisión 23).
-4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Marca las candidatas que son un empleo que la persona ya ha tenido (decisión 21), elige entre 5 y 8 de las demás, las ordena, explica cada una y escribe el resumen.
+4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Marca las candidatas que son un empleo que la persona ya ha tenido (decisión 21), elige entre 8 y 12 de las demás (se enseñan 8 como máximo, decisión 29), las ordena, explica cada una y escribe el resumen.
 5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna, las marcadas como ya hechas y las que chocan con lo que pide la persona (decisión 28). Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
 
 **Otros puntos:**
@@ -531,7 +532,7 @@ POST /estudiantes/recomendar
 
 **Contexto:** para saber si la búsqueda y las recomendaciones son buenas hacen falta ejemplos con el resultado esperado. Se escriben antes que la búsqueda, para no adaptar las expectativas a lo que salga.
 
-Son 10 personas inventadas en `backend/data/evaluacion/perfiles.json`. Cada una tiene sus respuestas, con el formato de la petición (decisión 5), las profesiones esperadas y las rechazadas.
+Son 11 personas inventadas en `backend/data/evaluacion/perfiles.json` (la última, `respuestas_generales`, se añadió el 19 de diciembre de 2026, decisión 29). Cada una tiene sus respuestas, con el formato de la petición (decisión 5), las profesiones esperadas y las rechazadas.
 
 - **Esperadas, por grupos:** cada perfil tiene entre 2 y 4 ideas ("almacén", "reformas"…) con varias profesiones válidas, y un grupo se acierta si sale al menos una. El recall es la proporción de grupos acertados.
   - **Por qué:** ESCO tiene muchas profesiones casi iguales, y la diversificación (decisión 9) evita a propósito que salgan juntas.
@@ -742,3 +743,31 @@ Se repite con `uv run python -m scripts.evaluar --gemini --veces 3`, y añadiend
 - **Los resultados cambian bastante al repetir:** dos vueltas del mismo perfil comparten de media el 44 % de las profesiones. El 71 % de la decisión 24 solo repetía la llamada 2 con las mismas candidatas; aquí también cambia el texto de la llamada 1.
 - **Aún se cuela algún trabajo ya hecho:** en la prueba de la API salió "Operario/a de explotación ganadera" para quien ya había trabajado en una granja.
 - **Género:** a veces se sigue escapando alguna palabra ("rodeada de gente").
+
+---
+
+## 29. Variedad de los resultados de adultos
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 19 de diciembre de 2026
+
+**Contexto:** en una prueba manual con respuestas poco concretas ("tareas manuales, en un espacio cerrado"), las seis profesiones eran "Montador/a de…", cambiando solo el material. ESCO tiene 41 profesiones así accesibles sin estudios, y ni MMR ni el prompt evitaban que se repitieran.
+
+**Elección:** como máximo 3 profesiones de la misma familia en cada resultado. La familia son las 3 primeras cifras del grupo ISCO. Gemini elige entre 8 y 12 en orden, y el código quita las que sobran y deja 8 como máximo, así que las siguientes ocupan el hueco.
+
+Medido con tres vueltas de los 11 perfiles y las mismas respuestas de Gemini en las tres columnas:
+
+| | Sin límite | **Máximo 3** | Máximo 2 |
+|---|---|---|---|
+| Grupos acertados de los que encuentra la búsqueda, sin contar el perfil nuevo | 84 % | 82 % | 82 % |
+| Listas con menos de 5 profesiones | 0 de 33 | 2 de 33 | 6 de 33 |
+| Listas con 4 o más de la misma familia | 17 de 33 | 0 | 0 |
+
+**Alternativas descartadas:**
+- **Máximo 2:** más variedad, pero deja más listas cortas y acierta lo mismo.
+- **Limitar las candidatas en la búsqueda:** con 3 por familia, los grupos que encuentra bajan del 93,8 % al 86,8 %, y Gemini seguía repitiendo.
+- **Diversificar más con MMR:** hay que bajar λ a 0,5 para que se note, y entonces se cuelan profesiones sin relación.
+
+**Para tener en cuenta:**
+- **No lo arregla del todo:** con respuestas poco concretas salieron 4 montadores de 4, 3 de 7 y 4 de 7. Algunos están en otra familia ISCO, y a veces Gemini solo elige montadores y no quedan reservas.
+- **Tarda más:** la llamada 2 pasa de 2,6 a 3,8 s de mediana, con 6,5 s de máximo.
+- **Falta medir las variantes** (decisión 28) con este cambio: se agotó el límite gratuito de Gemini, que es de 500 llamadas al día y lo comparten las dos partes.
