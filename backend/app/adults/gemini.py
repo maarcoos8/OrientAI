@@ -50,18 +50,22 @@ forma.
 
 2. "elegidas": entre 5 y 8 candidatas, de mejor a peor encaje.
 - No elijas ninguna de "ya_hechas".
-- Descarta las que choquen con lo que no quiere o con sus condiciones. Piensa en cómo es de verdad ese trabajo en \
-España: horarios, esfuerzo físico, trato con el público, lugar.
+- Descarta las que choquen con lo que no quiere o con sus condiciones.
 - Que abran caminos distintos. Antes de elegir, agrupa las que encajan por tipo de trabajo y coge la mejor de cada \
 grupo; repite grupo solo si te quedan huecos. Si varias son casi iguales, quédate con una.
 - Si ha pedido algo expresamente (un sector, una forma de trabajar, una manera de acceder al empleo), incluye al \
 menos una que lo cumpla, si la hay.
 - Es mejor elegir menos de 5 que incluir una que no encaja.
+- "como_es": una frase corta con lo habitual de ese trabajo en España: a qué horas se trabaja (también si se empieza \
+de madrugada o hay noches), qué esfuerzo físico pide, cuánto trato hay con el público y dónde se hace. Describe el \
+trabajo tal como es, sin suavizarlo para que encaje.
+- "choca": true si lo que has escrito en "como_es" choca claramente con algo que no quiere o con alguna de sus \
+condiciones; si no, false.
 - "explicacion": una o dos frases que unan algo que ha contado con algo real de esa profesión. No prometas sueldos, \
 horarios ni facilidad para encontrar empleo.
 
 3. "resumen": un párrafo de 2 o 3 frases con lo que le gusta, lo que se le da bien y lo que busca. Sin nombrar \
-profesiones.
+profesiones. Si mencionas una condición o algo que no quiere, di lo mismo que ha dicho, nunca lo contrario.
 
 Reglas:
 - Escribe en español de España, con todas sus tildes, palabras sencillas y tratando a la persona de tú. Texto \

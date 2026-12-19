@@ -33,8 +33,11 @@ RESPUESTAS = {
 PETICION = Peticion.model_validate({"respuestas": RESPUESTAS, "acepta_formacion": False})
 
 
-def seleccion(*numeros: int, ya_hechas: tuple[int, ...] = ()) -> Seleccion:
-    elegidas = [Elegida(numero=numero, explicacion=f"Por {numero}") for numero in numeros]
+def seleccion(*numeros: int, ya_hechas: tuple[int, ...] = (), chocan: tuple[int, ...] = ()) -> Seleccion:
+    elegidas = [
+        Elegida(numero=numero, como_es="De día", choca=numero in chocan, explicacion=f"Por {numero}")
+        for numero in numeros
+    ]
     return Seleccion(ya_hechas=list(ya_hechas), elegidas=elegidas, resumen="Te gusta arreglar cosas.")
 
 
@@ -74,6 +77,11 @@ def test_comprobar_respeta_el_orden_y_usa_los_datos_del_catalogo():
 def test_comprobar_quita_inventadas_repetidas_y_ya_hechas():
     elegidas = comprobar(seleccion(0, -1, 11, 2, 2, 5, 4, ya_hechas=(5,)), CANDIDATAS)
     assert [r.esco_id for r in elegidas] == ["id-2", "id-4"]
+
+
+def test_comprobar_quita_las_que_chocan():
+    elegidas = comprobar(seleccion(3, 1, 2, ya_hechas=(1,), chocan=(3,)), CANDIDATAS)
+    assert [r.esco_id for r in elegidas] == ["id-2"]
 
 
 def test_comprobar_deja_8_como_maximo():

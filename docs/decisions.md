@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 18 de diciembre de 2026.
+> Última actualización: 19 de diciembre de 2026.
 
 ## Resumen
 
@@ -34,6 +34,7 @@
 | [25. Límite y CORS de adultos](#25-límite-de-peticiones-y-cors-de-adultos) | Decidida | Marcos | Error 429 a partir de 5 peticiones por minuto; se llama a la API por `/api`, como en estudiantes |
 | [26. Pantallas de adultos](#26-pantallas-de-la-parte-de-adultos) | Decidida | Francisco | Cuestionario común a los dos itinerarios; "Ver ofertas" busca en LinkedIn; ESCO se cita también en los resultados |
 | [27. Tests del frontend](#27-tests-del-frontend) | Decidida | Francisco | `pnpm test` prueba el cuestionario en Chrome, sin backend |
+| [28. Evaluación final de adultos](#28-evaluación-final-de-la-parte-de-adultos) | Decidida | Marcos | Pueden llegar menos de 5 profesiones algo más a menudo |
 
 ---
 
@@ -70,7 +71,7 @@ La parte de adultos no usa RIASEC. Antes de buscar, Gemini reescribe las respues
 - **Es costoso:** unos 3–5 días más, sobre todo para unir ESCO con O\*NET (equivalencias que no encajan una a una, profesiones sin correspondencia, posibles versiones distintas de los códigos).
 - **Mejora poco:** reescribir la consulta ya resuelve los dos problemas que RIASEC venía a cubrir (recomendar solo lo que la persona ya ha hecho y no entender las negaciones, como "no quiero estar de cara al público"). Además, son 6 números para unas 3.000 profesiones y se calculan a partir de respuestas cortas y de datos de EE. UU., así que es una señal con ruido.
 
-**Si los resultados son pobres:** con los perfiles de prueba compararemos la búsqueda con y sin RIASEC, y lo añadiremos si aporta. La búsqueda va en su propia función, así que añadirlo no cambia el resto.
+**Si los resultados son pobres:** con los perfiles de prueba compararemos la búsqueda con y sin RIASEC, y lo añadiremos si aporta. La búsqueda va en su propia función, así que añadirlo no cambia el resto. **Comprobado el 19 de diciembre de 2026:** no hace falta (decisión 28).
 
 **Afecta a la web:** la API de adultos no devuelve perfil RIASEC. El formato de perfil de la parte de estudiantes (decisión 12) se mantiene:
 
@@ -272,7 +273,7 @@ No se pide el nombre en ninguna de las dos partes, como ya reflejan las maquetas
 2. **Gemini (llamada 1):** reescribe las respuestas como la descripción del trabajo ideal de la persona. Usa todas las preguntas salvo `condiciones`. De los empleos anteriores recoge lo que le gustaba, no el puesto en sí (decisión 21).
 3. **Búsqueda, sin IA generativa:** se calcula el embedding de ese texto y se compara con el de todas las profesiones. Se aplica el filtro de nivel según `acepta_formacion` y se diversifican los resultados. Salen 25 candidatas (decisión 23).
 4. **Gemini (llamada 2):** recibe las respuestas originales (ahora sí, con `condiciones`) y las candidatas. Marca las candidatas que son un empleo que la persona ya ha tenido (decisión 21), elige entre 5 y 8 de las demás, las ordena, explica cada una y escribe el resumen.
-5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna, y las marcadas como ya hechas. Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
+5. **Comprobación en código:** se descarta cualquier profesión que no estuviera entre las candidatas, para que Gemini no pueda inventarse ninguna, las marcadas como ya hechas y las que chocan con lo que pide la persona (decisión 28). Si no queda ninguna, se repite una vez la llamada 2; si vuelve a pasar, error 503. Los dos intentos tienen que caber en los 30 s del contrato (decisión 5).
 
 **Otros puntos:**
 - Los datos de ESCO se procesan una vez, sin conexión. La web nunca los descarga.
@@ -636,7 +637,7 @@ Son 10 personas inventadas en `backend/data/evaluacion/perfiles.json`. Cada una 
 - **Llamada 2:** acierta entre 24 y 26 de esos 31 grupos. No puede acertarlos todos siempre, porque elige entre 5 y 8 profesiones.
 - **Estabilidad:** al repetir tres veces la elección con las mismas candidatas, dos resultados comparten de media el 71 % de las profesiones. La primera es siempre la misma en 7 de los 10 perfiles.
 
-Se repite con `uv run python -m scripts.evaluar --gemini`.
+Se repite con `uv run python -m scripts.evaluar --gemini`. Estas medidas son anteriores a la comprobación de cada elegida; las actuales están en la decisión 28.
 
 **Para tener en cuenta:**
 - **Son solo 10 perfiles:** una diferencia de uno o dos grupos no es concluyente.
@@ -691,3 +692,53 @@ Se repite con `uv run python -m scripts.evaluar --gemini`.
 **Cómo se usa:** `pnpm test`, desde `frontend/`. Compila la web, la arranca en otro puerto y simula la API, así que funciona con `pnpm dev` abierto y no hace falta el backend ni gasta cuota de Gemini.
 
 **Para tener en cuenta:** usa el Chrome instalado en el equipo, para no descargar otro navegador.
+
+---
+
+## 28. Evaluación final de la parte de adultos
+
+**Estado:** decidida · **Autor:** Marcos · **Fecha:** 19 de diciembre de 2026
+
+**Contexto:** a veces se recomendaban profesiones que chocan con lo que pide la persona, como "Panadero/a" a quien no puede trabajar de madrugada. Además, faltaba medir la estabilidad de todo el recorrido, probar a contar lo mismo con otras palabras o con otro género, y decidir si hace falta RIASEC (decisión 2).
+
+**Choques con lo que pide la persona:** por cada profesión que elige, Gemini escribe primero cómo es ese trabajo en España (horario, esfuerzo, trato con el público y lugar) y después dice si choca. El código quita las que chocan. Nada de esto sale en la API.
+
+Medido con los 10 perfiles de prueba (decisión 20), tres vueltas completas por versión:
+
+| | Como estaba | Lista de las que chocan | **Comprobar cada elegida** |
+|---|---|---|---|
+| Vueltas con "Panadero/a" para quien no puede madrugar | 3 de 3 | 3 de 3 | 0 de 3 |
+| Grupos acertados de los que encuentra la búsqueda | 79 % | 80 % | 76 % |
+| Lo mismo, con las 8 variantes y sus 4 perfiles | sin medir | 71 % | 60 % |
+| Listas con menos de 5 profesiones | 0 de 30 | 0 de 30 | 4 de 30 |
+| Mediana de la llamada 2 | 1,8 s | 1,7 s | 2,6 s |
+
+- **Por qué:** recomendar algo que la persona ha dicho que no puede hacer es peor que dejar fuera una opción válida.
+- **Alternativas descartadas:**
+  - Que Gemini marque las que chocan en una lista, como las ya hechas (decisión 21). Se probó y no cambió nada: no caía en que un panadero madruga, así que ni la marcaba ni la descartaba.
+  - Añadir al prompt los horarios y el esfuerzo de cada sector. Solo cubre lo que se escriba y es fácil ajustarlo sin querer a los perfiles de prueba.
+  - Una tercera llamada que revise las elegidas: más espera y más cuota.
+  - Dejarlo como estaba.
+
+**RIASEC, no:** antes de medir se fijó que solo se probaría si la búsqueda encontraba de media menos de 28 de los 33 grupos. Encuentra entre 29 y 32, según la vuelta.
+
+**Otras palabras, nombre y género:** `data/evaluacion/variantes.json` tiene 4 perfiles contados con otras palabras y 2 pares de hombre y mujer, con textos iguales salvo el nombre y el género. Se mide qué parte de las profesiones coincide entre dos resultados y se compara con lo que cambia el mismo texto al repetirlo:
+
+| | Entre los dos textos | Al repetir el mismo |
+|---|---|---|
+| Otras palabras (4 perfiles) | del 33 % al 41 % | del 32 % al 43 % |
+| Hombre y mujer, cuidados | 47 % | 38 % |
+| Hombre y mujer, informática | 45 % | 41 % |
+
+No se ve que el género ni la forma de contarlo cambien el resultado más que el azar.
+
+**API y web de verdad:** las 10 peticiones respondieron bien, entre 3,6 y 5,0 s. También se probó un cuestionario completo en la web.
+
+Se repite con `uv run python -m scripts.evaluar --gemini --veces 3`, y añadiendo `--variantes` para las variantes.
+
+**Para tener en cuenta:**
+- **Puede acertar menos:** la bajada en las variantes (del 71 % al 60 %) puede ser real o en parte azar, porque son pocas pruebas.
+- **Quita alguna válida:** por ejemplo, "Técnico/a de TIC" a quien le gustan los ordenadores.
+- **Los resultados cambian bastante al repetir:** dos vueltas del mismo perfil comparten de media el 44 % de las profesiones. El 71 % de la decisión 24 solo repetía la llamada 2 con las mismas candidatas; aquí también cambia el texto de la llamada 1.
+- **Aún se cuela algún trabajo ya hecho:** en la prueba de la API salió "Operario/a de explotación ganadera" para quien ya había trabajado en una granja.
+- **Género:** a veces se sigue escapando alguna palabra ("rodeada de gente").

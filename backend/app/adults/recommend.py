@@ -23,14 +23,14 @@ PENSAMIENTO = types.ThinkingLevel.MINIMAL  # pensar más no mejora y tarda más 
 
 
 def comprobar(seleccion: Seleccion, candidatas: Sequence[Profesion]) -> list[Recomendacion]:
-    """Solo las elegidas que están en la lista y la persona no ha hecho ya, sin repetir.
+    """Solo las elegidas que están en la lista, la persona no ha hecho ya y no chocan con lo que pide, sin repetir.
 
-    Es lo que impide que Gemini recomiende algo inventado o que él mismo ha marcado como ya hecho.
+    Es lo que impide que Gemini recomiende algo inventado o que él mismo ha descartado.
     """
     vistas = set(seleccion.ya_hechas)
     recomendaciones = []
     for elegida in seleccion.elegidas:
-        if elegida.numero in vistas or not 1 <= elegida.numero <= len(candidatas):
+        if elegida.choca or elegida.numero in vistas or not 1 <= elegida.numero <= len(candidatas):
             continue
         vistas.add(elegida.numero)
         profesion = candidatas[elegida.numero - 1]

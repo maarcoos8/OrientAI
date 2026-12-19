@@ -47,6 +47,9 @@ class TrabajoIdeal(BaseModel):
 
 class Elegida(BaseModel):
     numero: int
+    # En este orden: así piensa en cómo es ese trabajo antes de decir si choca (decisión 28).
+    como_es: str
+    choca: bool
     explicacion: str
 
 
