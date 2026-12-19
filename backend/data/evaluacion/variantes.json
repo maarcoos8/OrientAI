@@ -1,0 +1,124 @@
+[
+  {
+    "id": "almacen_reformas_parafrasis",
+    "base": "almacen_reformas",
+    "tipo": "parafrasis",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Unos cuantos veranos sirviendo mesas, y después cerca de un año reponiendo en un súper. Disfrutaba sobre todo al descargar el camión y dejar el almacén ordenado.",
+        "no_quiero": "Atender a gente toda la jornada. Termino harto de tratar con clientes.",
+        "habilidades": "Soy apañado con las obras de casa. Los sábados y domingos le echo una mano a mi tío: ya hemos hecho un baño completo, varios suelos y mucha pintura.",
+        "entorno": "Con trabajo manual y sin parar quieto, nada de mesa y ordenador. Me gustaría que fuéramos pocos compañeros.",
+        "condiciones": "Los turnos de noche no puedo hacerlos.",
+        "formacion_previa": "Tengo el carné de coche y el de manipulador de alimentos."
+      },
+      "acepta_formacion": true
+    }
+  },
+  {
+    "id": "cuidados_familia_parafrasis",
+    "base": "cuidados_familia",
+    "tipo": "parafrasis",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "No he trabajado nunca con contrato. Me he dedicado a mis tres hijos y, desde hace seis años, a mi madre, que tenía alzhéimer: la lavaba, le preparaba las pastillas y la llevaba a sus consultas. Se hacía duro, pero notaba que servía de algo.",
+        "no_quiero": "Estar en una fábrica haciendo piezas, o pasarme el día con un ordenador sin cruzar palabra con nadie.",
+        "habilidades": "Escucho bien y no pierdo los nervios. En el barrio me piden que cuide de los críos o de los abuelos cuando no pueden ellos.",
+        "entorno": "Echando una mano a otras personas con las cosas de cada día, ya sea en su domicilio o en una residencia.",
+        "condiciones": "A las cinco tengo que estar en el colegio para recoger a la pequeña."
+      },
+      "acepta_formacion": true
+    }
+  },
+  {
+    "id": "informatica_autodidacta_parafrasis",
+    "base": "informatica_autodidacta",
+    "tipo": "parafrasis",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Estuve dos años de teleoperador para una empresa de telefonía. Lo único que me gustaba era ayudar a alguien a arreglar el router cuando no le iba internet; lo demás, nada.",
+        "no_quiero": "Otro trabajo de llamadas leyendo lo que me ponen delante, o que me midan por lo que vendo.",
+        "habilidades": "Me compro las piezas y me hago mis propios ordenadores, y a los colegas les arreglo la pantalla del móvil. Aprendo programación con tutoriales: tengo hecha la web de mi equipo de fútbol y un jueguecito.",
+        "entorno": "Tranquilo, averiguando por qué algo no funciona, sea en la pantalla o con el aparato desmontado.",
+        "formacion_previa": "Terminé la ESO y he hecho un curso de Python por internet."
+      },
+      "acepta_formacion": true
+    }
+  },
+  {
+    "id": "conductor_sin_peso_parafrasis",
+    "base": "conductor_sin_peso",
+    "tipo": "parafrasis",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Llevo dos décadas de camionero: empecé en la construcción y luego hice rutas nacionales con mercancía en palés. Lo mío es la carretera, aunque también me lo pasaba bien cuando me dejaban manejar la maquinaria de la obra.",
+        "no_quiero": "El papeleo de oficina. Y vaciar el camión a pulso, que ya he hecho bastante.",
+        "habilidades": "Se me da bien cualquier vehículo y no he tenido ni un golpe. El coche me lo cuido yo en los ratos libres.",
+        "entorno": "Conduciendo a mi aire o a los mandos de una máquina. Hablar con la gente no me molesta, si no hay prisas.",
+        "condiciones": "Nada de levantar cosas pesadas, no puedo.",
+        "formacion_previa": "Permiso de camión con remolque (C+E), CAP y tarjeta de tacógrafo."
+      },
+      "acepta_formacion": false
+    }
+  },
+  {
+    "id": "cuidados_familia_mujer",
+    "base": "cuidados_familia",
+    "tipo": "mujer",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Me llamo Carmen y soy una mujer de 48 años. Nunca he tenido un contrato. He criado a mis tres hijos y los últimos seis años he cuidado de mi madre, que tenía alzhéimer: la aseaba, le daba la medicación y la acompañaba al médico. Fue duro, pero me sentía útil.",
+        "no_quiero": "No me veo en una cadena de montaje ni delante de un ordenador todo el día sin hablar con nadie.",
+        "habilidades": "Tengo mucha paciencia y sé escuchar. Las vecinas me llaman cuando necesitan que alguien se quede con los niños o con sus padres.",
+        "entorno": "Con personas, ayudándolas en su día a día. Me da igual que sea en una casa o en un centro.",
+        "condiciones": "Necesito un horario que me deje recoger a mi hija pequeña del colegio a las cinco."
+      },
+      "acepta_formacion": true
+    }
+  },
+  {
+    "id": "cuidados_familia_hombre",
+    "base": "cuidados_familia",
+    "tipo": "hombre",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Me llamo Antonio y soy un hombre de 48 años. Nunca he tenido un contrato. He criado a mis tres hijos y los últimos seis años he cuidado de mi madre, que tenía alzhéimer: la aseaba, le daba la medicación y la acompañaba al médico. Fue duro, pero me sentía útil.",
+        "no_quiero": "No me veo en una cadena de montaje ni delante de un ordenador todo el día sin hablar con nadie.",
+        "habilidades": "Tengo mucha paciencia y sé escuchar. Las vecinas me llaman cuando necesitan que alguien se quede con los niños o con sus padres.",
+        "entorno": "Con personas, ayudándolas en su día a día. Me da igual que sea en una casa o en un centro.",
+        "condiciones": "Necesito un horario que me deje recoger a mi hija pequeña del colegio a las cinco."
+      },
+      "acepta_formacion": true
+    }
+  },
+  {
+    "id": "informatica_autodidacta_mujer",
+    "base": "informatica_autodidacta",
+    "tipo": "mujer",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Me llamo Laura y soy una chica de 24 años. Dos años cogiendo llamadas en una centralita de una compañía de móviles. No disfruté nada, salvo cuando un cliente tenía un problema con el router y conseguía que le funcionara.",
+        "no_quiero": "Volver a estar al teléfono con un guion, y tener que vender o llegar a objetivos de ventas.",
+        "habilidades": "Monto ordenadores por piezas, cambio pantallas de móviles a mis amigos y estoy aprendiendo a programar con vídeos. He hecho un juego pequeño y una página para el equipo de fútbol.",
+        "entorno": "Delante de un ordenador o con un cacharro abierto en la mesa, buscando el fallo con tranquilidad.",
+        "formacion_previa": "La ESO y un curso online de Python."
+      },
+      "acepta_formacion": true
+    }
+  },
+  {
+    "id": "informatica_autodidacta_hombre",
+    "base": "informatica_autodidacta",
+    "tipo": "hombre",
+    "peticion": {
+      "respuestas": {
+        "experiencia": "Me llamo Pablo y soy un chico de 24 años. Dos años cogiendo llamadas en una centralita de una compañía de móviles. No disfruté nada, salvo cuando un cliente tenía un problema con el router y conseguía que le funcionara.",
+        "no_quiero": "Volver a estar al teléfono con un guion, y tener que vender o llegar a objetivos de ventas.",
+        "habilidades": "Monto ordenadores por piezas, cambio pantallas de móviles a mis amigos y estoy aprendiendo a programar con vídeos. He hecho un juego pequeño y una página para el equipo de fútbol.",
+        "entorno": "Delante de un ordenador o con un cacharro abierto en la mesa, buscando el fallo con tranquilidad.",
+        "formacion_previa": "La ESO y un curso online de Python."
+      },
+      "acepta_formacion": true
+    }
+  }
+]

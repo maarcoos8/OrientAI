@@ -9,6 +9,7 @@ Opciones:  --ver                enseña también las candidatas, los textos y la
            --pensar low         cuánto piensa Gemini en la llamada 2 (minimal, low, medium o high)
            --veces 3            repite cada perfil desde cero y mide cuánto cambia el resultado
            --perfiles a,b       solo esos perfiles
+           --variantes          con --gemini: los perfiles de variantes.json y sus bases, y cuánto se parecen
 
 Necesita GEMINI_API_KEY en backend/.env. Los vectores de las consultas y los textos de la llamada 1 se guardan en
 data/interim/ y solo se vuelven a pedir si cambian. Con --veces se piden siempre.
@@ -19,7 +20,8 @@ import asyncio
 import hashlib
 import json
 import time
-from itertools import combinations
+from collections.abc import Iterable
+from itertools import combinations, product
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +32,7 @@ from app.adults.catalog import Catalogo, Profesion, cargar_catalogo
 from app.adults.embeddings import DIMENSIONES, MODELO, embed, texto_consulta
 from app.adults.gemini import INSTRUCCIONES_TRABAJO_IDEAL, describir_trabajo_ideal
 from app.adults.recommend import PENSAMIENTO, seleccionar
-from app.adults.schemas import Peticion, Resultado
+from app.adults.schemas import Peticion, Respuestas, Resultado
 from app.adults.search import CANDIDATAS, LAMBDA, buscar
 from app.config import Config
 from app.gemini import GeminiNoDisponible
@@ -73,12 +75,13 @@ async def convertir_consultas(textos: list[str]) -> np.ndarray:
 
 
 async def pedir_trabajos_ideales(cliente: genai.Client, modelo: str, perfiles: list[dict], guardar: bool) -> list[str]:
-    """Llamada 1 de cada perfil. Con `guardar`, reutiliza los textos si no cambian el prompt ni el modelo."""
+    """Llamada 1 de cada perfil. Con `guardar`, reutiliza los textos si no cambian prompt, preguntas ni modelo."""
     ruta = INTERIM / "trabajos_ideales_gemini.json"
     guardados = leer_json(ruta) if guardar and ruta.exists() else {}
+    preguntas = [campo.description for campo in Respuestas.model_fields.values()]
     textos = []
     for perfil in perfiles:
-        clave = huella(modelo, INSTRUCCIONES_TRABAJO_IDEAL, perfil["peticion"]["respuestas"])
+        clave = huella(modelo, INSTRUCCIONES_TRABAJO_IDEAL, preguntas, perfil["peticion"]["respuestas"])
         if clave not in guardados:
             respuestas = Peticion.model_validate(perfil["peticion"]).respuestas
             guardados[clave] = await describir_trabajo_ideal(cliente, modelo, respuestas)
@@ -169,15 +172,48 @@ async def medir_seleccion(
     return resultados
 
 
+def titulos_por_vuelta(vueltas: list[dict[str, Resultado]], id_perfil: str) -> list[list[str]]:
+    return [[r.titulo for r in vuelta[id_perfil].recomendaciones] for vuelta in vueltas if id_perfil in vuelta]
+
+
+def parecido(pares: Iterable[tuple[list[str], list[str]]]) -> float:
+    """Media de cada par de listas: profesiones en común / profesiones distintas en total."""
+    return float(np.mean([len(set(a) & set(b)) / len(set(a) | set(b)) for a, b in pares]))
+
+
 def ver_estabilidad(vueltas: list[dict[str, Resultado]]) -> None:
-    """Parecido medio entre cada dos vueltas: profesiones en común / profesiones distintas en total."""
+    """Cuánto se parecen entre sí las vueltas de cada perfil."""
     for id_perfil in vueltas[0]:
-        listas = [[r.titulo for r in vuelta[id_perfil].recomendaciones] for vuelta in vueltas if id_perfil in vuelta]
-        pares = [len(set(a) & set(b)) / len(set(a) | set(b)) for a, b in combinations(listas, 2)]
+        listas = titulos_por_vuelta(vueltas, id_perfil)
+        if len(listas) < 2:
+            print(f"{id_perfil}: faltan vueltas para comparar")
+            continue
         siempre = set.intersection(*map(set, listas))
         print(
-            f"{id_perfil}: {np.mean(pares):.0%} en común, {len(siempre)} profesiones salen siempre, "
+            f"{id_perfil}: {parecido(combinations(listas, 2)):.0%} en común, {len(siempre)} profesiones salen siempre, "
             f"{len({lista[0] for lista in listas})} primeras distintas"
+        )
+
+
+def ver_variantes(vueltas: list[dict[str, Resultado]], variantes: list[dict]) -> None:
+    """Parecido de cada paráfrasis con su base y de cada hombre con su mujer.
+
+    Se compara con lo que cambia cada uno al repetirse: solo importa si entre ellos se parecen bastante menos.
+    """
+    print()
+    ids = {(variante["base"], variante["tipo"]): variante["id"] for variante in variantes}
+    for (base, tipo), id_variante in ids.items():
+        if tipo == "mujer":
+            continue
+        id_otro = base if tipo == "parafrasis" else ids[base, "mujer"]
+        unas, otras = titulos_por_vuelta(vueltas, id_variante), titulos_por_vuelta(vueltas, id_otro)
+        if min(len(unas), len(otras)) < 2:
+            print(f"{id_variante}: faltan vueltas para comparar")
+            continue
+        al_repetir = (parecido(combinations(unas, 2)) + parecido(combinations(otras, 2))) / 2
+        print(
+            f"{id_variante} y {id_otro}: {parecido(product(unas, otras)):.0%} en común entre ellos, "
+            f"{al_repetir:.0%} al repetir el mismo"
         )
 
 
@@ -197,6 +233,8 @@ async def medir_con_gemini(perfiles: list[dict], catalogo: Catalogo, opciones: a
         vueltas.append(await medir_seleccion(cliente, modelo, perfiles, candidatas, pensamiento, opciones.ver))
     if opciones.veces > 1:
         ver_estabilidad(vueltas)
+    if opciones.variantes:
+        ver_variantes(vueltas, [perfil for perfil in perfiles if "tipo" in perfil])
 
 
 async def medir_busqueda(perfiles: list[dict], catalogo: Catalogo, opciones: argparse.Namespace) -> None:
@@ -218,9 +256,18 @@ def main() -> None:
     analizador.add_argument("--pensar", default=PENSAMIENTO.value.lower(), choices=["minimal", "low", "medium", "high"])
     analizador.add_argument("--veces", type=int, default=1)
     analizador.add_argument("--perfiles", default="")
+    analizador.add_argument("--variantes", action="store_true")
     opciones = analizador.parse_args()
+    if opciones.variantes and (not opciones.gemini or opciones.veces < 2 or opciones.perfiles):
+        analizador.error("--variantes necesita --gemini y --veces 2 o más, y no admite --perfiles")
 
     perfiles = leer_json(EVALUACION / "perfiles.json")
+    if opciones.variantes:
+        variantes = leer_json(EVALUACION / "variantes.json")
+        bases = {perfil["id"]: perfil for perfil in perfiles}
+        # Las profesiones esperadas y rechazadas de una variante son las de su base.
+        perfiles = [bases[id_base] for id_base in dict.fromkeys(variante["base"] for variante in variantes)]
+        perfiles += [bases[variante["base"]] | variante for variante in variantes]
     if opciones.perfiles:
         perfiles = [perfil for perfil in perfiles if perfil["id"] in opciones.perfiles.split(",")]
     print(f"{CANDIDATAS} candidatas, lambda={LAMBDA}\n")

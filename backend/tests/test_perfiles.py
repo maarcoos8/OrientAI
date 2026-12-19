@@ -11,6 +11,7 @@ from app.adults.search import NIVELES_CON_FORMACION, NIVELES_SIN_FORMACION
 
 DATOS = Path(__file__).resolve().parent.parent / "data"
 PERFILES = json.loads((DATOS / "evaluacion" / "perfiles.json").read_text(encoding="utf-8"))
+VARIANTES = json.loads((DATOS / "evaluacion" / "variantes.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -20,8 +21,17 @@ def niveles() -> dict[str, str]:
 
 
 def test_ids_unicos():
-    ids = [perfil["id"] for perfil in PERFILES]
+    ids = [perfil["id"] for perfil in PERFILES + VARIANTES]
     assert len(ids) == len(set(ids))
+
+
+def test_cada_variante_tiene_su_base_y_cada_hombre_su_mujer():
+    bases = {perfil["id"]: perfil["peticion"]["acepta_formacion"] for perfil in PERFILES}
+    por_tipo = {tipo: {v["base"] for v in VARIANTES if v["tipo"] == tipo} for tipo in ("parafrasis", "hombre", "mujer")}
+    assert {v["tipo"] for v in VARIANTES} == por_tipo.keys()
+    assert por_tipo["hombre"] == por_tipo["mujer"]
+    # Si cambiara acepta_formacion, cambiarían también las profesiones permitidas.
+    assert all(variante["peticion"]["acepta_formacion"] == bases[variante["base"]] for variante in VARIANTES)
 
 
 def test_cada_perfil_tiene_su_trabajo_ideal():
@@ -30,7 +40,7 @@ def test_cada_perfil_tiene_su_trabajo_ideal():
     assert all(ideales.values())
 
 
-@pytest.mark.parametrize("perfil", PERFILES, ids=lambda perfil: perfil["id"])
+@pytest.mark.parametrize("perfil", PERFILES + VARIANTES, ids=lambda perfil: perfil["id"])
 def test_peticion_cumple_el_contrato(perfil):
     # strict y la comparación: ni un campo de más ni un valor convertido sin querer.
     peticion = Peticion.model_validate(perfil["peticion"], strict=True)
