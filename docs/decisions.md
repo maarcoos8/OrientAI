@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 19 de diciembre de 2026.
+> Última actualización: 20 de diciembre de 2026.
 
 ## Resumen
 
@@ -770,4 +770,21 @@ Medido con tres vueltas de los 11 perfiles y las mismas respuestas de Gemini en 
 **Para tener en cuenta:**
 - **No lo arregla del todo:** con respuestas poco concretas salieron 4 montadores de 4, 3 de 7 y 4 de 7. Algunos están en otra familia ISCO, y a veces Gemini solo elige montadores y no quedan reservas.
 - **Tarda más:** la llamada 2 pasa de 2,6 a 3,8 s de mediana, con 6,5 s de máximo.
-- **Falta medir las variantes** (decisión 28) con este cambio: se agotó el límite gratuito de Gemini, que es de 500 llamadas al día y lo comparten las dos partes.
+- **Límite gratuito de Gemini:** 500 llamadas al día, compartidas por las dos partes. Tres vueltas de las variantes gastan 72.
+
+**Medido con las variantes** (20 de diciembre de 2026): tres vueltas de las 8 variantes y sus 4 perfiles (decisión 28), 36 listas en total.
+- **Grupos acertados:** el 76 % de los que encuentra la búsqueda (101 de 133), frente al 60 % de antes del límite. La mejora no se debe al límite, que con las mismas respuestas de Gemini no acierta más (82 %, frente al 84 % sin él). Lo más probable es que venga de que ahora Gemini elige más profesiones (entre 8 y 12) y las listas son más largas, y en parte del azar.
+- **Listas:** ninguna con menos de 5 profesiones ni con más de 3 de la misma familia.
+- **Hombre y mujer:** en informática coinciden el 53 %, y el 47 % al repetir el mismo texto. En cuidados, el 63 % y el 74 %, pero los dos aciertan los mismos grupos en las tres vueltas. Con tan pocas vueltas no se ve una diferencia clara por género.
+- **Otras palabras:** del 32 % al 51 % en común, y del 37 % al 62 % al repetir el mismo texto.
+- **Aún se cuela algún choque:** "Conductor/a de camión de mudanzas" salió en una de las tres vueltas para quien no puede cargar peso.
+- **Tiempo de la llamada 2:** medianas de 4,2 a 5,7 s según la vuelta, con 9,6 s de máximo.
+
+**Respuestas poco concretas, se deja así** (20 de diciembre de 2026, Marcos): al repetir en la web una prueba parecida a la del contexto salieron 8 profesiones, ninguna contraria a lo que se pedía, pero casi todas de montar piezas o empaquetar: 4 montadores (el de cartón está en otra familia ISCO) y 3 peones de fábrica.
+- **Por qué:** es una demo, los resultados son mejores que antes del límite y, con respuestas tan generales, no hay más información con la que buscar.
+- **Alternativas descartadas:** bajar a 2 por familia (más listas cortas), contar todos los "Montador/a de productos de…" como una sola familia (solo arregla ese caso) y pedir en la web respuestas más concretas.
+
+**Prueba en la web con condiciones claras** (20 de diciembre de 2026): una persona que no puede cargar peso ni trabajar de noche o de madrugada, con gusto por el almacén, la cocina y los arreglos.
+- **Sin choques claros:** no salieron mozo de almacén, panadero ni el trabajo que ya había hecho.
+- **Dudosas:** "Repostero/a" (la primera) y "Pastelero/a" pueden exigir madrugar, y en cocina puede haber turnos de noche y peso. Las explicaciones no lo avisan.
+- **Falta variedad:** 5 de las 8 son de cocina o repostería y ninguna de almacén o pedidos, que era lo que más le gustaba de su trabajo.
