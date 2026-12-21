@@ -55,6 +55,16 @@ test('"Anterior" lleva a la pregunta anterior aunque el historial tenga una repe
   await enPregunta(page, 1)
 })
 
+for (const [detail, mensaje] of [
+  ['limite_por_minuto', 'Espera un par de minutos'],
+  ['limite_diario', 'Vuelve a probar mañana'],
+])
+  test(`explica el ${detail}`, async ({ page }) => {
+    await page.route('**/api/estudiantes/recomendar', (ruta) => ruta.fulfill({ status: 429, json: { detail } }))
+    await contestar(page, 4)
+    await expect(page.getByRole('alert')).toContainText(mensaje)
+  })
+
 test('una dirección desconocida muestra el aviso y lleva al inicio', async ({ page }) => {
   await page.goto('/no-existe')
   await expect(page.getByRole('heading', { name: 'No hemos encontrado esta página' })).toBeVisible()

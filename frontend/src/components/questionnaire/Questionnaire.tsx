@@ -66,10 +66,12 @@ export default function Questionnaire<R extends object>(props: Props<R>) {
         navigate(`/${itinerario}/resultados`)
         return
       }
+      if (respuesta.status !== 429) throw new Error(`Error ${respuesta.status}`)
+      const { detail } = await respuesta.json()
       setError(
-        respuesta.status === 429
-          ? 'Has hecho varios análisis seguidos. Espera un par de minutos y vuelve a probar.'
-          : 'No hemos podido analizar tus respuestas. Siguen aquí: inténtalo de nuevo.',
+        detail === 'limite_diario'
+          ? 'Has llegado al límite de análisis de esta demo. Vuelve a probar mañana.'
+          : 'Has hecho varios análisis seguidos. Espera un par de minutos y vuelve a probar.',
       )
     } catch {
       if (!signal.aborted) setError('No hemos podido analizar tus respuestas. Siguen aquí: inténtalo de nuevo.')

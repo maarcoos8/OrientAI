@@ -1,7 +1,7 @@
 # Decisiones
 
 > Registro de decisiones técnicas del proyecto. Cada una indica su estado (**decidida**, **propuesta** que hay que acordar, **duda abierta** o **descartada**) y quién la plantea. Cada uno decide sobre su parte: Marcos sobre el backend y el RAG de empleo, y Francisco sobre el frontend y la parte de estudiantes.
-> Última actualización: 20 de diciembre de 2026.
+> Última actualización: 21 de diciembre de 2026.
 
 ## Resumen
 
@@ -31,7 +31,7 @@
 | [22. Cómo se generan los embeddings](#22-cómo-se-generan-los-embeddings) | Decidida | Marcos | No afecta |
 | [23. Búsqueda de profesiones](#23-búsqueda-de-profesiones) | Decidida | Marcos | No afecta |
 | [24. Llamadas a Gemini de adultos](#24-llamadas-a-gemini-de-adultos) | Decidida | Marcos | No afecta |
-| [25. Límite y CORS de adultos](#25-límite-de-peticiones-y-cors-de-adultos) | Decidida | Marcos | Error 429 a partir de 5 peticiones por minuto; se llama a la API por `/api`, como en estudiantes |
+| [25. Límite y CORS de adultos](#25-límite-de-peticiones-y-cors-de-adultos) | Decidida | Marcos | Error 429 a partir de 5 peticiones por minuto o 20 al día, con un mensaje para cada caso; se llama a la API por `/api`, como en estudiantes |
 | [26. Pantallas de adultos](#26-pantallas-de-la-parte-de-adultos) | Decidida | Francisco | Cuestionario común a los dos itinerarios; "Ver ofertas" busca en LinkedIn; ESCO se cita también en los resultados |
 | [27. Tests del frontend](#27-tests-del-frontend) | Decidida | Francisco | `pnpm test` prueba el cuestionario en Chrome, sin backend |
 | [28. Evaluación final de adultos](#28-evaluación-final-de-la-parte-de-adultos) | Decidida | Marcos | Pueden llegar menos de 5 profesiones algo más a menudo |
@@ -169,7 +169,7 @@ POST /adultos/recomendar
 | Código | Cuándo | Qué hace la web |
 |---|---|---|
 | 422 | Datos no válidos (no debería pasar si el formulario ya valida) | Mensaje genérico |
-| 429 | Demasiadas peticiones desde la misma IP | Mensaje amable para que pruebe en unos minutos |
+| 429 | Demasiadas peticiones desde la misma IP. `detail` vale `limite_por_minuto` o `limite_diario` (decisión 25) | Mensaje para que pruebe en un par de minutos o mañana, según el caso |
 | 503 | Gemini falla, tarda demasiado (más de unos 30 s) o no da ninguna profesión válida tras un reintento (decisión 9) | Mensaje para que lo intente de nuevo |
 
 La web elige el mensaje según el código, en lugar de mostrar el texto del backend: así todos los textos están en la web.
@@ -479,7 +479,7 @@ POST /estudiantes/recomendar
 
 **Reintentos** (18 de diciembre de 2026, Francisco): si Gemini está saturado, se repite la llamada como en adultos (decisión 24). Los reintentos y el manejo de fallos son comunes a los dos itinerarios y están en `app/gemini.py`. Alternativa descartada: que cada itinerario tenga su copia, como antes; por eso los reintentos solo habían llegado a adultos.
 
-**Límite:** 10 peticiones por minuto e IP.
+**Límite:** 10 peticiones por minuto e IP, y 20 al día (decisión 25).
 
 **Tipos de la API en la web:** escritos a mano de momento, porque son muy pocos. Se iban a generar del OpenAPI (decisiones 11 y 15) al llegar la API de adultos, pero se quedan a mano (decisión 26).
 
@@ -655,12 +655,17 @@ Se repite con `uv run python -m scripts.evaluar --gemini`. Estas medidas son ant
 
 **Contexto:** al crear `POST /adultos/recomendar` faltaba concretar el límite de peticiones (error 429, decisión 5) y si la API acepta llamadas desde otro dominio (CORS).
 
-- **Límite:** 5 peticiones por minuto e IP. Cada recomendación gasta 2 llamadas al modelo generativo, y el nivel gratuito permite 15 por minuto en total, compartidas con estudiantes. Alternativas descartadas: 10 por minuto, como en estudiantes (una sola IP agotaría el límite de Gemini y vería errores 503), y añadir un máximo de 30 al día (puede cortar una demo larga).
+- **Límite:** 5 peticiones por minuto e IP, y 20 al día (ver "Límite diario"). Cada recomendación gasta 2 llamadas al modelo generativo, y el nivel gratuito permite 15 por minuto en total, compartidas con estudiantes. Alternativa descartada: 10 por minuto, como en estudiantes (una sola IP agotaría el límite de Gemini y vería errores 503).
 - **Sin CORS, de momento:** en desarrollo, Vite reenvía `/api` al backend y el navegador lo ve todo como el mismo dominio. Alternativa descartada: dejarlo configurable en `.env`, que hoy no usaría nadie.
+
+**Límite diario** (21 de diciembre de 2026, Marcos y Francisco): 20 análisis al día por IP en cada itinerario, además de los límites por minuto, para que una sola persona no gaste la cuota de todos.
+- **Se cuenta en memoria:** no añade servicios. En contra, la cuenta se pierde si el backend se reinicia, y cada copia del backend lleva la suya. Alternativa descartada: Redis, que cuenta con exactitud, pero es otro servicio que mantener.
+- **La IP se lee de `x-forwarded-for`**, la cabecera en la que Vercel pone la del visitante. Si no está, como en desarrollo, se usa la de la conexión.
+- **Mensajes:** el error 429 dice qué límite se ha superado, y la web muestra uno distinto para cada caso.
 
 **Para tener en cuenta:**
 - Varios equipos en la misma wifi suelen salir con la misma IP, así que comparten el límite.
-- Al decidir el despliegue hay que revisar dos cosas: CORS, si la web y la API van en dominios distintos, y cómo leer la IP real si hay un proxy delante.
+- Al decidir el despliegue hay que revisar CORS, si la web y la API van en dominios distintos, y comprobar que la IP llega bien.
 
 ---
 

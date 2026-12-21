@@ -15,7 +15,7 @@ router = APIRouter(prefix="/estudiantes", tags=["estudiantes"])
     "/recomendar",
     responses={429: {"description": "Demasiadas peticiones"}, 503: {"description": "Gemini falla o tarda demasiado"}},
 )
-@limitador.limit("10/minute")
+@limitador.limit("10/minute;20/day")
 async def recomendar(request: Request, respuestas: Respuestas) -> Recomendacion:
     estado = request.app.state
     try:
