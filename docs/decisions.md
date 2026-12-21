@@ -36,6 +36,7 @@
 | [27. Tests del frontend](#27-tests-del-frontend) | Decidida | Francisco | `pnpm test` prueba el cuestionario en Chrome, sin backend |
 | [28. Evaluación final de adultos](#28-evaluación-final-de-la-parte-de-adultos) | Decidida | Marcos | Pueden llegar menos de 5 profesiones algo más a menudo |
 | [29. Variedad de los resultados](#29-variedad-de-los-resultados-de-adultos) | Decidida | Marcos | No afecta |
+| [30. Despliegue en Vercel](#30-despliegue-en-vercel) | Decidida | Marcos y Francisco | La web y la API comparten dominio; las rutas del backend empiezan por `/api` |
 
 ---
 
@@ -121,7 +122,7 @@ Se proponía añadir a cada recomendación un campo `perfil_aproximado: true/fal
 **Estado:** decidida · **Autor:** Marcos · **Fecha:** 12 de diciembre de 2026 · Validada por Francisco el 14 de diciembre de 2026.
 
 ```
-POST /adultos/recomendar
+POST /api/adultos/recomendar
 ```
 
 **Petición:**
@@ -424,7 +425,7 @@ Las dependencias se instalan con **uv** (`uv sync`, `uv run`).
 **Contexto:** la decisión 12 fija el enfoque, pero faltaban las preguntas, la fórmula y el contrato.
 
 ```
-POST /estudiantes/recomendar
+POST /api/estudiantes/recomendar
 ```
 
 **Petición:** un campo por pregunta, todos obligatorios y de 20 a 1000 caracteres, como en adultos.
@@ -665,7 +666,7 @@ Se repite con `uv run python -m scripts.evaluar --gemini`. Estas medidas son ant
 
 **Para tener en cuenta:**
 - Varios equipos en la misma wifi suelen salir con la misma IP, así que comparten el límite.
-- Al decidir el despliegue hay que revisar CORS, si la web y la API van en dominios distintos, y comprobar que la IP llega bien.
+- Al desplegar hay que comprobar que la IP llega bien. CORS sigue sin hacer falta, porque la web y la API comparten dominio (decisión 30).
 
 ---
 
@@ -793,3 +794,21 @@ Medido con tres vueltas de los 11 perfiles y las mismas respuestas de Gemini en 
 - **Sin choques claros:** no salieron mozo de almacén, panadero ni el trabajo que ya había hecho.
 - **Dudosas:** "Repostero/a" (la primera) y "Pastelero/a" pueden exigir madrugar, y en cocina puede haber turnos de noche y peso. Las explicaciones no lo avisan.
 - **Falta variedad:** 5 de las 8 son de cocina o repostería y ninguna de almacén o pedidos, que era lo que más le gustaba de su trabajo.
+
+---
+
+## 30. Despliegue en Vercel
+
+**Estado:** decidida · **Autor:** Marcos y Francisco · **Fecha:** 21 de diciembre de 2026
+
+**Contexto:** la web y la API se publican en Vercel para que se pueda probar la demo.
+
+- **Un solo proyecto, con Vercel Services:** `vercel.json` define dos servicios, `web` (`frontend/`) y `api` (`backend/`), y reparte las rutas: `/api` va al backend y el resto, a la web.
+  - **Por qué:** una sola URL, sin CORS, y las dos partes se publican y se deshacen juntas. En contra, Services está en beta.
+  - **Alternativa descartada:** dos proyectos separados, que no dependen de la beta, pero tienen dos configuraciones y obligan a conectar los dominios.
+- **Las rutas del backend empiezan por `/api`:** Vercel conserva ese prefijo al pasarle la petición, y así funciona igual en desarrollo. Alternativa descartada: que Vercel lo quite, que no toca el backend, pero solo se puede probar al desplegar.
+- **Región:** París (`cdg1`), más cerca de los usuarios que Washington, la que viene por defecto.
+- **Direcciones de la web:** las que no son un fichero devuelven `index.html`, para que recargar `/adultos` funcione.
+- **Clave de Gemini:** en las variables de entorno de Vercel, nunca en git.
+
+**Para tener en cuenta:** el backend se apaga tras un rato sin uso, así que la primera petición tarda más, y la cuenta diaria por IP empieza de cero (decisión 25).

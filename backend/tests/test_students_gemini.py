@@ -120,7 +120,7 @@ def api():
 @pytest.mark.parametrize(("esperada", "aficiones", "asignaturas", "grupo", "no_gusta"), CASOS)
 def test_rama_esperada(api, esperada, aficiones, asignaturas, grupo, no_gusta):
     respuesta = api.post(
-        "/estudiantes/recomendar",
+        "/api/estudiantes/recomendar",
         json={"aficiones": aficiones, "asignaturas": asignaturas, "grupo": grupo, "no_gusta": no_gusta},
     )
     assert respuesta.status_code == 200, respuesta.text

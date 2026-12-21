@@ -15,8 +15,8 @@ from app.main import app
 from app.students import router as estudiantes
 
 ITINERARIOS = [
-    ("/adultos/recomendar", {"respuestas": ADULTO, "acepta_formacion": True}, 5),
-    ("/estudiantes/recomendar", ESTUDIANTE, 10),
+    ("/api/adultos/recomendar", {"respuestas": ADULTO, "acepta_formacion": True}, 5),
+    ("/api/estudiantes/recomendar", ESTUDIANTE, 10),
 ]
 
 

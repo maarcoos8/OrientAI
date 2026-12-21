@@ -1,4 +1,4 @@
-"""Comprueba que POST /adultos/recomendar cumple el contrato (decisión 5), con un Gemini falso."""
+"""Comprueba que POST /api/adultos/recomendar cumple el contrato (decisión 5), con un Gemini falso."""
 
 from dataclasses import replace
 from types import SimpleNamespace
@@ -37,7 +37,7 @@ def usar(monkeypatch):
 
 
 def pedir(respuestas: dict = RESPUESTAS, **resto):
-    return TestClient(app).post("/adultos/recomendar", json={"respuestas": respuestas, **resto})
+    return TestClient(app).post("/api/adultos/recomendar", json={"respuestas": respuestas, **resto})
 
 
 def test_devuelve_lo_que_dice_el_contrato(usar):

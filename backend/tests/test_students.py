@@ -47,7 +47,7 @@ def gemini(monkeypatch) -> AsyncMock:
 
 
 def pedir(**cambios: str):
-    return TestClient(app).post("/estudiantes/recomendar", json=RESPUESTAS | cambios)
+    return TestClient(app).post("/api/estudiantes/recomendar", json=RESPUESTAS | cambios)
 
 
 def test_los_pesos_de_cada_rama_suman_uno():

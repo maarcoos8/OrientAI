@@ -28,5 +28,6 @@ async def preparar(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="OrientAI", lifespan=preparar)
 app.state.limiter = limitador
 app.add_exception_handler(RateLimitExceeded, limite_superado)
-app.include_router(students_router)
-app.include_router(adults_router)
+# Con /api delante, como las llama la web: en Vercel comparten dominio (vercel.json).
+app.include_router(students_router, prefix="/api")
+app.include_router(adults_router, prefix="/api")

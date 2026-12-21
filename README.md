@@ -36,6 +36,10 @@ La web se abre en http://localhost:5173 y la documentación de la API, en http:/
 | `backend/` | `uv run pytest -m gemini` | Las respuestas de ejemplo de estudiantes, con Gemini de verdad (gasta cuota) |
 | `frontend/` | `pnpm test` | El cuestionario en el navegador, sin backend (necesita Chrome) |
 
+## Despliegue
+
+La web y la API se publican juntas en [Vercel](https://vercel.com/docs/services), en un solo proyecto configurado en `vercel.json`: `/api` va al backend y el resto, a la web. La clave se pone en la variable de entorno `GEMINI_API_KEY` del proyecto. Cada push a `main` publica una versión nueva.
+
 ## Documentación
 
 - [Qué es el proyecto](docs/project.md)
